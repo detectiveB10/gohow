@@ -1972,6 +1972,13 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
 #sheet-tx .txs-seg button{ flex:1; padding:10px 6px; border:none; border-radius:12px; background:transparent; color:var(--ink-soft); font-size:13.5px; box-shadow:none; transition:background .2s,color .2s; }
 #sheet-tx .txs-seg button.on-exp{ background:var(--expense); color:#fff; box-shadow:0 6px 12px -6px var(--expense); }
 #sheet-tx .txs-seg button.on-inc{ background:var(--income); color:#fff; box-shadow:0 6px 12px -6px var(--income); }
+#sheet-tx .txs-seg button.on-trf{ background:var(--accent); color:var(--on-accent); box-shadow:0 6px 12px -6px var(--accent); }
+#sheet-tx .sheet[data-type="transfer"]{ --tc:var(--accent); }
+.trf-dir{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }
+.trf-dir button{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:12px 6px; border:1px solid var(--line); border-radius:16px; background:var(--card); color:var(--ink); font-family:var(--font-body),sans-serif; cursor:pointer; }
+.trf-dir button b{ font-size:13px; font-weight:900; }
+.trf-dir button small{ font-size:10px; font-weight:600; color:var(--ink-soft); }
+.trf-dir button.on{ border-color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,var(--card)); box-shadow:0 0 0 2px var(--accent); }
 #sheet-tx .txs-hero{ margin:0 0 4px; padding:12px 12px 10px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 13%,var(--card)),var(--card)); text-align:center; }
 #sheet-tx .txs-hero-l{ font-size:11.5px; font-weight:800; color:var(--ink-soft); }
 #sheet-tx .txs-hero input{ padding:0 8px; border:none; border-radius:0; background:transparent; box-shadow:none; color:var(--tc); font-size:46px; font-weight:900; text-align:center; }
@@ -2334,7 +2341,6 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
 
       <div class="row-gap" style="margin-bottom:10px">
         <button class="btn btn-accent btn-block dadd" style="margin:0;flex:1" onclick="openTxModal()">🧾 تسجيل عملية جديدة</button>
-        <button class="btn btn-ghost btn-block dadd" style="margin:0;flex:1" onclick="openTxModalTransfer()">🔀 تحويل / استقبال</button>
       </div>
       <div id="day-weekday-avg" class="davg"></div>
       <div id="day-list"></div>
@@ -3140,6 +3146,7 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
     <div class="toggle2 txs-seg">
       <button id="tx-btn-exp" class="on-exp" onclick="setTxType('expense')">💸 صرف</button>
       <button id="tx-btn-inc" onclick="setTxType('income')">💰 دخل</button>
+      <button id="tx-btn-trf" onclick="setTxTransfer()">🔀 تحويل / استقبال</button>
     </div>
     <div class="txs-amt txs-hero">
       <div class="txs-hero-l">المبلغ</div>
@@ -3148,12 +3155,21 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
     </div>
     <div class="txs-lbl">📅 التاريخ <small>اختياري — الافتراضي اليوم المعروض</small></div>
     <div id="tx-datebox"></div>
+    <div id="tx-trf-box" style="display:none">
+      <div class="txs-lbl">↔️ الاتجاه</div>
+      <div class="trf-dir">
+        <button type="button" id="tx-trf-out" class="on" onclick="setTxTransfer('expense')"><b>➡️ تحويل</b><small>أرسلت مبلغاً (يُحسب صرفاً)</small></button>
+        <button type="button" id="tx-trf-in" onclick="setTxTransfer('income')"><b>⬅️ استقبال</b><small>استلمت مبلغاً (يُحسب دخلاً)</small></button>
+      </div>
+    </div>
+    <div id="tx-cat-area">
     <div class="txs-lbl txs-lbl-row"><span>الفئة</span><button type="button" class="btn btn-ghost btn-sm" id="tx-edit-btn" onclick="toggleTxEdit()">✏️ تحرير</button></div>
     <select id="tx-cat" aria-label="الفئة" tabindex="-1" style="display:none"></select>
     <div class="txs-hint" id="tx-edit-hint" style="display:none">✋ اسحب أي فئة لتغيير مكانها، ثم اضغط «تم». لتغيير الاسم أو الأيقونة: الإعدادات ← الفئات</div>
     <div id="tx-cat-chips">
       <div id="tx-cat-basic"></div>
       <div id="tx-cat-rest"></div>
+    </div>
     </div>
     <div class="txs-card">
       <div id="tx-person-wrap" style="display:none">
@@ -7180,21 +7196,17 @@ function txCatGroups(type){
     added: cats.filter(c=>!defaultIds.includes(c.id)),
   };
 }
-let _txTransferOnly = false, _txShowTransfer = false;
 function populateCatSelect(type){
   let { basic:basicCats, savings:savingsCats, added:addedCats } = txCatGroups(type);
-  if (_txTransferOnly){
-    const pick = ids => ids.map(id=>state.categories.find(c=>c.id===id)).filter(Boolean);
-    basicCats = pick(['t1']);
-    savingsCats = pick(['b1','b2']);
-    addedCats = [];
-  } else if (!_txShowTransfer){
-    const hide = ['t1','b1','b2'];
-    basicCats = basicCats.filter(c=>!hide.includes(c.id));
-    savingsCats = savingsCats.filter(c=>!hide.includes(c.id));
-    addedCats = addedCats.filter(c=>!hide.includes(c.id));
-  }
   const sel = document.getElementById('tx-cat');
+  if (_txTrf){
+    const t1 = getCat('t1');
+    sel.innerHTML = `<option value="t1">${esc(t1.emoji)} ${esc(t1.name)}</option>`; sel.value = 't1';
+    document.getElementById('tx-cat-basic').innerHTML = ''; document.getElementById('tx-cat-rest').innerHTML = '';
+    syncTxCatChips(); return;
+  }
+  const noT1 = a => a.filter(c=>c.id!=='t1'); // «تحويل او استقبال» لها تبويبها الخاص بجانب صرف ودخل
+  basicCats = noT1(basicCats); savingsCats = noT1(savingsCats); addedCats = noT1(addedCats);
   const prevVal = sel.value;
   const optHtml = c => `<option value="${c.id}">${esc(c.emoji)} ${esc(c.name)}</option>`;
   let html = '';
@@ -7324,12 +7336,22 @@ function shiftTdPending(days, months){
 }
 function confirmTxDate(){ document.getElementById('tx-date').value = _tdPending; _tdOpen = false; renderTxDateBox(); showToast('✅ تم تأكيد التاريخ'); }
 function cancelTxDate(){ _tdOpen = false; renderTxDateBox(); }
-function setTxType(type){
+let _txTrf = false;
+function setTxType(type){ applyTxMode(type, false); }
+function setTxTransfer(dir){ applyTxMode(dir || (state.currentTxType==='income' ? 'income' : 'expense'), true); }
+function applyTxMode(type, trf){
+  _txTrf = !!trf;
   state.currentTxType = type;
-  const shEl = document.querySelector('#sheet-tx .sheet'); if (shEl) shEl.dataset.type = type;
+  if (_txTrf) resetTxCatEdit();
+  const shEl = document.querySelector('#sheet-tx .sheet'); if (shEl) shEl.dataset.type = _txTrf ? 'transfer' : type;
   const curEl = document.getElementById('tx-cur'); if (curEl) curEl.textContent = state.settings.currency;
-  document.getElementById('tx-btn-exp').className = type==='expense' ? 'on-exp':'';
-  document.getElementById('tx-btn-inc').className = type==='income' ? 'on-inc':'';
+  document.getElementById('tx-btn-exp').className = (!_txTrf && type==='expense') ? 'on-exp':'';
+  document.getElementById('tx-btn-inc').className = (!_txTrf && type==='income') ? 'on-inc':'';
+  document.getElementById('tx-btn-trf').className = _txTrf ? 'on-trf':'';
+  document.getElementById('tx-trf-box').style.display = _txTrf ? '' : 'none';
+  document.getElementById('tx-cat-area').style.display = _txTrf ? 'none' : '';
+  document.getElementById('tx-trf-out').classList.toggle('on', type==='expense');
+  document.getElementById('tx-trf-in').classList.toggle('on', type==='income');
   populateCatSelect(type);
 }
 // ---------- نافذة ملخص سريع لشهر معيّن (تُفتح من شبكة "📅 أداء الأشهر" بالتحليل، متطابقة مع نظام الترحيل الشهري) ----------
@@ -7492,9 +7514,7 @@ function saveTransfer(){
   showToast(`✅ تم تنفيذ التحويل (${dirLabel}): ${fmt(amount)}`);
 }
 
-function openTxModal(dateStr, transferOnly){
-  _txTransferOnly = !!transferOnly;
-  _txShowTransfer = false;
+function openTxModal(dateStr){
   state.editingTx = null;
   document.getElementById('tx-title').textContent='عملية جديدة';
   document.getElementById('tx-amount').value='';
@@ -7507,20 +7527,8 @@ function openTxModal(dateStr, transferOnly){
   openSheet('sheet-tx');
   setTimeout(()=>{ const a = document.getElementById('tx-amount'); if (a && !state.editingTx) a.focus(); }, 150);
 }
-function openTxModalTransfer(dateStr){
-  openTxModal(dateStr, true);
-  const sel = document.getElementById('tx-cat');
-  if (sel && [...sel.options].some(o => o.value === 't1')) sel.value = 't1';
-  setTxType('expense');
-  sel.value = 't1';
-  syncTxCatChips();
-  const title = document.getElementById('tx-title');
-  if (title) title.textContent = 'تحويل / استقبال';
-}
 function editTx(id){
-  _txTransferOnly = false;
   const t = state.transactions.find(x=>x.id===id); if(!t) return;
-  _txShowTransfer = ['t1','b1','b2'].includes(t.category);
   state.editingTx = id;
   document.getElementById('tx-title').textContent='تعديل العملية';
   document.getElementById('tx-amount').value=t.amount;
@@ -7529,9 +7537,8 @@ function editTx(id){
   document.getElementById('tx-date').value=t.date;
   resetTxCatEdit();
   updateTxDateNote();
-  setTxType(t.type);
-  document.getElementById('tx-cat').value=t.category;
-  syncTxCatChips();
+  if (t.category==='t1') applyTxMode(t.type, true);
+  else { setTxType(t.type); document.getElementById('tx-cat').value=t.category; syncTxCatChips(); }
   openSheet('sheet-tx');
 }
 function saveTx(){
