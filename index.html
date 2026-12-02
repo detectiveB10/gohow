@@ -2185,6 +2185,79 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
 .nt-cmp{ margin-top:6px; padding:8px 11px; border-radius:13px; background:color-mix(in srgb,var(--k,var(--ink-soft)) 12%,transparent); color:var(--k,var(--ink-soft)); font-size:12px; font-weight:900; line-height:1.8; }
 .nt-ttl{ margin-top:7px; font-size:10px; font-weight:700; line-height:1.7; color:var(--ink-soft); }
 .nt-empty{ padding:34px 10px; text-align:center; font-size:13px; font-weight:800; line-height:2; color:var(--ink-soft); } .nt-empty small{ display:block; font-size:11px; font-weight:600; }
+
+/* ===== الإعدادات: تصميم جديد (بطاقة ملخص + مجموعات + صفوف بقيمها الحالية) ===== */
+.st-hero{ display:flex; align-items:center; gap:14px; margin-bottom:6px; padding:16px; border:1px solid var(--line); border-radius:24px; background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--card)),color-mix(in srgb,var(--accent2) 14%,var(--card))); box-shadow:0 12px 22px -16px rgba(0,0,0,.45); }
+.st-hero-ic{ flex:none; width:54px; height:54px; display:flex; align-items:center; justify-content:center; border-radius:18px; background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2))); color:var(--on-accent); font-size:26px; box-shadow:0 10px 18px -8px var(--accent); }
+.st-hero b{ display:block; font-size:18px; font-weight:900; }
+.st-chips{ display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+.st-chips span{ padding:2px 10px; border-radius:20px; background:color-mix(in srgb,var(--ink) 7%,transparent); font-size:10.5px; font-weight:800; color:var(--ink-soft); }
+.st-g{ margin:20px 4px 8px; font-size:12px; font-weight:900; color:var(--ink-soft); }
+.st-grp{ border:1px solid var(--line); border-radius:22px; background:var(--card); overflow:hidden; }
+.st-i{ display:flex; align-items:center; gap:12px; width:100%; padding:12px 14px; border:none; background:transparent; color:var(--ink); font-family:var(--font-body),sans-serif; text-align:right; cursor:pointer; }
+.st-i + .st-i{ border-top:1px solid var(--line); }
+.st-i:active{ background:color-mix(in srgb,var(--ink) 5%,transparent); }
+.st-ic{ flex:none; width:42px; height:42px; display:flex; align-items:center; justify-content:center; border-radius:14px; background:color-mix(in srgb,var(--c) 18%,var(--card)); color:var(--c); font-size:20px; }
+.st-t{ flex:1; min-width:0; }
+.st-t b{ display:block; font-size:14.5px; font-weight:900; }
+.st-t small{ display:block; margin-top:1px; font-size:11px; font-weight:600; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.st-go{ flex:none; font-size:20px; font-weight:900; color:var(--ink-soft); }
+.st-i.danger .st-t b{ color:var(--expense); }
+.st-ft{ margin-top:18px; text-align:center; font-size:10.5px; font-weight:700; color:var(--ink-soft); }
+
+/* ===== شكل تجربة الثيم: بطاقة سفلية بعدّاد دائري وألوان الثيم وزرّين كبيرين ===== */
+.th-bar.trial{ display:flex; flex-direction:column; align-items:stretch; gap:12px; padding:14px; border-radius:26px; }
+.th-bar.trial .thb-top{ display:flex; align-items:center; gap:14px; }
+.thb-ring{ position:relative; flex:none; width:58px; height:58px; }
+.thb-ring svg{ display:block; width:58px; height:58px; }
+.thb-ring circle{ fill:none; stroke-width:4.5; }
+.thb-ring .bg{ stroke:color-mix(in srgb,var(--ink) 12%,var(--card)); }
+.thb-ring .fg{ stroke:var(--accent); stroke-linecap:round; transition:stroke-dasharray .25s linear; }
+.thb-ring b{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:900; font-variant-numeric:tabular-nums; }
+.th-bar.trial .thb-t b{ font-size:16px; margin-top:1px; }
+.thb-pal{ display:flex; gap:5px; margin-top:7px; }
+.thb-pal i{ width:22px; height:22px; border:1px solid var(--line); border-radius:8px; display:block; box-shadow:0 3px 8px -4px rgba(0,0,0,.4); }
+.thb-btns{ display:grid; grid-template-columns:1.5fr 1fr; gap:8px; }
+.thb-btns .thb-ok, .thb-btns .thb-no{ padding:13px 10px; border-radius:16px; font-size:14px; }
+.thb-btns .thb-ok{ box-shadow:0 10px 18px -10px var(--accent); }
+.thb-btns button:active{ transform:scale(.97); }
+
+.nt-kv{ padding:2px 0; font-size:11.5px; font-weight:700; line-height:1.8; }
+.nt-kv b{ font-weight:900; }
+.nt-sec{ margin:12px 0 2px; font-size:11.5px; font-weight:900; color:var(--ink-soft); }
+.nt-c .qk-tb td small, .nt-c .ledger-val small{ font-size:9.5px; }
+.nt-c .ledger-val{ text-align:left; }
+
+/* ===== لوحة التحكم: عرض دورة الراتب الحالية (تصميم جديد) ===== */
+.card.cy-card:has(#db-ring){ padding:16px 14px 14px; text-align:right; border-radius:26px; background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 13%,var(--card)),var(--card) 55%); }
+.cy-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+.cy-badge{ padding:4px 12px; border-radius:20px; background:var(--accent); color:var(--on-accent); font-size:12px; font-weight:900; white-space:nowrap; }
+.cy-range{ font-size:11px; font-weight:700; color:var(--ink-soft); text-align:left; }
+.cy-main{ display:flex; align-items:center; gap:12px; }
+.cy-card .cy-ring-wrap{ flex:none; width:138px; height:138px; margin:0; }
+.cy-card .cy-ring-wrap svg{ width:138px; height:138px; }
+.cy-card .cy-ring-wrap circle{ stroke-width:11; }
+.cy-card .cy-ring-wrap circle:first-child{ stroke:color-mix(in srgb,var(--ink) 10%,var(--card)); }
+.cy-card .cy-ring-in{ padding:0 20px; }
+.cy-side{ flex:1; min-width:0; display:flex; flex-direction:column; gap:7px; }
+.cy-kv{ padding:7px 11px; border-radius:15px; background:color-mix(in srgb,var(--c) 11%,transparent); }
+.cy-kv small{ display:block; font-size:10.5px; font-weight:800; color:var(--ink-soft); }
+.cy-kv b{ display:block; margin-top:1px; font-size:15px; font-weight:900; color:var(--c); word-break:break-word; }
+.cy-prog{ margin:12px 2px 2px; }
+.cy-prog-bar{ height:7px; border-radius:5px; background:color-mix(in srgb,var(--ink) 9%,transparent); overflow:hidden; }
+.cy-prog-bar i{ display:block; height:100%; border-radius:5px; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .4s; }
+.cy-prog-t{ margin-top:5px; font-size:10.5px; font-weight:700; color:var(--ink-soft); text-align:center; }
+.cy-cmp{ margin:10px 0 0; text-align:center; }
+.cy-cmp:empty{ margin:0; }
+.cy-actions{ display:grid; grid-template-columns:1.4fr 1fr; gap:8px; margin:12px 0 14px; }
+.cy-act{ padding:12px 8px; border:1px solid var(--line); border-radius:16px; background:var(--card); color:var(--ink); font-family:var(--font-body),sans-serif; font-size:13.5px; font-weight:900; cursor:pointer; }
+.cy-act.main{ border-color:transparent; background:var(--accent); color:var(--on-accent); box-shadow:0 10px 18px -10px var(--accent); }
+.cy-act:active{ transform:scale(.97); }
+.cy-card .cy-ring-in{ padding:0 22px; }
+.cy-card .cy-ring-lbl{ font-size:9.5px; font-weight:800; }
+@keyframes cyWave{ from{ transform:translateX(0); } to{ transform:translateX(150px); } }
+.cy-wave{ animation:cyWave 7s linear infinite; }
+@media (prefers-reduced-motion:reduce){ .cy-wave{ animation:none; } }
 </style>
 </head>
 <body>
@@ -2227,25 +2300,41 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
       <div id="db-alert"></div>
       <div id="db-salary-note"></div>
 
-      <div class="card" style="text-align:center">
-        <div class="card-title" style="justify-content:center"><span>📖 دورة الراتب الحالية</span></div>
-        <div class="cy-ring-wrap" id="db-ring" role="img">
-          <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
-            <circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="10"/>
-            <circle id="db-ring-arc" cx="75" cy="75" r="62" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 75 75)"/>
-          </svg>
-          <div class="cy-ring-in">
-            <div class="cy-ring-lbl">إجمالي أموالك</div>
-            <div class="cy-ring-num" id="db-ring-total">—</div>
-            <div class="cy-ring-cur" id="db-ring-cur"></div>
-            <div class="cy-ring-sub" id="db-ring-sub"></div>
+      <div class="card cy-card">
+        <div class="cy-top">
+          <span class="cy-badge">📖 دورة الراتب الحالية</span>
+          <span class="cy-range" id="db-stamp-sub"></span>
+        </div>
+        <div class="cy-main">
+          <div class="cy-ring-wrap" id="db-ring" role="img">
+            <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
+              <defs><clipPath id="cy-clip"><circle cx="75" cy="75" r="60"/></clipPath></defs>
+              <circle cx="75" cy="75" r="60" style="fill:color-mix(in srgb,var(--ink) 5%,var(--card))"/>
+              <g clip-path="url(#cy-clip)">
+                <g id="db-ring-fill" style="transition:transform .7s ease" transform="translate(0 140)">
+                  <g class="cy-wave"><path id="db-ring-wave" d="M-150 0 Q-112.5 -8 -75 0 T0 0 T75 0 T150 0 T225 0 T300 0 V160 H-150Z"/></g>
+                </g>
+              </g>
+              <circle id="db-ring-arc" cx="75" cy="75" r="63.5" fill="none" style="stroke-width:5px"/>
+            </svg>
+            <div class="cy-ring-in">
+              <div class="cy-ring-lbl">إجمالي أموالك</div>
+              <div class="cy-ring-num" id="db-ring-total">—</div>
+              <div class="cy-ring-cur" id="db-ring-cur"></div>
+              <div class="cy-ring-sub" id="db-ring-sub"></div>
+            </div>
+          </div>
+          <div class="cy-side">
+            <div class="cy-kv" style="--c:var(--accent)"><small>⏳ باقي على الراتب</small><b id="db-cy-left">—</b></div>
+            <div class="cy-kv" style="--c:var(--income)"><small>📎 المتاح يومياً</small><b id="db-cy-daily">—</b></div>
+            <div class="cy-kv" style="--c:var(--expense)"><small>💸 صُرف اليوم</small><b id="db-cy-today">—</b></div>
           </div>
         </div>
-        <div id="db-compare" style="font-size:11.5px;font-weight:700;margin-bottom:8px"></div>
+        <div class="cy-prog"><div class="cy-prog-bar"><i id="db-cy-prog"></i></div><div class="cy-prog-t" id="db-cy-prog-t"></div></div>
+        <div id="db-compare" class="cy-cmp"></div>
+        <div class="cy-actions"><button class="cy-act main" onclick="openTxModal(dateKey(localToday()))">🧾 عملية جديدة</button><button class="cy-act" onclick="openTransferModal()">🔀 تحويل</button></div>
         <div id="db-ba"></div>
-        <div style="margin:2px 0 14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="cy-transfer" style="margin-top:6px" onclick="openTxModal(dateKey(localToday()))">🧾 عملية جديدة</button><button class="cy-transfer" style="margin-top:6px" onclick="openTransferModal()">🔀 تحويل</button></div>
         <div id="db-countdown"></div>
-        <div id="db-stamp-sub" style="font-size:11px;color:var(--ink-soft);margin-top:8px"></div>
         <div id="db-prev-cycle" style="margin-top:10px"></div>
       </div>
 
@@ -2866,42 +2955,7 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
         <div class="day-title">⚙️ الإعدادات</div>
         <div style="width:34px"></div>
       </div>
-
-      <div class="settings-menu-item" onclick="showPage('settings-salary')">
-        <div class="smi-icon">💵</div>
-        <div class="smi-text"><div class="smi-title">الراتب والدورة</div><div class="smi-sub">المبلغ، العملة، يوم النزول، الأهداف</div></div>
-        <div class="smi-arrow">‹</div>
-      </div>
-      <div class="settings-menu-item" onclick="showPage('settings-cats')">
-        <div class="smi-icon">🏷️</div>
-        <div class="smi-text"><div class="smi-title">الفئات</div><div class="smi-sub">حساب الادخار، الفئات الأساسية والمضافة</div></div>
-        <div class="smi-arrow">‹</div>
-      </div>
-      <div class="settings-menu-item" onclick="showPage('settings-colors')">
-        <div class="smi-icon">🎨</div>
-        <div class="smi-text"><div class="smi-title">الألوان</div><div class="smi-sub">٦٠ ثيم موزّعة على ١٥ مجموعة</div></div>
-        <div class="smi-arrow">‹</div>
-      </div>
-      <div class="settings-menu-item" onclick="showPage('settings-bg')">
-        <div class="smi-icon">🖼️</div>
-        <div class="smi-text"><div class="smi-title">الخلفية</div><div class="smi-sub">١٠ خلفيات (٣ متحركة) + صورة من الاستديو</div></div>
-        <div class="smi-arrow">‹</div>
-      </div>
-      <div class="settings-menu-item" onclick="showPage('settings-font')">
-        <div class="smi-icon">🔤</div>
-        <div class="smi-text"><div class="smi-title">الخط والأرقام</div><div class="smi-sub">٤ خطوط، و٣ أنماط لعرض الأرقام</div></div>
-        <div class="smi-arrow">‹</div>
-      </div>
-      <div class="settings-menu-item" onclick="showPage('settings-data')">
-        <div class="smi-icon">🗄️</div>
-        <div class="smi-text"><div class="smi-title">البيانات</div><div class="smi-sub">نسخ احتياطي، تصدير، استعادة</div></div>
-        <div class="smi-arrow">‹</div>
-      </div>
-      <div class="settings-menu-item" style="border-color:var(--expense)" onclick="showPage('settings-delete')">
-        <div class="smi-icon">🗑️</div>
-        <div class="smi-text"><div class="smi-title" style="color:var(--expense)">إعادة الضبط والحذف</div><div class="smi-sub">الألوان، الأهداف، العمليات، أو كل شيء</div></div>
-        <div class="smi-arrow" style="color:var(--expense)">‹</div>
-      </div>
+      <div id="set-menu"></div>
     </section>
 
     <!-- ===================== SETTINGS: الراتب (إعادة تصميم) ===================== -->
@@ -3308,7 +3362,7 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
     </details>
     <details class="ab-s" style="--c:var(--accent2)">
       <summary><span class="ab-ic">✉️</span><div class="ab-t"><b>التنبيهات</b><small>أيقونة الرسالة في الأعلى بين ❓ والإعدادات.</small></div><span class="ab-ar">▾</span></summary>
-      <ul class="ab-l"><li>بعد نهاية كل دورة راتب يصلك تنبيه يقول كم صرفت في الدورة التي انتهت، وهل هو أقل أو أكثر من الدورة التي قبلها (بالمبلغ والنسبة)</li><li>على الأيقونة رقم بالتنبيهات الجديدة، وفي النافذة عدد كل التنبيهات ووقت كل تنبيه (يوم نزول الراتب وساعته)</li><li>تُحذف التنبيهات تلقائياً بعد 30 يوماً من وقتها، وكل تنبيه يبيّن كم باقي على حذفه. زر 📌 يثبّته فلا يُحذف تلقائياً، وزر 🗑️ يحذفه بنفسك (مع «تراجع»)، و«مسح غير المثبّتة» يحذف الباقي دفعة وحدة</li><li>التطبيق يعمل على جهازك بلا خادم، فالتنبيه يظهر عند أول فتح للتطبيق بعد نزول الراتب، لا وأنت خارجه</li></ul>
+      <ul class="ab-l"><li>ملخص ربعي بعد نهاية كل ثلاث دورات (حسب الربع الذي بدأت فيه الدورات): جدول الدورات بصرفها وفرقها عن التي قبلها ودخلها وصافي ادخارها، وأعلى دورة وأقلها وأكثر فئة ارتفاعاً. وملخص سنوي بعد آخر دورة تبدأ في السنة (يُثبَّت تلقائياً): الإجماليات وأفضل ربع وأضعفه وأكبر الفئات مقارنةً بالسنة الماضية. وفي النافذة تبويبات «الكل / ملخصات / تذكيرات»</li><li>بعد نهاية كل دورة راتب يصلك تنبيه يقول كم صرفت في الدورة التي انتهت، وهل هو أقل أو أكثر من الدورة التي قبلها (بالمبلغ والنسبة)</li><li>على الأيقونة رقم بالتنبيهات الجديدة، وفي النافذة عدد كل التنبيهات ووقت كل تنبيه (يوم نزول الراتب وساعته)</li><li>تُحذف التنبيهات تلقائياً بعد 30 يوماً من وقتها (60 يوماً للملخصات الربعية والسنوية)، وكل تنبيه يبيّن كم باقي على حذفه. زر 📌 يثبّته فلا يُحذف تلقائياً، وزر 🗑️ يحذفه بنفسك (مع «تراجع»)، و«مسح غير المثبّتة» يحذف الباقي دفعة وحدة</li><li>التطبيق يعمل على جهازك بلا خادم، فالتنبيه يظهر عند أول فتح للتطبيق بعد نزول الراتب، لا وأنت خارجه</li></ul>
       <div class="ab-tip">💡 <b>ملاحظة:</b> الأرقام تُحسب وقت العرض من عملياتك، فلو سجّلت لاحقاً عملية ناقصة في تلك الدورة تتحدّث الأرقام وحدها.</div>
     </details>
     <details class="ab-s" style="--c:var(--ink-soft)">
@@ -3919,6 +3973,8 @@ function tickThemeBar(){
   const left = Math.max(0, _thEnd - Date.now()), el = document.getElementById('thb-left'), pg = document.getElementById('thb-pg');
   if (el) el.textContent = fmtNum(Math.ceil(left/1000));
   if (pg) pg.style.width = (left/(themeSecs()*1000)*100).toFixed(1)+'%';
+  const arc = document.getElementById('thb-arc');
+  if (arc){ const C = 2*Math.PI*18, len = C*Math.max(0,Math.min(1,left/(themeSecs()*1000))); arc.setAttribute('stroke-dasharray', len.toFixed(1)+' '+(C-len).toFixed(1)); }
 }
 function startThemeTimer(){
   stopThemeTimer();
@@ -3940,6 +3996,7 @@ function paintTheme(th){
 }
 function renderThemeBar(){
   const bar = document.getElementById('th-bar'); if (!bar) return;
+  bar.classList.remove('trial');
   if (_thCmp){
     const n = _thCmp.length;
     bar.innerHTML = `<div class="thb-t"><small>⚖️ وضع المقارنة</small><b>${n<2?'اختر ثيمين من القائمة ('+fmtNum(n)+'/٢)':'جاهز للمقارنة'}</b></div>${n===2?'<button class="thb-ok" onclick="openCompareSheet()">عرض</button>':''}<button class="thb-no" onclick="toggleThemeCompare()">✕ إلغاء</button>`;
@@ -3947,8 +4004,13 @@ function renderThemeBar(){
   }
   if (!_thPrev){ bar.classList.remove('on'); bar.innerHTML = ''; return; }
   const t = THEMES.find(x=>x.id===_thPrev), v = themeEffVars(t);
-  bar.innerHTML = `<span class="thb-d"><i style="background:${v.accent}"></i><i style="background:${v.accent2}"></i><i style="background:${v.income}"></i></span><div class="thb-t"><small>تجربة الثيم · باقي <span id="thb-left"></span>ث — تنقّل بين الأقسام</small><b>${esc(t.name)}</b></div><button class="thb-ok thb-blink" onclick="confirmThemePreview()">✓ تطبيق</button><button class="thb-no thb-blink2" onclick="cancelThemePreview()">↩ رجوع</button><i class="thb-pg" id="thb-pg"></i>`;
-  bar.classList.add('on'); tickThemeBar();
+  const sw = [v.bg, v.card, v.accent, v.accent2, v.income, v.expense].map(c=>`<i style="background:${c}"></i>`).join('');
+  bar.innerHTML = `<div class="thb-top">
+      <div class="thb-ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" id="thb-arc" cx="22" cy="22" r="18" transform="rotate(-90 22 22)"/></svg><b id="thb-left"></b></div>
+      <div class="thb-t"><small>🧪 تجربة ثيم — تنقّل بين الأقسام لتراه</small><b>${esc(t.name)}</b><div class="thb-pal">${sw}</div></div>
+    </div>
+    <div class="thb-btns"><button class="thb-ok" onclick="confirmThemePreview()">✓ تطبيق الثيم</button><button class="thb-no" onclick="cancelThemePreview()">↩ رجوع</button></div>`;
+  bar.classList.add('trial'); bar.classList.add('on'); tickThemeBar();
 }
 function previewTheme(id){
   const th = THEMES.find(t=>t.id===id); if (!th) return;
@@ -5243,13 +5305,12 @@ function renderDashboard(){
   const dbSavingsBal = getSavingsBalance().balance;
   const combinedHero = reserveValHero + dbSavingsBal;
   // ── حلقة الصرف حول إجمالي الأموال (المخزون + الادخار): طول القوس = نسبة ما صُرف من دخل الدورة، ولونه بنفس منطق الحالة ──
-  const RING_C = 2*Math.PI*62;
   const rawPct = info.totalIncome>0 ? (info.expense/info.totalIncome)*100 : 0;
-  const arcLen = RING_C * Math.min(100, Math.max(0, info.pctSpent)) / 100;
-  const arc = document.getElementById('db-ring-arc');
-  arc.setAttribute('stroke-dasharray', `${arcLen.toFixed(2)} ${(RING_C-arcLen).toFixed(2)}`);
-  arc.style.stroke = `var(--${info.status})`;
-  arc.style.display = arcLen>0 ? '' : 'none';
+  { const pct = Math.min(100, Math.max(0, info.pctSpent)), col = `var(--${info.status})`;
+    const fill = document.getElementById('db-ring-fill'), wave = document.getElementById('db-ring-wave'), bd = document.getElementById('db-ring-arc');
+    if (fill) fill.setAttribute('transform', `translate(0 ${pct>0 ? (135 - 120*pct/100).toFixed(2) : 142})`);
+    if (wave) wave.style.fill = `color-mix(in srgb, ${col} 38%, transparent)`;
+    if (bd) bd.style.stroke = col; }
   const plainTotal = (combinedHero<0?'-':'') + fmtNum(Math.abs(combinedHero));
   const ringNum = document.getElementById('db-ring-total');
   ringNum.textContent = plainTotal;
@@ -5262,6 +5323,15 @@ function renderDashboard(){
   const dayLbl = (dt, withYear) => `${dt.getDate()} ${MONTH_NAMES[dt.getMonth()]}${withYear ? ' '+dt.getFullYear() : ''}`;
   const crossYear = info.start.getFullYear() !== info.end.getFullYear();
   document.getElementById('db-stamp-sub').textContent = `${dayLbl(info.start, crossYear)} ← ${dayLbl(info.end, crossYear)}`;
+  { const set = (id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v; };
+    set('db-cy-left', info.daysToGo===1 ? 'يوم واحد' : info.daysToGo===2 ? 'يومان' : fmtNum(info.daysToGo)+' '+(info.daysToGo<=10?'أيام':'يوماً'));
+    const dEl = document.getElementById('db-cy-daily');
+    if (dEl){ dEl.textContent = fmt(info.avgPerDay); dEl.style.color = info.avgPerDay<0 ? 'var(--expense)' : 'var(--income)'; }
+    const todayStr = dateKey(localToday());
+    const todayExp = excludeSavingsAndTransfers(state.transactions.filter(t=>t.date===todayStr)).filter(t=>t.type==='expense').reduce((t,x)=>t+x.amount,0);
+    set('db-cy-today', todayExp>0 ? fmt(todayExp) : '—');
+    const pr = document.getElementById('db-cy-prog'); if (pr) pr.style.width = Math.max(2,Math.min(100,info.elapsed/info.totalDays*100)).toFixed(1)+'%';
+    set('db-cy-prog-t', `اليوم ${fmtNum(info.elapsed)} من ${fmtNum(info.totalDays)} في الدورة`); }
   // ── الدورات السابقة: كل دورة بنفس عرض بطاقة الدورة الحالية (الفترة + جدول قبل · النهاية · الفرق) ──
   (function(){
     const el = document.getElementById('db-prev-cycle'); if(!el) return;
@@ -7599,7 +7669,30 @@ function renderSalaryHero(){
   if (sal>0 && salaryTxsIn(info.sStr, info.eStr).length) parts.push('ℹ️ هذه الدورة تُحسب من عملية «راتب» مسجّلة');
   chips.innerHTML = parts.map(x=>`<span class="sal-chip">${x}</span>`).join('');
 }
+function renderSettingsMenu(){
+  const el = document.getElementById('set-menu'); if (!el) return;
+  const st = state.settings, th = THEMES.find(t=>t.id===st.theme) || THEMES[0];
+  const font = FONT_OPTIONS.find(f=>f.id===st.fontChoice) || FONT_OPTIONS[0];
+  const num = (NUMBER_OPTIONS.find(n=>n.id===st.numberStyle) || NUMBER_OPTIONS[0]).name;
+  const days = st.lastBackupAt ? Math.floor((Date.now()-st.lastBackupAt)/86400000) : null;
+  const backup = days===null ? 'لم تأخذ نسخة احتياطية بعد' : days===0 ? 'آخر نسخة: اليوم' : 'آخر نسخة قبل '+fmtNum(days)+' '+(days===1?'يوم':days<=10?'أيام':'يوماً');
+  const items = (arr) => `<div class="st-grp">${arr.map(x=>`<button type="button" class="st-i${x.d?' danger':''}" style="--c:${x.c}" onclick="showPage('${x.p}')"><span class="st-ic">${x.ic}</span><span class="st-t"><b>${x.t}</b><small>${x.s}</small></span><span class="st-go">‹</span></button>`).join('')}</div>`;
+  const grp = (t,arr) => `<div class="st-g">${t}</div>${items(arr)}`;
+  el.innerHTML = `<div class="st-hero"><span class="st-hero-ic">⚙️</span><div><b>إعدادات دورتي</b><div class="st-chips"><span>🧾 ${fmtNum(state.transactions.length)} عملية</span><span>🏷️ ${fmtNum(state.categories.length)} فئة</span><span>🎨 ${esc(th.name)}</span></div></div></div>`
+    + grp('💰 المال والدورة', [
+        { p:'settings-salary', ic:'💵', c:'var(--income)', t:'الراتب والدورة', s: st.salary>0 ? esc(fmt(st.salary))+' · ينزل يوم '+fmtNum(st.payday||27) : 'لم يُحدَّد الراتب بعد' },
+        { p:'settings-cats', ic:'🏷️', c:'var(--accent)', t:'الفئات', s: fmtNum(state.categories.length)+' فئة · الادخار والأساسية والمضافة' } ])
+    + grp('🎨 المظهر', [
+        { p:'settings-colors', ic:'🎨', c:'var(--accent2)', t:'الألوان', s: esc(th.name)+' · '+fmtNum(THEMES.length)+' ثيم' },
+        { p:'settings-bg', ic:'🖼️', c:'var(--savings-in)', t:'الخلفية', s: esc(bgCurrentName()) },
+        { p:'settings-font', ic:'🔤', c:'#2f8fc4', t:'الخط والأرقام', s: esc(font.name)+' · '+esc(num) } ])
+    + grp('🗄️ البيانات', [
+        { p:'settings-data', ic:'🗄️', c:'var(--income)', t:'البيانات', s: backup },
+        { p:'settings-delete', ic:'🗑️', c:'var(--expense)', d:true, t:'إعادة الضبط والحذف', s:'الألوان، الأهداف، العمليات، أو كل شيء' } ])
+    + `<div class="st-ft">🔒 بياناتك محفوظة على جهازك فقط</div>`;
+}
 function fillSettingsForm(){
+  renderSettingsMenu();
   document.getElementById('st-salary').value = state.settings.salary||'';
   document.getElementById('st-payday').value = state.settings.payday||'';
   document.getElementById('st-payday-time').value = state.settings.paydayTime||'09:00';
@@ -8220,12 +8313,14 @@ function sanitizeBackup(d){
   if (Array.isArray(src.notifications)){
     const seenN = new Set();
     st.notifications = src.notifications
-      .filter(n=>n && typeof n==='object' && ['cycle','limit','due','sub','event'].includes(n.type) && Number(n.at)>0 && Number(n.at)<4102444800000 && (n.type!=='cycle' || (isValidDateStr(n.sStr) && isValidDateStr(n.eStr))))
+      .filter(n=>n && typeof n==='object' && ['cycle','quarter','year','limit','due','sub','event'].includes(n.type) && Number(n.at)>0 && Number(n.at)<4102444800000 && (!['cycle','quarter','year'].includes(n.type) || (isValidDateStr(n.sStr) && isValidDateStr(n.eStr))))
       .slice(0,200)
-      .map(n=>({ id:(typeof n.id==='string' && SAFE_ID_RE.test(n.id)) ? n.id : uid(), type:n.type, k:typeof n.k==='string'?n.k.slice(0,120):'', title:typeof n.title==='string'?n.title.slice(0,120):'', body:typeof n.body==='string'?n.body.slice(0,240):'', icon:typeof n.icon==='string'?n.icon.slice(0,8):'', color:(typeof n.color==='string' && /^var\(--[a-z0-9-]+\)$/.test(n.color))?n.color:'', go:(n.go && typeof n.go==='object' && !Array.isArray(n.go))?n.go:null, at:Number(n.at), read:n.read===true, pinned:n.pinned===true, sStr:isValidDateStr(n.sStr)?n.sStr:'', eStr:isValidDateStr(n.eStr)?n.eStr:'', psStr:isValidDateStr(n.psStr)?n.psStr:'', peStr:isValidDateStr(n.peStr)?n.peStr:'' }))
+      .map(n=>({ id:(typeof n.id==='string' && SAFE_ID_RE.test(n.id)) ? n.id : uid(), type:n.type, k:typeof n.k==='string'?n.k.slice(0,120):'', title:typeof n.title==='string'?n.title.slice(0,120):'', body:typeof n.body==='string'?n.body.slice(0,240):'', icon:typeof n.icon==='string'?n.icon.slice(0,8):'', color:(typeof n.color==='string' && /^var\(--[a-z0-9-]+\)$/.test(n.color))?n.color:'', go:(n.go && typeof n.go==='object' && !Array.isArray(n.go))?n.go:null, at:Number(n.at), read:n.read===true, pinned:n.pinned===true, sStr:isValidDateStr(n.sStr)?n.sStr:'', eStr:isValidDateStr(n.eStr)?n.eStr:'', psStr:isValidDateStr(n.psStr)?n.psStr:'', peStr:isValidDateStr(n.peStr)?n.peStr:'', q:(Number.isInteger(n.q) && n.q>=1 && n.q<=4)?n.q:0, y:(Number.isInteger(n.y) && n.y>=2000 && n.y<=2200)?n.y:0 }))
       .filter(n=>{ if (seenN.has(n.id)) return false; seenN.add(n.id); return true; });
   }
   if (isValidDateStr(src.notifProcessed)) st.notifProcessed = src.notifProcessed;
+  if (isValidDateStr(src.notifProcessedQ)) st.notifProcessedQ = src.notifProcessedQ;
+  if (isValidDateStr(src.notifProcessedY)) st.notifProcessedY = src.notifProcessedY;
   if (Array.isArray(src.notifSeen)) st.notifSeen = src.notifSeen.filter(x=>typeof x==='string').slice(-600).map(x=>x.slice(0,120));
 
   return { transactions: txs, categories: cats.length ? cats : null, settings: st, skipped };
@@ -8312,8 +8407,8 @@ const RESET_ACTS = {
   paydays:{ i:'📅', t:'مسح أيام النزول لكل شهر', m:'سيُمسح التحديد اليدوي لكل شهر، ويرجع الاكتشاف التلقائي من عمليات الراتب واليوم الافتراضي.', d:'تم مسح أيام النزول', f(){ state.settings.paydayByMonth = {}; } },
   limits:{ i:'🏷️', t:'إلغاء حدود الفئات', m:'سيُمسح الحد الشهري لكل فئات الصرف.', d:'تم إلغاء حدود الفئات', f(){ state.categories.forEach(c=>{ if (c.limit) c.limit = 0; }); } },
   plans:{ i:'🧭', t:'مسح خطط التخطيط', m:'ستُمسح تقسيمات الرواتب المحفوظة لكل الدورات.', d:'تم مسح خطط التخطيط', f(){ delete state.settings.planCycles; resetPlanMemory(); } },
-  settings:{ i:'⚙️', t:'إعادة ضبط كل الإعدادات', m:'الراتب ويوم النزول والعملة والأهداف والمظهر سترجع للافتراضي. عملياتك وفئاتك تبقى كما هي.', d:'تمت إعادة ضبط الإعدادات', f(){ const lb = state.settings.lastBackupAt; const keep = { events:state.settings.events, debts:state.settings.debts, subs:state.settings.subs, notifications:state.settings.notifications, notifProcessed:state.settings.notifProcessed, notifSeen:state.settings.notifSeen }; state.settings = JSON.parse(JSON.stringify(SETTINGS_DEFAULTS)); state.settings.lastBackupAt = lb; Object.entries(keep).forEach(([k,v])=>{ if (v) state.settings[k] = v; }); resetPlanMemory(); applyTheme('pop'); applyFontAndNumberSettings(); applyBg(); } },
-  tx:{ i:'🧾', t:'حذف العمليات فقط', m:'ستُحذف كل العمليات المسجّلة نهائياً، وتبقى الفئات والإعدادات. خذ نسخة احتياطية أولاً.', d:'تم حذف كل العمليات', f(){ state.transactions = []; state.settings.notifications = []; delete state.settings.notifProcessed; } },
+  settings:{ i:'⚙️', t:'إعادة ضبط كل الإعدادات', m:'الراتب ويوم النزول والعملة والأهداف والمظهر سترجع للافتراضي. عملياتك وفئاتك تبقى كما هي.', d:'تمت إعادة ضبط الإعدادات', f(){ const lb = state.settings.lastBackupAt; const keep = { events:state.settings.events, debts:state.settings.debts, subs:state.settings.subs, notifications:state.settings.notifications, notifProcessed:state.settings.notifProcessed, notifProcessedQ:state.settings.notifProcessedQ, notifProcessedY:state.settings.notifProcessedY, notifSeen:state.settings.notifSeen }; state.settings = JSON.parse(JSON.stringify(SETTINGS_DEFAULTS)); state.settings.lastBackupAt = lb; Object.entries(keep).forEach(([k,v])=>{ if (v) state.settings[k] = v; }); resetPlanMemory(); applyTheme('pop'); applyFontAndNumberSettings(); applyBg(); } },
+  tx:{ i:'🧾', t:'حذف العمليات فقط', m:'ستُحذف كل العمليات المسجّلة نهائياً، وتبقى الفئات والإعدادات. خذ نسخة احتياطية أولاً.', d:'تم حذف كل العمليات', f(){ state.transactions = []; state.settings.notifications = []; delete state.settings.notifProcessed; delete state.settings.notifProcessedQ; delete state.settings.notifProcessedY; } },
 };
 function resetAct(k){
   if (k==='cats'){ restoreDefaultCategories(); return; }
@@ -9266,9 +9361,10 @@ new MutationObserver(muts=>{
 const NOTIF_TTL_DAYS = 30;
 let _notifDay = '', _undoNotif = null;
 function notifList(){ return state.settings.notifications || (state.settings.notifications = []); }
+function notifTtlDays(n){ return (n && (n.type==='quarter' || n.type==='year')) ? 60 : NOTIF_TTL_DAYS; }
 function purgeNotifications(){
-  const list = notifList(), cutoff = Date.now() - NOTIF_TTL_DAYS*86400000;
-  const keep = list.filter(n=> n.pinned || n.at >= cutoff);
+  const list = notifList(), now = Date.now();
+  const keep = list.filter(n=> n.pinned || n.at >= now - notifTtlDays(n)*86400000);
   if (keep.length === list.length) return false;
   state.settings.notifications = keep;
   return true;
@@ -9301,11 +9397,37 @@ function checkNotifications(force, quiet){
     fresh++; changed = true;
   });
   if (done.length){ const newest = done[done.length-1].eStr; if (!last || newest > last){ state.settings.notifProcessed = newest; changed = true; } }
+  { const sm = checkSummaries(done, list, hh, mm, nowMs); if (sm){ fresh += sm; changed = true; } }
   if (fresh) state.settings.notifications = list.sort((a,b)=>a.at-b.at).slice(-200);
   fresh += checkReminders();
   if (fresh || changed) save();
   updateNotifBadge();
   if (fresh && !quiet) showToast(`✉️ وصلك ${fresh===1?'تنبيه جديد':fmtNum(fresh)+' تنبيهات جديدة'}`, 3600);
+}
+// ملخص ربعي (كل ٣ دورات: تُجمَّع الدورات حسب شهر بدايتها) وملخص سنوي (دورات بدأت في السنة نفسها)
+function checkSummaries(done, list, hh, mm, nowMs){
+  const st = state.settings, ttl = 60*86400000;
+  const hasTx = r => state.transactions.some(t=>t.date>=r.sStr && t.date<=r.eStr);
+  let added = 0;
+  [['quarter','notifProcessedQ'],['year','notifProcessedY']].forEach(([type,key])=>{
+    const ends = done.filter(r=> type==='quarter' ? [2,5,8,11].includes(r.start.getMonth()) : r.start.getMonth()===11);
+    const last = st[key] || '';
+    ends.forEach(r=>{
+      if (last && r.eStr<=last) return;
+      const y = r.start.getFullYear(), q = Math.floor(r.start.getMonth()/3)+1;
+      const group = done.filter(x=> x.start.getFullYear()===y && (type==='year' || Math.floor(x.start.getMonth()/3)+1===q));
+      const used = group.filter(hasTx);
+      if (used.length<2) return;
+      if (list.some(n=>n.type===type && n.eStr===r.eStr)) return;
+      const startNext = new Date(r.end.getFullYear(), r.end.getMonth(), r.end.getDate()+1, hh, mm);
+      const at = Math.min(startNext.getTime(), nowMs);
+      if (nowMs - at > ttl) return;
+      list.push({ id:uid(), type, at, read:false, pinned:type==='year', sStr:group[0].sStr, eStr:r.eStr, psStr:'', peStr:'', q:type==='quarter'?q:0, y });
+      added++;
+    });
+    if (ends.length){ const newest = ends[ends.length-1].eStr; if (!last || newest>last) st[key] = newest; }
+  });
+  return added;
 }
 function checkReminders(){
   const list = notifList();
@@ -9373,7 +9495,7 @@ function genNotifCard(n){
       <div class="nt-btns"><button class="${n.pinned?'on':''}" onclick="toggleNotifPin('${n.id}')" aria-label="تثبيت التنبيه" aria-pressed="${n.pinned}">📌</button><button onclick="deleteNotif('${n.id}')" aria-label="حذف التنبيه">🗑️</button></div>
     </div>
     ${n.body?`<div class="nt-msg">${esc(n.body)}</div>`:''}
-    <div class="nt-ttl">${n.pinned?'📌 مثبّت — لا يُحذف تلقائياً':'⏳ يُحذف تلقائياً '+notifDeleteIn(n.at)}</div>
+    <div class="nt-ttl">${n.pinned?'📌 مثبّت — لا يُحذف تلقائياً':'⏳ يُحذف تلقائياً '+notifDeleteIn(n)}</div>
     ${n.go?`<div class="sb-rn" style="margin-top:8px"><button onclick="notifGo('${n.id}')">عرض ›</button></div>`:''}
   </div>`;
 }
@@ -9382,9 +9504,106 @@ function notifTimeText(ms){
   const d = new Date(ms), h = d.getHours(), m = d.getMinutes();
   return `${DAY_NAMES[d.getDay()]} ${fmtNum(d.getDate())} ${MONTH_NAMES[d.getMonth()]} · ${digAr(h%12||12)}:${digAr(String(m).padStart(2,'0'))} ${h<12?'ص':'م'}`;
 }
-function notifDeleteIn(ms){
-  const left = Math.max(0, Math.ceil((ms + NOTIF_TTL_DAYS*86400000 - Date.now())/86400000));
+function notifDeleteIn(n){
+  const left = Math.max(0, Math.ceil((n.at + notifTtlDays(n)*86400000 - Date.now())/86400000));
   return left===0 ? 'اليوم' : left===1 ? 'بعد يوم' : left===2 ? 'بعد يومين' : `بعد ${fmtNum(left)} ${left<=10?'أيام':'يوماً'}`;
+}
+const NOTIF_Q_NAMES = ['','الأول','الثاني','الثالث','الرابع'];
+let _notifFilter = 'all';
+function setNotifFilter(k){ _notifFilter = k; renderNotifSheet(); }
+function ntCatTotals(sStr, eStr){
+  const by = {};
+  excludeSavingsAndTransfers(state.transactions.filter(t=>t.date>=sStr && t.date<=eStr)).filter(t=>t.type==='expense').forEach(t=>{ by[t.category] = (by[t.category]||0) + t.amount; });
+  return by;
+}
+function ntDiff(cur, prev){
+  if (prev===null || prev===undefined) return '';
+  const d = Math.round((cur-prev)*100)/100;
+  if (d===0) return '<small style="color:var(--ink-soft)">↔️ بلا تغيّر</small>';
+  const pct = prev>0 ? ` (${fmtNum(Math.round(Math.abs(d)/prev*100))}٪)` : '';
+  return `<small style="color:${d>0?'var(--expense)':'var(--income)'};font-weight:800">${d>0?'▲':'▼'} ${fmt(Math.abs(d))}${pct}</small>`;
+}
+function ntHead(n, icon, title, sub){
+  return `<div class="nt-h">
+      <span class="nt-ic">${icon}</span>
+      <div class="nt-t"><b>${title}${n.read?'':' <i class="nt-new">جديد</i>'}</b><small>⏰ ${notifTimeText(n.at)} · ${sub}</small></div>
+      <div class="nt-btns"><button class="${n.pinned?'on':''}" onclick="toggleNotifPin('${n.id}')" aria-label="${n.pinned?'إلغاء التثبيت':'تثبيت التنبيه'}" aria-pressed="${n.pinned}">📌</button><button onclick="deleteNotif('${n.id}')" aria-label="حذف التنبيه">🗑️</button></div>
+    </div>`;
+}
+function ntLife(n){ return `<div class="nt-ttl">${n.pinned?'📌 مثبّت — لا يُحذف تلقائياً':'⏳ يُحذف تلقائياً '+notifDeleteIn(n)}</div>`; }
+function ntRangeTxt(s,e){ const a = parseLocalDate(s), b = parseLocalDate(e); return `${a.getDate()} ${MONTH_NAMES[a.getMonth()]} ← ${b.getDate()} ${MONTH_NAMES[b.getMonth()]}`; }
+function ntCycLbl(d){
+  const h = hijriFmt ? hijriFmt.format(d) : '';
+  return `${fmtNum(d.getDate())} ${MONTH_NAMES[d.getMonth()]}${h?`<br><small style="color:var(--ink-soft);font-weight:600;font-size:9px">${h}</small>`:''}`;
+}
+function notifQuarterCard(n){
+  const all = getCycleReserve().filter(r=>!r.isCurrent);
+  const hasTx = r => state.transactions.some(t=>t.date>=r.sStr && t.date<=r.eStr);
+  const rows = all.filter(r=>r.sStr>=n.sStr && r.eStr<=n.eStr);
+  const i0 = rows.length ? all.findIndex(r=>r.sStr===rows[0].sStr) : -1;
+  const data = rows.map((r,i)=>{
+    const prev = i>0 ? rows[i-1] : (i0>0 ? all[i0-1] : null), sv = getSavingsPeriodStats(r.sStr, r.eStr);
+    return { r, has:hasTx(r), spend:r.spend, earn:r.earn, svNet:sv.dep-sv.wd, prev:(prev && hasTx(prev)) ? prev.spend : null };
+  });
+  const used = data.filter(x=>x.has);
+  const tSpend = used.reduce((t,x)=>t+x.spend,0), tEarn = used.reduce((t,x)=>t+x.earn,0), tSv = used.reduce((t,x)=>t+x.svNet,0);
+  const prevRows = i0>0 ? all.slice(Math.max(0,i0-3), i0).filter(hasTx) : [];
+  const prevSpend = prevRows.length ? prevRows.reduce((t,r)=>t+r.spend,0) : null;
+  const trs = data.map(x=> x.has
+    ? `<tr><td>${ntCycLbl(x.r.start)}</td><td style="color:var(--expense)">${fmt(x.spend)}<br>${ntDiff(x.spend, x.prev)}</td><td style="color:var(--income)">${fmt(x.earn)}</td><td style="color:${x.svNet>=0?'var(--savings-in)':'var(--expense)'}">${x.svNet?fmt(x.svNet):'—'}</td></tr>`
+    : `<tr><td>${ntCycLbl(x.r.start)}</td><td colspan="3" style="color:var(--ink-soft)">لا بيانات</td></tr>`).join('');
+  const hi = used.length>1 ? used.reduce((a,b)=>b.spend>a.spend?b:a) : null, lo = used.length>1 ? used.reduce((a,b)=>b.spend<a.spend?b:a) : null;
+  const cur = ntCatTotals(n.sStr, n.eStr), pc = prevRows.length ? ntCatTotals(prevRows[0].sStr, prevRows[prevRows.length-1].eStr) : null;
+  const top = Object.entries(cur).sort((a,b)=>b[1]-a[1])[0];
+  let rise = null;
+  if (pc) Object.entries(cur).forEach(([id,v])=>{ const p = pc[id]||0, d = v-p; if (p>0 && d>0 && (!rise || d>rise.d)) rise = { id, d, p, v }; });
+  const cn = id => { const c = getCat(id); return `${esc(c.emoji)} ${esc(c.name)}`; };
+  const lines = [
+    hi && lo && hi!==lo ? `<div class="nt-kv">🔥 أعلى دورة صرفاً: <b>${ntRangeTxt(hi.r.sStr,hi.r.eStr)}</b> (${fmt(hi.spend)})</div><div class="nt-kv">🧘 أقلها: <b>${ntRangeTxt(lo.r.sStr,lo.r.eStr)}</b> (${fmt(lo.spend)})</div>` : '',
+    top ? `<div class="nt-kv">🥇 أكبر فئة صرفاً: <b>${cn(top[0])}</b> (${fmt(top[1])})</div>` : '',
+    rise ? `<div class="nt-kv">📈 أكثر فئة ارتفاعاً عن الربع السابق: <b>${cn(rise.id)}</b> (+${fmt(rise.d)})</div>` : '',
+  ].join('');
+  return `<div class="nt-c${n.read?'':' new'}" style="--c:var(--accent2)">
+    ${ntHead(n,'📊',`ملخص الربع ${NOTIF_Q_NAMES[n.q]||''} ${digAr(n.y||'')}`.trim(), ntRangeTxt(n.sStr,n.eStr))}
+    <table class="qk-tb" style="margin-top:10px"><colgroup><col style="width:25%"><col style="width:33%"><col style="width:21%"><col style="width:21%"></colgroup>
+      <thead><tr><th>الدورة</th><th>الصرف · الفرق عن السابقة</th><th>الدخل</th><th>صافي الادخار</th></tr></thead>
+      <tbody>${trs}</tbody>
+      <tfoot><tr class="res"><td>المجموع</td><td style="color:var(--expense)">${fmt(tSpend)}${prevSpend!==null?'<br>'+ntDiff(tSpend, prevSpend):''}</td><td style="color:var(--income)">${fmt(tEarn)}</td><td style="color:${tSv>=0?'var(--savings-in)':'var(--expense)'}">${tSv?fmt(tSv):'—'}</td></tr></tfoot></table>
+    ${prevSpend!==null?'<div class="nt-ttl">الفرق في الصف الأخير مقارنةً بالربع السابق.</div>':''}
+    ${lines?`<div class="nt-cmp" style="--k:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)">${lines}</div>`:''}
+    ${ntLife(n)}
+  </div>`;
+}
+function notifYearCard(n){
+  const all = getCycleReserve().filter(r=>!r.isCurrent);
+  const hasTx = r => state.transactions.some(t=>t.date>=r.sStr && t.date<=r.eStr);
+  const rows = all.filter(r=>r.sStr>=n.sStr && r.eStr<=n.eStr && hasTx(r));
+  if (!rows.length) return `<div class="nt-c" style="--c:var(--accent)">${ntHead(n,'🗓️',`ملخص سنة ${digAr(n.y||'')}`,'')}<div class="nt-msg">لا توجد بيانات لهذه السنة.</div>${ntLife(n)}</div>`;
+  const sv = rows.map(r=>getSavingsPeriodStats(r.sStr,r.eStr));
+  const earn = rows.reduce((t,r)=>t+r.earn,0), spend = rows.reduce((t,r)=>t+r.spend,0), svNet = sv.reduce((t,x)=>t+x.dep-x.wd,0);
+  const first = rows[0], lastR = rows[rows.length-1];
+  const byQ = [1,2,3,4].map(q=>{ const rs = rows.filter(r=>Math.floor(r.start.getMonth()/3)+1===q); return rs.length ? { q, spend:rs.reduce((t,r)=>t+r.spend,0), net:rs.reduce((t,r)=>t+r.earn-r.spend,0) } : null; }).filter(Boolean);
+  const bestQ = byQ.length>1 ? byQ.reduce((a,b)=>b.net>a.net?b:a) : null, worstQ = byQ.length>1 ? byQ.reduce((a,b)=>b.net<a.net?b:a) : null;
+  const prevRows = all.filter(r=>r.start.getFullYear()===(n.y||0)-1 && hasTx(r));
+  const cur = ntCatTotals(n.sStr, n.eStr), pc = prevRows.length ? ntCatTotals(prevRows[0].sStr, prevRows[prevRows.length-1].eStr) : null;
+  const tops = Object.entries(cur).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const catRows = tops.map(([id,v])=>{ const c = getCat(id), p = pc ? (pc[id]||0) : null;
+    return `<div class="ledger-row"><span>${esc(c.emoji)} ${esc(c.name)}</span><span class="ledger-fill"></span><span class="ledger-val">${fmt(v)}${p!==null && p>0 ? '<br>'+ntDiff(v,p) : ''}</span></div>`; }).join('');
+  const prevSpend = prevRows.length ? prevRows.reduce((t,r)=>t+r.spend,0) : null;
+  const row = (l,v,c) => `<div class="ledger-row"><span>${l}</span><span class="ledger-fill"></span><span class="ledger-val" style="${c?'color:'+c:''}">${v}</span></div>`;
+  return `<div class="nt-c${n.read?'':' new'}" style="--c:var(--accent)">
+    ${ntHead(n,'🗓️',`ملخص سنة ${digAr(n.y||'')}`, `${fmtNum(rows.length)} دورة · ${ntRangeTxt(n.sStr,n.eStr)}`)}
+    <div style="margin-top:10px">
+      ${row('💰 إجمالي الدخل', fmt(earn), 'var(--income)')}
+      ${row('💸 إجمالي الصرف', fmt(spend)+(prevSpend!==null?'<br>'+ntDiff(spend,prevSpend):''), 'var(--expense)')}
+      ${row('= الصافي', fmt(earn-spend), earn-spend>=0?'var(--income)':'var(--expense)')}
+      ${row('🏦 صافي الادخار', fmt(svNet), svNet>=0?'var(--savings-in)':'var(--expense)')}
+      ${row('📈 المخزون: بداية ← نهاية السنة', `${fmt(first.carryIn)} ← ${fmt(lastR.reserve)}`)}
+    </div>
+    ${bestQ && worstQ && bestQ!==worstQ ? `<div class="nt-cmp" style="--k:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)"><div class="nt-kv">🏆 أفضل ربع (أعلى صافٍ): <b>الربع ${NOTIF_Q_NAMES[bestQ.q]}</b> (${fmt(bestQ.net)})</div><div class="nt-kv">📉 أضعف ربع: <b>الربع ${NOTIF_Q_NAMES[worstQ.q]}</b> (${fmt(worstQ.net)})</div></div>` : ''}
+    ${catRows?`<div class="nt-sec">🥇 أكبر الفئات صرفاً${pc?' · مقارنةً بالسنة الماضية':''}</div>${catRows}`:''}
+    ${ntLife(n)}
+  </div>`;
 }
 function renderNotifSheet(){
   const box = document.getElementById('notif-body'); if (!box) return;
@@ -9392,7 +9611,12 @@ function renderNotifSheet(){
   const unread = list.filter(n=>!n.read).length, pinned = list.filter(n=>n.pinned).length;
   const firstTx = state.transactions.length ? state.transactions.map(t=>t.date).sort()[0] : '';
   const range = (s,e) => { const a = parseLocalDate(s), b = parseLocalDate(e); return `${a.getDate()} ${MONTH_NAMES[a.getMonth()]} ← ${b.getDate()} ${MONTH_NAMES[b.getMonth()]}`; };
-  const cards = list.map(n=>{
+  const isSum = n => ['cycle','quarter','year'].includes(n.type);
+  const nSum = list.filter(isSum).length, nRem = list.length - nSum;
+  const shown = list.filter(n=> _notifFilter==='sum' ? isSum(n) : _notifFilter==='rem' ? !isSum(n) : true);
+  const cards = shown.map(n=>{
+    if (n.type==='quarter') return notifQuarterCard(n);
+    if (n.type==='year') return notifYearCard(n);
     if (n.type!=='cycle') return genNotifCard(n);
     const spend = cycleFlow(n.sStr, n.eStr).spend;
     let cmp, k = 'var(--ink-soft)', note = '';
@@ -9404,7 +9628,7 @@ function renderNotifSheet(){
       else cmp = `↔️ نفس صرف الدورة التي قبلها (${fmt(prev)})`;
       if (firstTx && firstTx > n.psStr && firstTx <= n.peStr) note = '💡 بدأ تسجيلك في الدورة التي قبلها من منتصفها، فقد تكون المقارنة غير دقيقة.';
     } else cmp = '💡 هذه أول دورة تُسجَّل، فما فيه دورة قبلها للمقارنة.';
-    const life = n.pinned ? '📌 مثبّت — لا يُحذف تلقائياً' : `⏳ يُحذف تلقائياً ${notifDeleteIn(n.at)}`;
+    const life = n.pinned ? '📌 مثبّت — لا يُحذف تلقائياً' : `⏳ يُحذف تلقائياً ${notifDeleteIn(n)}`;
     return `<div class="nt-c${n.read?'':' new'}" style="--c:${k==='var(--ink-soft)'?'var(--accent)':k};--k:${k}">
       <div class="nt-h">
         <span class="nt-ic">📊</span>
@@ -9421,8 +9645,9 @@ function renderNotifSheet(){
       <div class="nt-cnt">${notifCountText(list.length)}<small>${unread ? fmtNum(unread)+' جديد' : (list.length ? 'كلها مقروءة' : '')}${pinned ? (unread||list.length ? ' · ' : '')+fmtNum(pinned)+' مثبّت' : ''}</small></div>
       <div class="nt-acts"><button onclick="clearNotifs()"${list.some(n=>!n.pinned)?'':' disabled'}>🗑️ مسح غير المثبّتة</button></div>
     </div>
-    <div class="nt-note">⏳ تُحذف التنبيهات تلقائياً بعد ${fmtNum(NOTIF_TTL_DAYS)} يوماً من وقتها، إلا التي تثبّتها 📌. وتقدر تحذف أي تنبيه بنفسك.</div>
-    ${list.length ? `<div class="nt-list">${cards}</div>` : `<div class="nt-empty">✉️<br>لا توجد تنبيهات حالياً<small>يصلك تنبيه بعد نهاية كل دورة راتب، فيه كم صرفت وهل هو أقل أو أكثر من الدورة التي قبلها</small></div>`}`;
+    <div class="nt-note">⏳ تُحذف التنبيهات تلقائياً بعد ${fmtNum(NOTIF_TTL_DAYS)} يوماً من وقتها (${fmtNum(60)} يوماً للملخصات الربعية والسنوية)، إلا التي تثبّتها 📌. والملخص السنوي يُثبَّت تلقائياً. وتقدر تحذف أي تنبيه بنفسك.</div>
+    ${list.length ? `<div class="dv-seg" style="margin:0 0 12px">${[['all','الكل',list.length],['sum','📊 ملخصات',nSum],['rem','⏰ تذكيرات',nRem]].map(([k,l,c])=>`<button class="${_notifFilter===k?'on':''}" onclick="setNotifFilter('${k}')">${l} <em>${fmtNum(c)}</em></button>`).join('')}</div>` : ''}
+    ${shown.length ? `<div class="nt-list">${cards}</div>` : list.length ? `<div class="nt-empty">📭<br>لا توجد تنبيهات في هذا التبويب</div>` : `<div class="nt-empty">✉️<br>لا توجد تنبيهات حالياً<small>يصلك تنبيه بعد نهاية كل دورة راتب، فيه كم صرفت وهل هو أقل أو أكثر من الدورة التي قبلها</small></div>`}`;
 }
 function openNotifSheet(){
   checkNotifications(true, true);
