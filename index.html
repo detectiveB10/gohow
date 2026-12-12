@@ -2255,9 +2255,234 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
 .cy-act:active{ transform:scale(.97); }
 .cy-card .cy-ring-in{ padding:0 22px; }
 .cy-card .cy-ring-lbl{ font-size:9.5px; font-weight:800; }
-@keyframes cyWave{ from{ transform:translateX(0); } to{ transform:translateX(150px); } }
-.cy-wave{ animation:cyWave 7s linear infinite; }
-@media (prefers-reduced-motion:reduce){ .cy-wave{ animation:none; } }
+/* ===== ساعة نزول الراتب: بطاقات أرقام ===== */
+.cdx{ padding:12px 12px 10px; border-radius:22px; }
+.cdx-h{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:10px; }
+.cdx-h b{ font-size:13px; font-weight:900; }
+.cdx-h small{ font-size:10px; font-weight:700; opacity:.75; text-align:left; }
+.cdx-row{ display:flex; align-items:center; justify-content:center; gap:4px; direction:rtl; }
+.cdx-u{ flex:1; min-width:0; padding:8px 2px 7px; border-radius:14px; background:color-mix(in srgb,var(--clock-num,var(--bg)) 13%,transparent); text-align:center; }
+.cdx-u b{ display:block; font-size:28px; font-weight:900; line-height:1.1; font-variant-numeric:tabular-nums; direction:ltr; }
+.cdx-u small{ display:block; margin-top:3px; font-size:10px; font-weight:800; opacity:.8; }
+.cdx-s{ flex:none; font-size:20px; font-weight:900; opacity:.5; animation:cdxBlink 1s ease-in-out infinite; }
+@keyframes cdxBlink{ 50%{ opacity:.15; } }
+.cdx-bar{ height:6px; margin-top:12px; border-radius:4px; background:color-mix(in srgb,var(--clock-num,var(--bg)) 20%,transparent); overflow:hidden; }
+.cdx-bar i{ display:block; height:100%; border-radius:4px; background:var(--accent2); }
+.cdx-f{ display:flex; justify-content:space-between; margin-top:6px; font-size:10.5px; font-weight:700; opacity:.8; }
+@media (prefers-reduced-motion:reduce){ .cdx-s{ animation:none; } }
+
+/* ===== ساعة نزول الراتب: لمسة جمالية (خلفية متوهجة + بطاقات قلّابة + شريط لامع) ===== */
+.cd2.cdx{ position:relative; overflow:hidden; padding:15px 13px 13px; border:1px solid color-mix(in srgb,var(--clock-num,var(--bg)) 15%,transparent); border-radius:26px; background:radial-gradient(120% 95% at 100% 0%,color-mix(in srgb,var(--accent) 40%,transparent),transparent 62%),radial-gradient(90% 85% at 0% 100%,color-mix(in srgb,var(--accent2) 30%,transparent),transparent 62%),var(--clock-bg,var(--ink)); box-shadow:0 18px 30px -18px rgba(0,0,0,.6), inset 0 1px 0 color-mix(in srgb,var(--clock-num,var(--bg)) 18%,transparent); }
+.cdx-h{ margin-bottom:13px; }
+.cdx-h b{ font-size:14px; letter-spacing:.2px; }
+.cdx-h small{ padding:2px 10px; border-radius:20px; background:color-mix(in srgb,var(--clock-num,var(--bg)) 14%,transparent); opacity:1; font-size:10px; }
+.cdx-row{ gap:5px; }
+.cdx-u{ position:relative; padding:11px 2px 8px; border:1px solid color-mix(in srgb,var(--clock-num,var(--bg)) 16%,transparent); border-radius:16px; background:linear-gradient(180deg,color-mix(in srgb,var(--clock-num,var(--bg)) 20%,transparent),color-mix(in srgb,var(--clock-num,var(--bg)) 7%,transparent)); box-shadow:inset 0 1px 0 color-mix(in srgb,var(--clock-num,var(--bg)) 22%,transparent), 0 10px 16px -10px rgba(0,0,0,.55); }
+.cdx-u::before{ content:""; position:absolute; inset-inline:0; top:calc(50% - 7px); height:1px; background:color-mix(in srgb,#000 32%,transparent); }
+.cdx-u::after{ content:""; position:absolute; top:calc(50% - 10px); inset-inline-start:-2px; width:4px; height:7px; border-radius:2px; background:var(--clock-bg,var(--ink)); }
+.cdx-u b{ position:relative; z-index:1; font-size:33px; text-shadow:0 2px 8px rgba(0,0,0,.35); }
+.cdx-u small{ margin-top:5px; font-size:10px; letter-spacing:.3px; }
+.cdx-u:last-child{ border-color:color-mix(in srgb,var(--accent2) 60%,transparent); box-shadow:0 0 18px color-mix(in srgb,var(--accent2) 38%,transparent), inset 0 1px 0 color-mix(in srgb,var(--clock-num,var(--bg)) 22%,transparent); }
+.cdx-s{ font-size:22px; color:var(--accent2); opacity:.9; }
+.cdx-bar{ position:relative; height:8px; margin-top:15px; overflow:visible; border-radius:5px; }
+.cdx-bar i{ position:relative; background:linear-gradient(90deg,var(--accent),var(--accent2)); box-shadow:0 0 10px color-mix(in srgb,var(--accent2) 55%,transparent); }
+.cdx-bar i::after{ content:""; position:absolute; top:50%; inset-inline-end:-5px; width:12px; height:12px; margin-top:-6px; border-radius:50%; background:var(--clock-num,var(--bg)); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent2) 60%,transparent); }
+.cdx-f{ margin-top:9px; padding:0 2px; font-size:11px; }
+
+/* ===== ساعة نزول الراتب: رقم الأيام الكبير + ساعة رقمية + شريط أيام الدورة ===== */
+.cd2.cdy{ position:relative; overflow:hidden; padding:14px 14px 12px; border:1px solid color-mix(in srgb,var(--clock-num,var(--bg)) 14%,transparent); border-radius:26px; background:radial-gradient(70% 60% at 50% 0%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 70%),var(--clock-bg,var(--ink)); box-shadow:0 18px 30px -18px rgba(0,0,0,.6); text-align:center; }
+.cdy-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12.5px; font-weight:900; }
+.cdy-top small{ padding:2px 10px; border-radius:20px; background:color-mix(in srgb,var(--clock-num,var(--bg)) 14%,transparent); font-size:10px; font-weight:700; }
+.cdy-hero{ display:flex; align-items:baseline; justify-content:center; gap:8px; margin:8px 0 2px; }
+.cdy-hero b{ font-size:62px; font-weight:900; line-height:1; font-variant-numeric:tabular-nums; text-shadow:0 4px 18px color-mix(in srgb,var(--accent) 60%,transparent); }
+.cdy-hero span{ font-size:17px; font-weight:900; opacity:.85; }
+.cdy-hms{ display:inline-flex; align-items:center; gap:7px; margin:6px auto 0; padding:6px 18px; border-radius:30px; background:color-mix(in srgb,var(--clock-num,var(--bg)) 12%,transparent); border:1px solid color-mix(in srgb,var(--clock-num,var(--bg)) 16%,transparent); font-size:24px; font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:1px; }
+.cdy-hms i{ font-style:normal; opacity:.45; animation:cdxBlink 1s ease-in-out infinite; }
+.cdy-hms .s{ color:var(--accent2); }
+.cdy-dots{ display:grid; gap:3px; margin-top:14px; }
+.cdy-dots i{ display:block; height:9px; border-radius:3px; border:1px solid color-mix(in srgb,var(--clock-num,var(--bg)) 30%,transparent); }
+.cdy-dots i.p{ background:color-mix(in srgb,var(--clock-num,var(--bg)) 55%,transparent); border-color:transparent; }
+.cdy-dots i.t{ background:var(--accent2); border-color:var(--accent2); box-shadow:0 0 10px var(--accent2); }
+.cdy-f{ display:flex; justify-content:space-between; margin-top:8px; font-size:10.5px; font-weight:700; opacity:.8; }
+@media (prefers-reduced-motion:reduce){ .cdy-hms i{ animation:none; } }
+
+/* ===== ساعة نزول الراتب: تحسينات إضافية ===== */
+.cd2.cdy{ padding:15px 15px 13px; background:radial-gradient(75% 60% at 50% 0%,color-mix(in srgb,var(--accent) 36%,transparent),transparent 70%),radial-gradient(70% 50% at 50% 115%,color-mix(in srgb,var(--accent2) 26%,transparent),transparent 70%),var(--clock-bg,var(--ink)); box-shadow:0 20px 34px -18px rgba(0,0,0,.65), inset 0 1px 0 color-mix(in srgb,var(--clock-num,var(--bg)) 16%,transparent); }
+.cdy-top{ padding-bottom:10px; border-bottom:1px solid color-mix(in srgb,var(--clock-num,var(--bg)) 14%,transparent); }
+.cdy-hero{ margin:12px 0 4px; }
+.cdy-hero b{ font-size:68px; background:linear-gradient(180deg,var(--clock-num,var(--bg)) 35%,color-mix(in srgb,var(--accent2) 75%,var(--clock-num,var(--bg)))); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; text-shadow:none; filter:drop-shadow(0 4px 14px color-mix(in srgb,var(--accent) 55%,transparent)); }
+.cdy-hero span{ font-size:18px; }
+.cdy-hms{ margin-top:8px; padding:7px 22px; background:linear-gradient(180deg,color-mix(in srgb,var(--clock-num,var(--bg)) 17%,transparent),color-mix(in srgb,var(--clock-num,var(--bg)) 7%,transparent)); box-shadow:inset 0 1px 0 color-mix(in srgb,var(--clock-num,var(--bg)) 20%,transparent), 0 8px 14px -8px rgba(0,0,0,.5); font-size:26px; }
+.cdy-hms .s{ text-shadow:0 0 12px color-mix(in srgb,var(--accent2) 70%,transparent); }
+.cdy-dots{ gap:4px; margin-top:16px; }
+.cdy-dots i{ height:10px; border-radius:5px; }
+.cdy-dots i.p{ background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 60%,var(--accent2))); opacity:.85; }
+.cdy-dots i.t{ animation:cdyPulse 1.6s ease-in-out infinite; }
+@keyframes cdyPulse{ 50%{ box-shadow:0 0 3px var(--accent2); transform:scaleY(.8); } }
+.cdy-f{ margin-top:10px; font-size:11px; }
+@media (prefers-reduced-motion:reduce){ .cdy-dots i.t{ animation:none; } }
+
+/* ===== الساعات والدقائق والثواني: حلقات صغيرة ===== */
+.cdy-rings{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:270px; margin:12px auto 0; }
+.cdy-r{ text-align:center; }
+.cdy-rw{ position:relative; width:100%; max-width:74px; aspect-ratio:1; margin:0 auto; }
+.cdy-rw svg{ display:block; width:100%; height:100%; }
+.cdy-rw b{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; font-variant-numeric:tabular-nums; direction:ltr; }
+.cdy-r small{ display:block; margin-top:4px; font-size:10.5px; font-weight:800; opacity:.85; }
+
+/* ===== اسم الدخل (دخل إضافي): شارات صفراء للقديم وبيضاء لما أضفته ===== */
+.inn-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.inn-chip{ display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border:1.5px solid var(--line); border-radius:20px; font-family:var(--font-body),sans-serif; font-size:12px; font-weight:800; cursor:pointer; }
+.inn-chip small{ font-size:9.5px; font-weight:700; opacity:.65; }
+.inn-chip.y{ background:#f7c325; border-color:#d9a800; color:#171717; }
+.inn-chip.w{ background:#fff; border-color:#d6d6d6; color:#171717; }
+.inn-chip.none{ background:transparent; border-style:dashed; color:var(--ink-soft); }
+.inn-chip.on{ box-shadow:0 0 0 2.5px var(--accent); }
+.inn-chip:active{ transform:scale(.96); }
+.inn-lg{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:7px; font-size:10px; font-weight:700; color:var(--ink-soft); }
+.inn-lg span{ display:flex; align-items:center; gap:5px; }
+.inn-lg i{ width:11px; height:11px; border-radius:50%; border:1px solid #bbb; display:block; }
+.inn-lg i.y{ background:#f7c325; border-color:#d9a800; } .inn-lg i.w{ background:#fff; }
+
+/* ===== أيام الشهر: إطار أصفر نابض لليوم الذي فيه عملية «دخل إضافي/أخرى» بلا اسم ===== */
+.hm-c.noname{ border:2px solid #f7c325; animation:hmNoName 1.5s ease-in-out infinite; }
+@keyframes hmNoName{ 0%,100%{ box-shadow:0 0 0 0 rgba(247,195,37,.0); border-color:#f7c325; } 50%{ box-shadow:0 0 0 4px rgba(247,195,37,.5); border-color:#ffe27a; } }
+.hm-nn{ display:inline-block; width:14px; height:14px; border:2px solid #f7c325; border-radius:5px; box-shadow:0 0 0 2px rgba(247,195,37,.4); }
+@media (prefers-reduced-motion:reduce){ .hm-c.noname{ animation:none; box-shadow:0 0 0 3px rgba(247,195,37,.45); } }
+
+/* ===== اليوم: نبض أصفر لما بلا اسم (شريط الأسبوع + صف العملية) ===== */
+.dh-d.noname{ border-color:#f7c325; animation:hmNoName 1.5s ease-in-out infinite; }
+.dtx.noname{ border-radius:14px; animation:dayNoName 1.5s ease-in-out infinite; }
+@keyframes dayNoName{ 0%,100%{ box-shadow:inset 0 0 0 2px #f7c325, 0 0 0 0 rgba(247,195,37,0); } 50%{ box-shadow:inset 0 0 0 2px #ffe27a, 0 0 0 4px rgba(247,195,37,.45); } }
+@media (prefers-reduced-motion:reduce){ .dh-d.noname{ animation:none; box-shadow:0 0 0 3px rgba(247,195,37,.45); } .dtx.noname{ animation:none; box-shadow:inset 0 0 0 2px #f7c325; } }
+
+/* ===== «أخرى» بلا اسم: نبض أسود (وإذا اجتمع الاثنان في يوم واحد يتبادلان) ===== */
+.hm-nn.k{ border-color:#000; box-shadow:0 0 0 2px rgba(255,255,255,.55), 0 0 0 3px rgba(0,0,0,.35); }
+.hm-c.noname.nn-k, .dh-d.noname.nn-k{ border-color:#000; animation:nnPulseK 1.5s ease-in-out infinite; }
+.hm-c.noname.nn-yk, .dh-d.noname.nn-yk{ animation:nnPulseYK 2.4s ease-in-out infinite; }
+.dtx.noname.nn-k{ animation:nnRowK 1.5s ease-in-out infinite; }
+@keyframes nnPulseK{ 0%,100%{ box-shadow:0 0 0 1px rgba(255,255,255,.4), 0 0 0 0 rgba(0,0,0,0); } 50%{ box-shadow:0 0 0 1px rgba(255,255,255,.55), 0 0 0 5px rgba(0,0,0,.55); } }
+@keyframes nnPulseYK{ 0%,100%{ border-color:#f7c325; box-shadow:0 0 0 4px rgba(247,195,37,.5); } 50%{ border-color:#000; box-shadow:0 0 0 1px rgba(255,255,255,.5), 0 0 0 5px rgba(0,0,0,.55); } }
+@keyframes nnRowK{ 0%,100%{ box-shadow:inset 0 0 0 2px #000, 0 0 0 1px rgba(255,255,255,.35), 0 0 0 0 rgba(0,0,0,0); } 50%{ box-shadow:inset 0 0 0 2px #000, 0 0 0 1px rgba(255,255,255,.5), 0 0 0 4px rgba(0,0,0,.5); } }
+@media (prefers-reduced-motion:reduce){ .hm-c.noname.nn-k, .dh-d.noname.nn-k, .hm-c.noname.nn-yk, .dh-d.noname.nn-yk{ animation:none; } .hm-c.noname.nn-k, .dh-d.noname.nn-k{ box-shadow:0 0 0 3px rgba(0,0,0,.5); } .dtx.noname.nn-k{ animation:none; box-shadow:inset 0 0 0 2px #000; } }
+
+/* ===== خانة «تحتاج مراجعة» في صفحة اليوم ===== */
+.rvw{ margin-bottom:14px; padding:12px 12px 2px; border:2px solid #f7c325; border-radius:20px; background:color-mix(in srgb,#f7c325 13%,var(--card)); box-shadow:0 10px 20px -14px rgba(247,195,37,.8); }
+.rvw-h{ margin-bottom:10px; }
+.rvw-h b{ display:flex; align-items:center; gap:8px; font-size:14px; font-weight:900; }
+.rvw-h b em{ padding:0 9px; border-radius:20px; background:#f7c325; color:#171717; font-style:normal; font-size:11px; font-weight:900; }
+.rvw-h small{ display:block; margin-top:2px; font-size:10.5px; font-weight:700; color:var(--ink-soft); }
+.rvw .dgrp{ background:var(--card); }
+
+/* ===== زر «تحتاج مراجعة» في صفحة اليوم ===== */
+.rvb{ display:block; width:100%; margin:0 0 12px; padding:11px 14px; border:2px solid #f7c325; border-radius:16px; background:color-mix(in srgb,#f7c325 16%,var(--card)); color:var(--ink); font-family:var(--font-body),sans-serif; text-align:right; cursor:pointer; box-shadow:0 8px 16px -12px rgba(247,195,37,.9); }
+.rvb:active{ transform:scale(.98); }
+.rvb-t{ display:flex; align-items:center; gap:8px; font-size:14px; font-weight:900; }
+.rvb-t em{ padding:0 10px; border-radius:20px; background:#f7c325; color:#171717; font-style:normal; font-size:12px; font-weight:900; }
+.rvb small{ display:block; margin-top:2px; font-size:10.5px; font-weight:700; color:var(--ink-soft); }
+
+/* ===== زر المراجعة بجانب «تحويل» في لوحة التحكم ===== */
+.cy-actions{ display:flex; gap:8px; }
+.cy-act{ flex:1; }
+.cy-act.main{ flex:1.4; }
+.cy-act.rv{ border:2px solid #f7c325; background:color-mix(in srgb,#f7c325 18%,var(--card)); }
+.cy-act.rv em{ margin-inline-start:4px; padding:0 8px; border-radius:20px; background:#f7c325; color:#171717; font-style:normal; font-size:11px; font-weight:900; }
+
+/* ===== تقسيمات جديدة باسم + ربط مع دورة الراتب ===== */
+.pl-ct{ position:relative; cursor:default; }
+.pl-tile input.pl-cname{ font-size:12.5px; font-weight:800; color:var(--ink-soft); padding-inline-end:22px; }
+.pl-tile input.pl-cname::placeholder{ font-size:12.5px; font-weight:700; }
+.pl-cx{ position:absolute; top:5px; inset-inline-end:6px; width:22px; height:22px; padding:0; border:none; border-radius:50%; background:color-mix(in srgb,var(--ink) 9%,transparent); color:var(--ink-soft); font-size:11px; font-weight:900; cursor:pointer; }
+.pl-cpct{ display:block; min-height:12px; font-size:10px; font-weight:700; color:var(--ink-soft); }
+.pl-lk{ margin-top:14px; padding:10px 12px 4px; border:1px solid var(--line); border-radius:16px; background:color-mix(in srgb,var(--accent) 6%,var(--card)); text-align:right; }
+.pl-lk-h{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:4px; font-size:12.5px; font-weight:900; }
+.pl-lk-h small{ font-size:10px; font-weight:700; color:var(--ink-soft); }
+.pl-lk .ledger-row{ font-size:12.5px; padding:6px 0; }
+
+/* ===== إعداد التقسيم: تصميم صفوف (بدل البلاطات) ===== */
+.pl-tiles{ display:flex; flex-direction:column; gap:8px; }
+.pl-tile{ display:grid; grid-template-columns:1fr 122px; align-items:center; gap:4px 10px; padding:9px 12px; border:1px solid var(--line); border-inline-start:7px solid var(--c); border-radius:18px; background:linear-gradient(100deg,color-mix(in srgb,var(--c) 11%,var(--card)),var(--card) 72%); box-shadow:0 8px 14px -12px rgba(0,0,0,.45); cursor:text; }
+.pl-tile:focus-within{ box-shadow:0 0 0 2px var(--c), 0 8px 14px -12px rgba(0,0,0,.45); }
+.pl-tile-l{ margin:0; font-size:13px; font-weight:900; color:var(--ink); }
+.pl-tile-l::before{ width:1.35em; height:1.35em; margin-inline-end:8px; vertical-align:-.3em; color:var(--c); }
+.pl-tile input{ width:100%; padding:7px 10px; border-radius:12px; background:color-mix(in srgb,var(--c) 10%,transparent); font-size:19px; text-align:end; direction:ltr; }
+.pl-tile input:focus{ background:color-mix(in srgb,var(--c) 16%,transparent); }
+.pl-tile input::placeholder{ font-size:17px; }
+.pl-ct{ grid-template-areas:"name amt" "pct amt"; cursor:default; }
+.pl-ct .pl-cname{ grid-area:name; width:100%; padding:6px 8px; background:transparent; font-size:13.5px; font-weight:900; color:var(--ink); text-align:start; direction:rtl; border-bottom:1px dashed color-mix(in srgb,var(--ink) 25%,transparent); border-radius:0; }
+.pl-ct .pl-camt{ grid-area:amt; }
+.pl-ct .pl-cpct{ grid-area:pct; padding:0 8px; }
+.pl-ct .pl-csv{ grid-area:pct; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:0 8px; }
+.pl-ct .pl-csv .pl-cpct{ padding:0; flex:1; }
+.pl-csave{ flex:none; padding:3px 12px; border:2px solid var(--ink); border-radius:20px; background:var(--accent); color:var(--on-accent); font-family:var(--font-body),sans-serif; font-size:11px; font-weight:900; cursor:pointer; }
+.pl-cx{ top:-8px; inset-inline-start:-8px; inset-inline-end:auto; background:var(--card); border:1px solid var(--line); box-shadow:0 3px 8px rgba(0,0,0,.2); }
+.pl-tile input.pl-cname{ padding-inline-end:8px; }
+.pl-lk{ margin-top:14px; padding:12px 14px 12px; border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line)); border-radius:20px; background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 10%,var(--card)),var(--card) 65%); }
+.pl-lk-h{ margin-bottom:6px; font-size:13px; }
+.pl-lk .ledger-row{ padding:7px 0; border-bottom:1px dashed color-mix(in srgb,var(--ink) 18%,transparent); }
+.pl-lk .ledger-row:last-child{ margin-top:8px; padding:9px 12px; border:none; border-radius:14px; background:color-mix(in srgb,var(--accent2) 22%,transparent); font-weight:900; font-size:13.5px; }
+button.btn[onclick="addPlanCustom()"]{ border:2px dashed var(--accent); color:var(--accent); background:color-mix(in srgb,var(--accent) 7%,transparent); font-weight:900; padding:11px; }
+
+/* ===== إعداد التقسيم: ثلاث مجموعات متوازنة بنفس الوزن البصري ===== */
+.pl-setup .pl-grp{ margin-top:12px; padding:14px; border-radius:18px; border:1px solid var(--line); background:var(--card); box-shadow:0 8px 18px -16px rgba(0,0,0,.4); }
+.pl-setup .pl-grp:first-of-type{ margin-top:14px; }
+.pl-setup .pl-grp-h{ display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; color:var(--ink); margin:0 0 12px; }
+.pl-setup .pl-grp-h::after{ content:""; flex:1; height:1px; background:var(--line); }
+.pl-setup .pl-grp .switch-row{ margin-bottom:12px; }
+.pl-setup .pl-grp .pl-hero-num{ margin-top:2px; }
+.pl-setup .pl-grp .pl-inc{ margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
+.pl-setup .pl-grp-sum .pl-lk{ margin-top:0; }
+
+/* ===== بطاقات التقسيمات الجديدة ===== */
+#pl-custom-tiles{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.pl-cc{ position:relative; display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:18px; border:1px solid var(--line); border-inline-start:6px solid var(--c); background:var(--card); box-shadow:0 8px 14px -14px rgba(0,0,0,.45); min-width:0; }
+.pl-cc-top{ display:flex; align-items:center; gap:8px; }
+.pl-cc-dot{ flex:none; width:10px; height:10px; border-radius:50%; background:var(--c); }
+.pl-cc-name{ flex:1; min-width:0; padding:4px 0; border:none; border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 25%,transparent); border-radius:0; background:transparent; color:var(--ink); font-family:var(--font-body),sans-serif; font-size:13px; font-weight:800; }
+.pl-cc-name:focus{ outline:none; border-bottom-color:var(--c); }
+.pl-cc-del{ flex:none; width:24px; height:24px; padding:0; border:none; border-radius:50%; background:color-mix(in srgb,var(--ink) 8%,transparent); color:var(--ink-soft); font-size:11px; font-weight:900; cursor:pointer; }
+.pl-cc-amt{ display:flex; align-items:baseline; gap:6px; padding:8px 10px; border-radius:12px; background:color-mix(in srgb,var(--c) 10%,transparent); }
+.pl-cc-val{ flex:1; min-width:0; padding:0; border:none; background:transparent; color:var(--ink); font-family:var(--font-body),sans-serif; font-size:20px; font-weight:900; text-align:end; direction:ltr; }
+.pl-cc-val:focus{ outline:none; }
+.pl-cc-val::placeholder{ font-size:13px; font-weight:700; opacity:.55; }
+.pl-cc-unit{ font-size:11px; font-weight:800; color:var(--ink-soft); }
+.pl-cc-bot{ display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.pl-cc .pl-cpct{ display:block; min-height:12px; padding:0; font-size:10.5px; font-weight:700; color:var(--ink-soft); }
+.pl-cc .pl-csave{ flex:none; padding:4px 12px; border:none; border-radius:20px; background:var(--c); color:#fff; font-family:var(--font-body),sans-serif; font-size:11px; font-weight:900; cursor:pointer; }
+@media (max-width:380px){ #pl-custom-tiles{ grid-template-columns:1fr; } }
+
+/* ===== بطاقة التقسيم الافتراضي (مبسّطة) ===== */
+.pl-defcard{ padding:12px; border-radius:16px; border:1px solid var(--line); background:var(--card); margin-bottom:14px; }
+.pl-defcard-h{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12.5px; font-weight:800; margin-bottom:10px; }
+.pl-defcard-h b{ font-size:12px; font-weight:900; color:var(--ink-soft); }
+.pl-defcard-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.pl-defcard-row .fgroup{ flex:1; min-width:0; margin-bottom:0; }
+.pl-defcard-row input{ transition:opacity .2s; }
+.pl-defcard-row input.pl-ghost{ opacity:.45; font-style:italic; }
+.pl-def-sum{ font-size:11px; font-weight:700; text-align:center; margin:8px 0 0; color:var(--ink-soft); }
+.pl-defcard-btns{ display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+.pl-defcard-btns .btn{ flex:1 1 auto; }
+
+/* ===== ملخص الربط: بطاقات بدل الجدول ===== */
+.pl-switch-line{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:6px 0 10px; }
+.pl-switch-t{ font-size:12.5px; font-weight:800; }
+.pl-switch-s{ font-size:10.5px; color:var(--ink-soft); margin-top:2px; }
+.pl-st-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.pl-st{ display:flex; flex-direction:column; gap:3px; padding:9px 10px; border-radius:12px; border:1px solid var(--line); background:var(--card); min-width:0; }
+.pl-st small{ font-size:10px; font-weight:700; color:var(--ink-soft); }
+.pl-st b{ font-size:14px; font-weight:900; word-break:break-word; }
+/* ===== التقسيم الجديد: عرض عادي مع زر تحرير ===== */
+.pl-cc-ro .pl-cc-top{ align-items:center; }
+.pl-cc-title{ flex:1; min-width:0; font-size:13px; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pl-cc-btn{ flex:none; padding:4px 10px; border:none; border-radius:20px; background:color-mix(in srgb,var(--c) 18%,transparent); color:var(--ink); font-family:var(--font-body),sans-serif; font-size:11px; font-weight:800; cursor:pointer; }
+.pl-cc-figs{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:12px; background:color-mix(in srgb,var(--c) 10%,transparent); }
+.pl-cc-figs b{ font-size:18px; font-weight:900; }
+.pl-cc-figs small{ font-size:10.5px; font-weight:700; color:var(--ink-soft); }
+
+/* ===== وضع التعبئة: تلقائي / أقسّمه بنفسي ===== */
+.pl-mode{ display:flex; gap:6px; margin:0 0 12px; }
+.pl-mode-btn{ flex:1; padding:7px 10px; border-radius:20px; border:1.5px solid var(--line); background:var(--card); color:var(--ink-soft); font-family:var(--font-body),sans-serif; font-size:12px; font-weight:800; cursor:pointer; }
+.pl-mode-btn.on{ background:var(--accent); color:var(--on-accent); border-color:transparent; }
 </style>
 </head>
 <body>
@@ -2305,17 +2530,17 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
           <span class="cy-badge">📖 دورة الراتب الحالية</span>
           <span class="cy-range" id="db-stamp-sub"></span>
         </div>
+        <div id="db-countdown" style="margin-bottom:12px"></div>
         <div class="cy-main">
           <div class="cy-ring-wrap" id="db-ring" role="img">
             <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
-              <defs><clipPath id="cy-clip"><circle cx="75" cy="75" r="60"/></clipPath></defs>
-              <circle cx="75" cy="75" r="60" style="fill:color-mix(in srgb,var(--ink) 5%,var(--card))"/>
-              <g clip-path="url(#cy-clip)">
-                <g id="db-ring-fill" style="transition:transform .7s ease" transform="translate(0 140)">
-                  <g class="cy-wave"><path id="db-ring-wave" d="M-150 0 Q-112.5 -8 -75 0 T0 0 T75 0 T150 0 T225 0 T300 0 V160 H-150Z"/></g>
-                </g>
+              <g fill="none" stroke-width="10" transform="rotate(135 75 75)">
+                <circle cx="75" cy="75" r="62" stroke-dasharray="204.52 389.56" style="stroke:color-mix(in srgb,var(--income) 28%,var(--card))"/>
+                <circle cx="75" cy="75" r="62" stroke-dasharray="58.43 389.56" stroke-dashoffset="-204.52" style="stroke:color-mix(in srgb,var(--accent2) 34%,var(--card))"/>
+                <circle cx="75" cy="75" r="62" stroke-dasharray="29.22 389.56" stroke-dashoffset="-262.95" style="stroke:color-mix(in srgb,var(--expense) 28%,var(--card))"/>
+                <circle id="db-ring-arc" cx="75" cy="75" r="62"/>
               </g>
-              <circle id="db-ring-arc" cx="75" cy="75" r="63.5" fill="none" style="stroke-width:5px"/>
+              <circle id="db-ring-knob" r="7" style="fill:var(--card);stroke-width:4px"/>
             </svg>
             <div class="cy-ring-in">
               <div class="cy-ring-lbl">إجمالي أموالك</div>
@@ -2332,9 +2557,8 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
         </div>
         <div class="cy-prog"><div class="cy-prog-bar"><i id="db-cy-prog"></i></div><div class="cy-prog-t" id="db-cy-prog-t"></div></div>
         <div id="db-compare" class="cy-cmp"></div>
-        <div class="cy-actions"><button class="cy-act main" onclick="openTxModal(dateKey(localToday()))">🧾 عملية جديدة</button><button class="cy-act" onclick="openTransferModal()">🔀 تحويل</button></div>
+        <div class="cy-actions"><button class="cy-act main" onclick="openTxModal(dateKey(localToday()))">🧾 عملية جديدة</button><button class="cy-act" onclick="openTransferModal()">🔀 تحويل</button><button type="button" class="cy-act rv" id="day-review-btn" style="display:none" onclick="openReviewSheet()" aria-label="تحتاج مراجعة">🟡 مراجعة <em id="day-review-n">0</em></button></div>
         <div id="db-ba"></div>
-        <div id="db-countdown"></div>
         <div id="db-prev-cycle" style="margin-top:10px"></div>
       </div>
 
@@ -2431,6 +2655,7 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
       <div class="row-gap" style="margin-bottom:10px">
         <button class="btn btn-accent btn-block dadd" style="margin:0;flex:1" onclick="openTxModal()">🧾 تسجيل عملية جديدة</button>
       </div>
+
       <div id="day-weekday-avg" class="davg"></div>
       <div id="day-list"></div>
     </section>
@@ -2819,14 +3044,9 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
           <span class="pl-cyc-line" id="pl-cyc-line"></span>
         </div>
 
-        <div class="switch-row pl-remember">
-          <div class="switch-row-text">
-            <div class="switch-row-title">💾 تذكّر التقسيم</div>
-            <div class="switch-row-sub" id="pl-remember-sub">فعّله لحفظ الراتب للتجربة والدخل الإضافي والمبالغ، فلا تكتبها كل مرة.</div>
-          </div>
-          <button class="switch-toggle" id="pl-remember-toggle" onclick="togglePlanRemember()"><div class="knob"></div></button>
-        </div>
-
+        <div class="pl-grp pl-grp-income">
+          <div class="pl-grp-h">١ · 💰 الدخل</div>
+        
         <div class="pl-hero-label" id="pl-hero-label">💰 الدخل المعتمد للتخطيط</div>
         <div class="pl-hero-num" id="pl-hero-base">—</div>
         <div class="pl-hero-cap" id="pl-base"></div>
@@ -2841,24 +3061,58 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
               <div id="pl-extra-total" style="font-size:11px;color:var(--ink-soft);margin-top:6px;text-align:center"></div>
             </div>
         </div>
+        </div>
+
+        <div class="pl-grp pl-grp-sum">
+          <div class="pl-grp-h">٢ · 📊 احسب التقسيم</div>
 
         <div id="pl-bar-wrap" style="position:relative;margin:0 0 18px">
           <div id="pl-bar" style="display:flex;height:54px;border-radius:14px;overflow:hidden;background:var(--line)">
             <div class="pl-seg" id="pl-bar-need" style="width:50%;background:var(--accent)"></div><div class="pl-seg" id="pl-bar-want" style="width:30%;background:var(--accent2)"></div><div class="pl-seg" id="pl-bar-save" style="width:20%;background:var(--income)"></div><div class="pl-seg" id="pl-bar-bills" style="width:0%;background:var(--expense)"></div>
           </div>
         </div>
+        <div id="pl-link-cyc" class="pl-lk"></div>
+        <div id="pl-total-pct" style="font-size:11.5px;font-weight:800;text-align:center;margin-top:12px"></div>
+        <div id="pl-rest" style="margin-top:10px"></div>
+        </div>
 
+        <div class="pl-grp pl-grp-dist">
+          <div class="pl-grp-h">٣ · 🧩 التوزيع</div>
+        <div class="pl-defcard" id="pl-def-card">
+          <div class="pl-defcard-h"><span>🧭 التقسيم الافتراضي</span><b id="pl-def-title">٥٠ / ٣٠ / ٢٠</b></div>
+          <div class="pl-defcard-row">
+            <div class="fgroup"><label>🏠 أساسيات ٪</label><input type="text" data-num="1" inputmode="decimal" id="pl-def-need" oninput="updPlanDefSum()"></div>
+            <div class="fgroup"><label>🎉 رغبات ٪</label><input type="text" data-num="1" inputmode="decimal" id="pl-def-want" oninput="updPlanDefSum()"></div>
+            <div class="fgroup"><label>🏦 ادخار ٪</label><input type="text" data-num="1" inputmode="decimal" id="pl-def-save" oninput="updPlanDefSum()"></div>
+          </div>
+          <div id="pl-def-sum" class="pl-def-sum"></div>
+          <div class="pl-defcard-btns">
+            <button class="btn btn-sm" onclick="applyPlanDefault()">🪄 تطبيق على الخانات الفاضية</button>
+            <button class="btn btn-ghost btn-sm" onclick="resetPlanDefault()">↩︎ الأصل</button>
+            <button class="btn btn-sm" onclick="savePlanDefault()">💾 حفظ</button>
+          </div>
+        </div>
+
+        <div class="pl-mode"><button type="button" class="pl-mode-btn" id="pl-mode-auto" onclick="setPlanAutoFill(true)">🤖 تلقائي</button><button type="button" class="pl-mode-btn" id="pl-mode-manual" onclick="setPlanAutoFill(false)">✋ أقسّمه بنفسي</button></div>
         <div class="pl-tiles-h">✏️ مبلغ كل بند <small>اضغط الرقم لتعديله، وإذا تركته فاضياً يُستخدم الافتراضي</small></div>
         <div class="pl-tiles" id="pl-strip">
+          <div class="pl-tile pl-remain" style="--c:var(--income);grid-column:1 / -1;width:100%" id="pl-remain-tile">
+            <span class="pl-tile-l" data-ic="💰">المتبقي</span>
+            <span id="pl-remain-val" style="display:block;font-size:19px;font-weight:900;text-align:end;padding:4px 2px">—</span>
+            <span id="pl-remain-pct" style="display:block;font-size:10px;font-weight:700;color:var(--ink-soft);text-align:end">من الراتب بعد كل التقسيمات</span>
+          </div>
+          <div class="pl-tile pl-remain" style="--c:var(--accent2);grid-column:1 / -1;width:100%" id="pl-auto-tile">
+            <span class="pl-tile-l">🤖 مجموع المتبقي تلقائي</span>
+            <span id="pl-auto-val" style="display:block;font-size:19px;font-weight:900;text-align:end;padding:4px 2px">—</span>
+            <span id="pl-auto-pct" style="display:block;font-size:10px;font-weight:700;color:var(--ink-soft);text-align:end"></span>
+          </div>
           <label class="pl-tile" style="--c:var(--accent)"><span class="pl-tile-l" data-ic="🏠" id="pl-lbl-need">أساسيات</span><input type="text" data-num="1" inputmode="decimal" min="0" id="pl-p-need" oninput="onPlanAmt()"><span id="pl-need" hidden></span></label>
           <label class="pl-tile" style="--c:var(--accent2)"><span class="pl-tile-l" data-ic="🎉" id="pl-lbl-want">رغبات</span><input type="text" data-num="1" inputmode="decimal" min="0" id="pl-p-want" oninput="onPlanAmt()"><span id="pl-want" hidden></span></label>
           <label class="pl-tile" style="--c:var(--income)"><span class="pl-tile-l" data-ic="🏦" id="pl-lbl-save">ادخار</span><input type="text" data-num="1" inputmode="decimal" min="0" id="pl-p-save" oninput="onPlanAmt()"><span id="pl-save" hidden></span></label>
-          <label class="pl-tile" style="--c:var(--expense)"><span class="pl-tile-l" data-ic="🧾" id="pl-lbl-bills">فواتير وأقساط</span><input type="text" data-num="1" inputmode="decimal" min="0" id="pl-p-bills" oninput="onPlanAmt()" placeholder="اختياري"><span id="pl-bills" hidden></span></label>
-        </div>
-        <div id="pl-total-pct" style="font-size:11.5px;font-weight:800;text-align:center;margin-top:12px"></div>
-        <div id="pl-rest" style="margin-top:10px"></div>
-        <button class="btn btn-ghost btn-block btn-sm" style="margin-top:12px" onclick="resetPlanSplit()">↺ التقسيم الافتراضي ٥٠ / ٣٠ / ٢٠</button>
 
+        </div>
+        <div class="pl-tiles" id="pl-custom-tiles" style="margin-top:10px"></div>
+                </div>
 
       </div>
 
@@ -2904,25 +3158,7 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
         </div>
       </details>
 
-      <details class="card pl-item" id="pl-card-bills" style="--c:var(--expense)">
-        <summary>
-          <div class="pl-item-top">
-            <div class="pl-ic" style="background:color-mix(in srgb,var(--expense) 28%,var(--card))">🧾</div>
-            <div class="pl-item-title">تسديد فواتير / أقساط<small>اختياري — قسط سيارة، جوال، سداد دين</small></div>
-            <span class="card-summary-arrow">▾</span>
-          </div>
-          <div id="pl-hd-bills"></div>
-        </summary>
-        <div class="pl-item-body">
-          <p style="font-size:11px;color:var(--ink-soft);margin-bottom:10px">اكتب بنودك ومبالغها، مثل: قسط سيارة، قسط جوال، سداد دين.</p>
-          <div id="pl-link-ui-bills"></div>
-          <div id="pl-manual-bills">
-            <div id="pl-rows-bills"></div>
-            <button class="btn btn-ghost btn-block btn-sm" onclick="addPlanListRow('bills')">➕ إضافة بند</button>
-          </div>
-          <div class="strip" style="margin-top:12px" id="pl-sum-bills"></div>
-        </div>
-      </details>
+
 
       <div class="card pl-save-card">
         <div class="card-title">🏦 الادخار والمستقبل <small>هدفك ودوراتك السابقة</small></div>
@@ -3230,6 +3466,12 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
         <div class="txs-lbl">👤 اسم الشخص <small>اختياري</small></div>
         <input type="text" id="tx-person" maxlength="40" placeholder="مثال: أحمد">
       </div>
+      <div id="tx-inname-wrap" style="display:none">
+        <div class="txs-lbl">🏷️ <span id="tx-inname-lbl">اسم الدخل</span> <small>اختياري — أضف اسماً أو تجاهل</small></div>
+        <div class="inn-chips" id="tx-inname-chips"></div>
+        <input type="text" id="tx-inname" maxlength="40" placeholder="اختر اسماً من الأعلى أو اكتب اسماً جديداً" oninput="renderIncomeNameChips()">
+        <div class="inn-lg"><span><i class="y"></i>من عملياتك القديمة (مأخوذ من الملاحظة)</span><span><i class="w"></i>أسماء أضفتها هنا</span></div>
+      </div>
       <div class="txs-lbl">📝 ملاحظة <small>اختياري</small></div>
       <input type="text" id="tx-note" placeholder="مثال: قهوة، بنزين...">
     </div>
@@ -3378,11 +3620,11 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
 <div class="sheet-overlay hidden" id="sheet-plan-about">
   <div class="sheet" style="max-width:560px">
     <div class="sheet-title"><span>🧭 عن تخطيط الراتب</span><button onclick="closeSheet('sheet-plan-about')">✕</button></div>
-    <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:18px;line-height:1.8">قاعدة بسيطة لتقسيم راتبك على ثلاثة بنود: ٥٠٪ احتياجات، ٣٠٪ رغبات، ٢٠٪ ادخار. تقدر تعدّلها بمبالغك أنت، وتضيف لها بند «تسديد فواتير وأقساط» إن وجد.</p>
+    <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:18px;line-height:1.8">قاعدة بسيطة لتقسيم راتبك على ثلاثة بنود: ٥٠٪ احتياجات، ٣٠٪ رغبات، ٢٠٪ ادخار. تقدر تعدّلها بمبالغك أنت، وتضيف لها تقسيمات جديدة بأسمائك (مثل «فواتير وأقساط») بزر «➕ تقسيم جديد».</p>
     <div class="settings-section" style="margin-bottom:22px">
       <div class="card-title">🛠️ كيف تستخدم الصفحة؟</div>
       <div class="ledger-row"><span><b>1.</b> اكتب راتباً للتجربة (اختياري) وأي دخل إضافي، وتقدر تضيف أكثر من مصدر. هذا لا يغيّر راتبك المحفوظ في الإعدادات.</span></div>
-      <div class="ledger-row"><span><b>2.</b> اكتب مبلغ كل بند: أساسيات، رغبات، ادخار، وتسديد فواتير / أقساط (اختياري). وإذا تركتها فارغة يُستخدم التقسيم الافتراضي ٥٠ و٣٠ و٢٠٪. يظهر لك «المتبقي بدون إنفاق» أو «الزايد عن الراتب».</span></div>
+      <div class="ledger-row"><span><b>2.</b> اكتب مبلغ كل بند: أساسيات، رغبات، ادخار، وأضف أي تقسيم آخر باسمه بزر «➕ تقسيم جديد». وتحته خانة «🔗 ربط مع دورة الراتب» تعرض دخل الدورة وصرفها الفعلي والمتبقي غير الموزّع. وإذا تركتها فارغة يُستخدم التقسيم الافتراضي ٥٠ و٣٠ و٢٠٪. يظهر لك «المتبقي بدون إنفاق» أو «الزايد عن الراتب».</span></div>
       <div class="ledger-row"><span><b>3.</b> في جداول الأساسيات والرغبات والفواتير أدرج بنودك ومبالغها يدوياً، أو فعّل «🔗 ربط مع الدورة» واختر فئاتك ليحسب المصروف الفعلي من عملياتك في دورة الراتب الحالية. والمتبقي من كل جدول يُحسب تلقائياً ولا يُعدَّل.</span></div>
       <div class="ledger-row"><span><b>4.</b> «🏦 الادخار والمستقبل»: رحلة رصيدك نحو هدف الادخار بمراحل ٢٥٪، وإيصال هذه الدورة، وخريطة بلاطات للدورات السابقة بلون حالة كل منها، وخط زمني لتفاصيلها مع التراكمي. وهدف الادخار هو نفس هدف حساب الادخار في الإعدادات.</span></div>
       <div class="ledger-row"><span><b>5.</b> مفتاح «💾 تذكّر التقسيم» يحفظ ما كتبته (وهو مفعّل افتراضياً). وإذا أطفأته يُمسح ويرجع فارغاً.</span></div>
@@ -3520,6 +3762,14 @@ input.bg-rng{ width:100%; padding:0; border:none; background:transparent; box-sh
   <div class="sheet">
     <div class="sheet-title"><span>✉️ التنبيهات</span><button onclick="closeSheet('sheet-notif')" aria-label="إغلاق">✕</button></div>
     <div id="notif-body"></div>
+  </div>
+</div>
+
+<!-- ===================== SHEET: تحتاج مراجعة ===================== -->
+<div class="sheet-overlay hidden" id="sheet-review">
+  <div class="sheet">
+    <div class="sheet-title"><span>🟡 تحتاج مراجعة</span><button onclick="closeSheet('sheet-review')" aria-label="إغلاق">✕</button></div>
+    <div id="review-body"></div>
   </div>
 </div>
 
@@ -4732,11 +4982,12 @@ function debtsOweLeft(){ return (state.settings.debts||[]).filter(d=>d.dir==='ow
 function renderDebtLink(){
   const w = document.getElementById('pl-debt-link-wrap'); if(!w) return;
   const owe = debtsOweLeft();
-  w.innerHTML = owe>0 ? `<div class="card"><div class="card-title">💵 من ديونك</div><div class="sal-note" style="margin:0 0 10px">المتبقي عليك من الديون والأقساط <b>${fmt(owe)}</b> — خصّصه لبند «فواتير وأقساط».</div><button class="btn btn-accent btn-block btn-sm" onclick="planFillBills(${round2p(owe)})">🧾 استخدمه في الفواتير والأقساط</button></div>` : '';
+  w.innerHTML = owe>0 ? `<div class="card"><div class="card-title">💵 من ديونك</div><div class="sal-note" style="margin:0 0 10px">المتبقي عليك من الديون والأقساط <b>${fmt(owe)}</b> — أضفه كتقسيم باسم «فواتير وأقساط».</div><button class="btn btn-accent btn-block btn-sm" onclick="planFillBills(${round2p(owe)})">➕ أضفه كتقسيم «فواتير وأقساط»</button></div>` : '';
 }
 function planFillBills(v){
-  const a = _plan.amounts || { need:0, want:0, save:0, bills:0 };
-  _plan.amounts = { ...a, bills:v }; persistPlan(); renderPlan(); showToast('🧾 تم تخصيصها للفواتير والأقساط');
+  const c = _plan.custom.find(x=>x.name==='فواتير وأقساط');
+  if (c) c.amount = v; else _plan.custom.push({ name:'فواتير وأقساط', amount:v });
+  _plRowsDirty = true; persistPlan(); renderPlan(); showToast('🧾 تمت إضافتها كتقسيم «فواتير وأقساط»');
 }
 function debtEnd(d,left){ const n = Math.ceil(left/d.plan), t = localToday(), e = new Date(t.getFullYear(), t.getMonth()+n-1, 1); return MONTH_NAMES[e.getMonth()]+' '+e.getFullYear(); }
 // ---------- الاشتراكات ----------
@@ -5287,15 +5538,18 @@ function updateStampCountdownTick(){
   const pct = span>0 ? Math.max(0, Math.min(100, ((now - stampCountdownStart)/span)*100)) : 100;
   const done = diffMs<=0;
   const tg = stampCountdownTarget, when = `${DAY_NAMES[tg.getDay()]} ${tg.getDate()} ${MONTH_NAMES[tg.getMonth()]} · ${digAr(String(tg.getHours()).padStart(2,'0')+':'+String(tg.getMinutes()).padStart(2,'0'))}`;
-  el.innerHTML = `<div class="cd2 cdr">
-    <div class="cd2-h">${done ? '🎉 حان موعد نزول الراتب' : '⏳ باقي على نزول الراتب'}</div>
-    <div class="cdr-ring">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--clock-num,var(--bg))" stroke-opacity=".18" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--accent2)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="${(314.16*Math.min(100,Math.max(0,pct))/100).toFixed(1)} 314.2"/></svg>
-      <div class="cdr-c"><b>${digAr(parts[0][0])}</b><small>${parts[0][0]===1?'يوم':'أيام'}</small></div>
-    </div>
-    <div class="cdr-hms" dir="ltr">${[1,2,3].map(i=>digAr(String(parts[i][0]).padStart(2,'0'))).join(' : ')}</div>
-    <div class="fc-when">${when}</div>
-    <div class="cd2-f">مرّ ${fmtNum(Math.floor(pct))}٪ من الدورة${done ? '' : ' · باقي '+fmtNum(parts[0][0])+(parts[0][0]===1?' يوم':parts[0][0]===2?' يومان':parts[0][0]<=10?' أيام':' يوماً')}</div>
+  const dl = parts[0][0], p2 = v => digAr(String(v).padStart(2,'0'));
+  const nDays = Math.max(1, Math.min(35, Math.round(span/86400000))), passed = Math.max(0, Math.min(nDays, Math.floor((now - stampCountdownStart)/86400000)));
+  const dots = Array.from({length:nDays}, (_,i)=>`<i class="${i<passed?'p':i===passed&&!done?'t':''}"></i>`).join('');
+  const RR = 25, CC = 2*Math.PI*RR;
+  const rg = (v,max,l,c) => { const a = CC*Math.min(1,v/max); return `<div class="cdy-r"><div class="cdy-rw"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="${RR}" fill="none" style="stroke:color-mix(in srgb,var(--clock-num,var(--bg)) 16%,transparent);stroke-width:5px"/><circle cx="30" cy="30" r="${RR}" fill="none" stroke-linecap="round" transform="rotate(-90 30 30)" style="stroke:${c};stroke-width:5px;stroke-dasharray:${a.toFixed(1)} ${(CC-a).toFixed(1)}"/></svg><b>${p2(v)}</b></div><small>${l}</small></div>`; };
+  const dTxt = dl===0 ? 'أقل من يوم' : dl===1 ? 'يوم' : dl===2 ? 'يومان' : dl<=10 ? 'أيام' : 'يوماً';
+  el.innerHTML = `<div class="cd2 cdy">
+    <div class="cdy-top"><span>${done ? '🎉 حان موعد نزول الراتب' : '⏳ باقي على نزول الراتب'}</span><small>${when}</small></div>
+    <div class="cdy-hero"><b>${digAr(dl)}</b><span>${dTxt}</span></div>
+    <div class="cdy-rings">${rg(parts[1][0],24,'ساعة','var(--accent)')}${rg(parts[2][0],60,'دقيقة','var(--income)')}${rg(parts[3][0],60,'ثانية','var(--accent2)')}</div>
+    <div class="cdy-dots" style="grid-template-columns:repeat(${nDays},1fr)">${dots}</div>
+    <div class="cdy-f"><span>اليوم ${fmtNum(Math.min(nDays,passed+1))} من ${fmtNum(nDays)}</span><span>مرّ ${fmtNum(Math.floor(pct))}٪ من الدورة</span></div>
   </div>`;
 }
 function renderDashboard(){
@@ -5306,11 +5560,11 @@ function renderDashboard(){
   const combinedHero = reserveValHero + dbSavingsBal;
   // ── حلقة الصرف حول إجمالي الأموال (المخزون + الادخار): طول القوس = نسبة ما صُرف من دخل الدورة، ولونه بنفس منطق الحالة ──
   const rawPct = info.totalIncome>0 ? (info.expense/info.totalIncome)*100 : 0;
-  { const pct = Math.min(100, Math.max(0, info.pctSpent)), col = `var(--${info.status})`;
-    const fill = document.getElementById('db-ring-fill'), wave = document.getElementById('db-ring-wave'), bd = document.getElementById('db-ring-arc');
-    if (fill) fill.setAttribute('transform', `translate(0 ${pct>0 ? (135 - 120*pct/100).toFixed(2) : 142})`);
-    if (wave) wave.style.fill = `color-mix(in srgb, ${col} 38%, transparent)`;
-    if (bd) bd.style.stroke = col; }
+  { const pct = Math.min(100, Math.max(0, info.pctSpent)), col = `var(--${info.status})`, C = 2*Math.PI*62, span = C*0.75;
+    const arc = document.getElementById('db-ring-arc'), kn = document.getElementById('db-ring-knob');
+    if (arc){ arc.setAttribute('stroke-dasharray', `${(span*pct/100).toFixed(2)} ${C.toFixed(2)}`); arc.style.stroke = col; arc.style.display = pct>0 ? '' : 'none'; }
+    const ang = (135 + pct*2.7)*Math.PI/180;
+    if (kn){ kn.setAttribute('cx',(75+62*Math.cos(ang)).toFixed(2)); kn.setAttribute('cy',(75+62*Math.sin(ang)).toFixed(2)); kn.style.stroke = col; } }
   const plainTotal = (combinedHero<0?'-':'') + fmtNum(Math.abs(combinedHero));
   const ringNum = document.getElementById('db-ring-total');
   ringNum.textContent = plainTotal;
@@ -5390,6 +5644,7 @@ function renderDashboard(){
   document.getElementById('db-daily-savings').textContent = fmt(dbSavingsBal/info.daysToGo);
   document.getElementById('db-daily-total').textContent = fmt(dbTotalRemaining/info.daysToGo);
 
+  updateReviewBtn();
   renderSpendAlert(info);
   renderSalaryNote(info);
   renderCycleComparison();
@@ -5504,12 +5759,12 @@ function renderDayWeekStrip(d){
     const x = new Date(start.getFullYear(), start.getMonth(), start.getDate()+i);
     const ds = dateKey(x);
     const exp = excludeSavingsAndTransfers(getTxForDate(ds)).filter(t=>t.type==='expense').reduce((a,t)=>a+t.amount,0);
-    return { x, ds, exp, has:getTxForDate(ds).length>0 };
+    return { x, ds, exp, has:getTxForDate(ds).length>0, nn:unnamedKind(getTxForDate(ds)) };
   });
   const mx = Math.max(...days.map(v=>v.exp), 1);
   el.innerHTML = days.map(v=>{
     const h = v.exp>0 ? Math.max(8, Math.round(v.exp/mx*100)) : 0;
-    return `<button class="dh-d${v.ds===curStr?' sel':''}${v.ds===todayStr?' today':''}" onclick="goToDay('${v.ds}')">
+    return `<button class="dh-d${v.ds===curStr?' sel':''}${v.ds===todayStr?' today':''}${v.nn?' noname nn-'+v.nn:''}" onclick="goToDay('${v.ds}')">
       <em>${DAY_NAMES[v.x.getDay()]}</em>
       <span class="dh-dn">${v.x.getDate()}</span>
       <i class="dh-bar"><u style="height:${h}%"></u></i>
@@ -5553,6 +5808,7 @@ function renderDay(){
   avgEl.style.display = avgInfo ? '' : 'none';
 
   const list = document.getElementById('day-list');
+  updateReviewBtn();
   if (!txs.length) { list.innerHTML = `<div class="empty"><div class="em-icon">📭</div><p>لا توجد عمليات في هذا اليوم</p></div>`; return; }
   const transferIdsDay = getTransferCatIds();
   // الادخار المباشر (إيداع/سحب) في مجموعة خاصة كما في الملخص أعلاه؛ وإذا كان الادخار مربوطاً بالمخزون فالإيداع يُعدّ صرفاً والسحب دخلاً
@@ -5565,9 +5821,10 @@ function renderDay(){
   const savingsDay = txs.filter(t=>svDirectIds.includes(t.category));
   const rowHtml = (t)=>{
     const c = getCat(t.category);
-    return `<div class="dtx">
+    const nn = isUnnamed(t);
+    return `<div class="dtx${nn?' noname nn-'+(t.category==='e7'?'k':'y'):''}">
       <div class="dtx-ic">${esc(c.emoji)}</div>
-      <div class="dtx-b"><div class="dtx-n">${esc(c.name)}${t.person?' · '+esc(t.person):''}</div>${t.note?`<div class="dtx-note">${esc(t.note)}</div>`:''}</div>
+      <div class="dtx-b"><div class="dtx-n">${esc(c.name)}${t.src?' · '+esc(t.src):''}${t.person?' · '+esc(t.person):''}</div>${t.note?`<div class="dtx-note">${esc(t.note)}</div>`:''}${nn?`<div class="dtx-note" style="color:${t.category==='e7'?'var(--ink)':'#c99a00'};font-weight:800">🏷️ بلا اسم — اضغط ✏️ لإضافة اسم</div>`:''}</div>
       <div class="dtx-r">
         ${txAmtHtml(t)}
         <div class="tx-acts"><button onclick="editTx('${t.id}')" aria-label="تعديل">✏️</button><button onclick="deleteTx('${t.id}')" aria-label="حذف">🗑️</button></div>
@@ -6102,13 +6359,13 @@ function renderSearchResults(){
   }
   const matches = state.transactions.filter(t=>{
     const c = getCat(t.category);
-    return normalizeArabic(t.note||'').includes(q) || normalizeArabic(t.person||'').includes(q) || normalizeArabic(c.name).includes(q);
+    return normalizeArabic(t.note||'').includes(q) || normalizeArabic(t.person||'').includes(q) || normalizeArabic(t.src||'').includes(q) || normalizeArabic(c.name).includes(q);
   }).sort((a,b)=> a.date<b.date?1:-1).slice(0,50);
   resEl.innerHTML = matches.length ? matches.map(t=>{
     const c = getCat(t.category);
     return `<div class="tx-row" style="cursor:pointer" onclick="jumpToDate('${t.date}');closeSheet('sheet-search')">
       <div class="tx-icon">${esc(c.emoji)}</div>
-      <div class="tx-body"><div class="tx-name">${esc(c.name)}</div><div class="tx-note">${t.date}${t.person?' · '+esc(t.person):''}${t.note?' · '+esc(t.note):''}</div></div>
+      <div class="tx-body"><div class="tx-name">${esc(c.name)}</div><div class="tx-note">${t.date}${t.src?' · '+esc(t.src):''}${t.person?' · '+esc(t.person):''}${t.note?' · '+esc(t.note):''}</div></div>
       <div class="tx-right">${txAmtHtml(t)}</div>
     </div>`;
   }).join('') : `<div class="empty"><div class="em-icon">📭</div><p>ما فيه نتائج مطابقة</p></div>`;
@@ -6187,14 +6444,15 @@ function renderMonth(){
     const isPayday = cycMode ? idx===0 : d===paydayThisMonth;
     const monLbl = (cycMode && (idx===0 || d===1)) ? `<em class="hm-mo">${MONTH_NAMES[c.getMonth()].slice(0,3)}</em>` : '';
     const dots = (di>0 ? '<i class="hm-dot inc"></i>' : '') + ((act.deposits>0||act.withdrawals>0) ? '<i class="hm-dot sv"></i>' : '');
-    const aria = `${fmtNum(d)} ${MONTH_NAMES[c.getMonth()]}${de>0?`، صرف ${fmt(de)}`:''}${di>0?`، دخل ${fmt(di)}`:''}${isPayday?'، يوم الراتب':''}`;
-    html += `<button type="button" class="hm-c${lv?' l'+lv:''}${ds===todayStr?' today':''}" aria-label="${aria}" onclick="openDayPeek('${ds}')">
+    const nnKind = unnamedKind(getTxForDate(ds)), noName = !!nnKind; // عملية «دخل إضافي/أخرى» بلا اسم ولا ملاحظة
+    const aria = `${fmtNum(d)} ${MONTH_NAMES[c.getMonth()]}${de>0?`، صرف ${fmt(de)}`:''}${di>0?`، دخل ${fmt(di)}`:''}${isPayday?'، يوم الراتب':''}${noName?'، فيه عملية بلا اسم':''}`;
+    html += `<button type="button" class="hm-c${lv?' l'+lv:''}${ds===todayStr?' today':''}${noName?' noname nn-'+nnKind:''}" aria-label="${aria}" onclick="openDayPeek('${ds}')">
       ${isPayday?'<span class="hm-pay">💰</span>':''}${monLbl}<b class="hm-d">${fmtNum(d)}</b>${dots?`<span class="hm-m">${dots}</span>`:''}
     </button>`;
   });
   document.getElementById('cal-grid').innerHTML = html;
   const lg = document.getElementById('cal-legend');
-  if (lg) lg.innerHTML = `<div class="hm-lg"><span class="hm-sc">أقل<i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>أكثر صرفاً</span><span class="hm-k"><i class="hm-dot inc"></i>دخل</span><span class="hm-k"><i class="hm-dot sv"></i>حركة ادخار</span><span class="hm-k">💰 الراتب</span></div>
+  if (lg) lg.innerHTML = `<div class="hm-lg"><span class="hm-sc">أقل<i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>أكثر صرفاً</span><span class="hm-k"><i class="hm-dot inc"></i>دخل</span><span class="hm-k"><i class="hm-dot sv"></i>حركة ادخار</span><span class="hm-k">💰 الراتب</span><span class="hm-k"><i class="hm-nn"></i>إطار أصفر نابض: «دخل إضافي» بلا اسم</span><span class="hm-k"><i class="hm-nn k"></i>إطار أسود نابض: «أخرى» بلا اسم</span></div>
     <div class="hm-note">اللون نسبةً إلى متوسط يوم صرفك في هذه الفترة${avgDayExpense>0?'، وهو '+fmt(avgDayExpense):''}</div>
     ${topDay?`<button type="button" class="hm-top" onclick="openDayPeek('${topDay.ds}')">🔥 أعلى يوم صرف: ${fmtNum(topDay.d.getDate())} ${MONTH_NAMES[topDay.d.getMonth()]} · ${fmt(topDay.de)}</button>`:''}`;
 
@@ -7349,14 +7607,75 @@ function txcUp(){
   if (d.target!==d.id) reorderTxCat(d.id, d.target);
 }
 function pickTxCat(id){
+  if (document.getElementById('tx-cat').value !== id) document.getElementById('tx-inname').value = ''; // اسم فئة سابقة لا ينتقل لفئة أخرى
   document.getElementById('tx-cat').value = id;
   if (id==='b1') setTxType('expense');
   else if (id==='b2') setTxType('income');
   syncTxCatChips();
 }
+const NAME_CATS = { i2:'اسم الدخل', e7:'اسم المصروف' }; // الفئات التي يظهر لها حقل الاسم
+const unnamedKind = arr => { const y = arr.some(t=>isUnnamed(t) && t.category==='i2'), k = arr.some(t=>isUnnamed(t) && t.category==='e7'); return y&&k ? 'yk' : y ? 'y' : k ? 'k' : ''; }; // y أصفر (دخل إضافي) · k أسود (أخرى)
+let _fromReview = false;
+const needsReview = t => isUnnamed(t) || (t.category==='t1' && !t.person);
+function reviewList(){ return state.transactions.filter(needsReview).sort((a,b)=> a.date<b.date?1:a.date>b.date?-1:0); }
+function updateReviewBtn(){
+  const b = document.getElementById('day-review-btn'); if (!b) return;
+  const n = reviewList().length; b.style.display = n ? '' : 'none';
+  document.getElementById('day-review-n').textContent = fmtNum(n);
+}
+let _rvTab = 'expense';
+function setReviewTab(k){ _rvTab = k; renderReviewSheet(); }
+function openReviewSheet(){ renderReviewSheet(); openSheet('sheet-review'); }
+function reviewEdit(id){ closeSheet('sheet-review'); editTx(id); _fromReview = true; }
+function renderReviewSheet(){
+  const box = document.getElementById('review-body'); if (!box) return;
+  const all = reviewList();
+  if (!all.length){ box.innerHTML = `<div class="empty"><div class="em-icon">✅</div><p>لا توجد عمليات تحتاج مراجعة</p></div>`; return; }
+  const LIM = 200, shown = all.slice(0, LIM), ids = new Set(shown.map(t=>t.id));
+  const rE = shown.filter(t=>isUnnamed(t) && t.type==='expense'), rI = shown.filter(t=>isUnnamed(t) && t.type==='income'), rT = shown.filter(t=>t.category==='t1' && !t.person);
+  const row = t => { const c = getCat(t.category), d = parseLocalDate(t.date);
+    return `<div class="dtx"><div class="dtx-ic">${esc(c.emoji)}</div>
+      <div class="dtx-b"><div class="dtx-n">${esc(c.name)}${t.src?' · '+esc(t.src):''}${t.person?' · '+esc(t.person):''}</div><div class="dtx-note" style="font-weight:700">${DAY_NAMES[d.getDay()]} ${fmtNum(d.getDate())} ${MONTH_NAMES[d.getMonth()]} ${digAr(d.getFullYear())}${t.note?' · '+esc(t.note):''}</div></div>
+      <div class="dtx-r">${txAmtHtml(t)}<div class="tx-acts"><button onclick="reviewEdit('${t.id}')" aria-label="تعديل">✏️</button><button onclick="closeSheet('sheet-review');deleteTx('${t.id}')" aria-label="حذف">🗑️</button></div></div></div>`; };
+  const grp = (cls,title,arr) => arr.length ? `<div class="dgrp ${cls}"><div class="dgrp-h"><span>${title} <small style="font-weight:700">(${fmtNum(arr.length)})</small></span><b>${fmt(arr.reduce((a,t)=>a+t.amount,0))}</b></div>${arr.map(row).join('')}</div>` : '';
+  const tabs = [['expense','💸 مصاريف',rE,'«أخرى» بلا اسم'],['income','💰 إيرادات',rI,'«دخل إضافي» بلا اسم'],['transfer','🔁 تحويل / استقبال',rT,'بلا اسم شخص']];
+  if (!tabs.find(t=>t[0]===_rvTab && t[2].length)) _rvTab = (tabs.find(t=>t[2].length)||tabs[0])[0];
+  const cur = tabs.find(t=>t[0]===_rvTab);
+  box.innerHTML = `<div class="dv-seg" style="margin:0 0 10px">${tabs.map(t=>`<button class="${_rvTab===t[0]?'on':''}" onclick="setReviewTab('${t[0]}')"${t[2].length?'':' style="opacity:.45"'}>${t[1]} <em>${fmtNum(t[2].length)}</em></button>`).join('')}</div>`
+    + `<div class="rvw-h"><small>${cur[3]} — من الأحدث إلى الأقدم. اضغط ✏️ لإضافة اسم، وتختفي العملية من هنا بعدها.</small></div>`
+    + (cur[2].length ? grp(cur[0],cur[1],cur[2]) : `<div class="empty"><div class="em-icon">✅</div><p>لا توجد عمليات في هذا التبويب</p></div>`)
+    + (all.length>LIM ? `<div class="pk-more">يظهر أحدث ${fmtNum(LIM)} فقط، والباقي يظهر بعد معالجة هذه.</div>` : '');
+}
+const isUnnamed = t => (t.category in NAME_CATS) && !t.src && (t.category==='e7' || !(t.note||'').trim()); // «أخرى»: الملاحظة لا تُعدّ اسماً · «دخل إضافي»: بلا اسم ولا ملاحظة
+let _innList = [];
+function incomeNames(){
+  const cid = document.getElementById('tx-cat').value;
+  const by = {};
+  state.transactions.forEach(t=>{
+    if (t.category!==cid) return;
+    const raw = (t.src || t.note || '').trim(); if (!raw) return;
+    const k = normalizeArabic(raw), explicit = !!t.src;
+    const o = by[k] || (by[k] = { name:raw, count:0, explicit:false });
+    o.count++; if (explicit){ o.explicit = true; o.name = raw; }
+  });
+  return Object.values(by).sort((a,b)=>b.count-a.count).slice(0,14);
+}
+function renderIncomeNameChips(){
+  const box = document.getElementById('tx-inname-chips'); if (!box) return;
+  _innList = incomeNames();
+  const cur = normalizeArabic(document.getElementById('tx-inname').value.trim());
+  box.innerHTML = `<button type="button" class="inn-chip none${cur?'':' on'}" onclick="pickIncomeName(-1)">✕ تجاهل</button>` +
+    _innList.map((o,i)=>`<button type="button" class="inn-chip ${o.explicit?'w':'y'}${cur && cur===normalizeArabic(o.name)?' on':''}" onclick="pickIncomeName(${i})">${esc(o.name)}<small>${fmtNum(o.count)}</small></button>`).join('');
+}
+function pickIncomeName(i){
+  const inp = document.getElementById('tx-inname');
+  inp.value = (i<0 || normalizeArabic(inp.value.trim())===normalizeArabic((_innList[i]||{}).name||'')) ? '' : _innList[i].name;
+  renderIncomeNameChips();
+}
 function syncTxCatChips(){
   const v = document.getElementById('tx-cat').value;
   const pw = document.getElementById('tx-person-wrap'); if (pw) pw.style.display = v==='t1' ? '' : 'none';
+  const iw = document.getElementById('tx-inname-wrap'); if (iw){ const on = v in NAME_CATS; iw.style.display = on ? '' : 'none'; if (on){ document.getElementById('tx-inname-lbl').textContent = NAME_CATS[v]; renderIncomeNameChips(); } }
   document.querySelectorAll('#tx-cat-chips .txc').forEach(b=>b.classList.toggle('on', b.dataset.id===v));
 }
 let _tdPending = null, _tdOpen = false;
@@ -7585,11 +7904,13 @@ function saveTransfer(){
 }
 
 function openTxModal(dateStr){
+  _fromReview = false;
   state.editingTx = null;
   document.getElementById('tx-title').textContent='عملية جديدة';
   document.getElementById('tx-amount').value='';
   document.getElementById('tx-note').value='';
   document.getElementById('tx-person').value='';
+  document.getElementById('tx-inname').value='';
   document.getElementById('tx-date').value = dateStr || dateKey(state.currentDate);
   resetTxCatEdit();
   updateTxDateNote();
@@ -7598,12 +7919,14 @@ function openTxModal(dateStr){
   setTimeout(()=>{ const a = document.getElementById('tx-amount'); if (a && !state.editingTx) a.focus(); }, 150);
 }
 function editTx(id){
+  _fromReview = false;
   const t = state.transactions.find(x=>x.id===id); if(!t) return;
   state.editingTx = id;
   document.getElementById('tx-title').textContent='تعديل العملية';
   document.getElementById('tx-amount').value=t.amount;
   document.getElementById('tx-note').value=t.note||'';
   document.getElementById('tx-person').value=t.person||'';
+  document.getElementById('tx-inname').value=t.src||'';
   document.getElementById('tx-date').value=t.date;
   resetTxCatEdit();
   updateTxDateNote();
@@ -7617,14 +7940,15 @@ function saveTx(){
   const category = document.getElementById('tx-cat').value;
   const note = document.getElementById('tx-note').value.trim();
   const person = category==='t1' ? document.getElementById('tx-person').value.trim().slice(0,40) : '';
+  const src = (category in NAME_CATS) ? document.getElementById('tx-inname').value.trim().slice(0,40) : '';
   const date = document.getElementById('tx-date').value;
   if (!amount || amount<=0) { showToast('⚠️ أدخل مبلغاً صحيحاً'); return; }
   if (!date) { showToast('⚠️ اختر تاريخاً'); return; }
   if (state.editingTx){
     const t = state.transactions.find(x=>x.id===state.editingTx);
-    if (t){ t.amount=amount; t.category=category; t.note=note; t.person=person; t.date=date; t.type=state.currentTxType; }
+    if (t){ t.amount=amount; t.category=category; t.note=note; t.person=person; t.src=src; t.date=date; t.type=state.currentTxType; if (!src) delete t.src; }
   } else {
-    state.transactions.push({id:uid(), amount, category, note, person, date, type:state.currentTxType});
+    { const nt = {id:uid(), amount, category, note, person, date, type:state.currentTxType}; if (src) nt.src = src; state.transactions.push(nt); }
   }
   save(); closeSheet('sheet-tx');
   state.currentDate = parseLocalDate(date);
@@ -8221,6 +8545,7 @@ function cleanPlanCycles(src){
     if (!isValidDateStr(key) || !v || typeof v!=='object') return;
     const o = { tryVal: num(v.tryVal)>0 ? String(num(v.tryVal)) : '' };
     o.extras = Array.isArray(v.extras) ? v.extras.slice(0,20).map(e=>({ name:txt(e&&e.name), amount:num(e&&e.amount) })).filter(e=>e.amount>0) : [];
+    o.custom = Array.isArray(v.custom) ? v.custom.slice(0,20).map(e=>({ name:txt(e&&e.name), amount:num(e&&e.amount) })).filter(e=>e.name || e.amount>0) : [];
     o.amounts = null;
     if (v.amounts && typeof v.amounts==='object'){
       const nn = x => (x===null || x===undefined || x==='') ? null : (Number.isFinite(Number(x)) && Number(x)>=0 && Number(x)<=1e12 ? Number(x) : null);
@@ -8270,6 +8595,7 @@ function sanitizeBackup(d){
     const category = (typeof t.category==='string' && SAFE_ID_RE.test(t.category)) ? t.category : (t.type==='income' ? 'i2' : 'e7');
     const tOut = { id, amount, category, note: typeof t.note==='string' ? t.note.slice(0,500) : '', date: t.date, type: t.type };
     if (typeof t.person==='string' && t.person.trim()) tOut.person = t.person.trim().slice(0,40);
+    if (typeof t.src==='string' && t.src.trim()) tOut.src = t.src.trim().slice(0,40);
     txs.push(tOut);
   });
 
@@ -8302,7 +8628,7 @@ function sanitizeBackup(d){
   if (NUMBER_OPTIONS.some(n=>n.id===src.numberStyle)) st.numberStyle = src.numberStyle;
   if (BG_OPTIONS.some(b=>b.id===src.bgStyle) || src.bgStyle==='photo') st.bgStyle = src.bgStyle;
   { const d = numOf(src.bgDim), bl = numOf(src.bgBlur); if (Number.isFinite(d) && d>=0 && d<=90) st.bgDim = d; if (Number.isFinite(bl) && bl>=0 && bl<=16) st.bgBlur = bl; }
-  ['linkSavingsToReserve','autoSortCategoriesByUsage','categoriesDedupedV2','catsMigratedV3','weekViewCycle','detailedViewCycle','planRemember','planSepNoteHidden','ayHideSavings','anChartCycle','monthGridCycle','anTablesCycle'].forEach(k=>{ if (typeof src[k]==='boolean') st[k] = src[k]; });
+  ['linkSavingsToReserve','autoSortCategoriesByUsage','categoriesDedupedV2','catsMigratedV3','weekViewCycle','detailedViewCycle','planRemember','planLinkRemain','planSepNoteHidden','ayHideSavings','anChartCycle','monthGridCycle','anTablesCycle'].forEach(k=>{ if (typeof src[k]==='boolean') st[k] = src[k]; });
   ['dailyViewMonthPage','dailyViewAnPage'].forEach(k=>{ if (src[k]==='cycle' || src[k]==='month') st[k] = src[k]; });
   if (src.planCycles && typeof src.planCycles==='object') st.planCycles = cleanPlanCycles(src.planCycles);
   ['lastBackupAt','backupReminderSince'].forEach(k=>{ if (src[k]===null) st[k] = null; else { const n = numOf(src[k]); if (Number.isFinite(n) && n>=0) st[k] = n; } });
@@ -8427,10 +8753,9 @@ function round2p(n){ return Math.round(n*100)/100; }
 function getPlanAmounts(){
   const a = _plan.amounts;
   if (a && typeof a==='object'){
-    // خانة تُركت فاضية تأخذ حصتها الافتراضية (٥٠/٣٠/٢٠ من الدخل)، ومن كتب ٠ فهو يقصد الصفر فعلاً
-    const base = planBase(), def = { need:base*0.5, want:base*0.3, save:base*0.2, bills:0 };
-    const n = k => (typeof a[k]==='number' && a[k]>=0) ? a[k] : def[k];
-    return { custom:true, need:n('need'), want:n('want'), save:n('save'), bills:n('bills') };
+    // الخانة الفاضية = null، تُعبّى تلقائياً من المتبقي (ما تصير صفر)
+    const n = k => (typeof a[k]==='number' && a[k]>=0) ? a[k] : null;
+    return { custom:true, need:n('need'), want:n('want'), save:n('save'), bills:0 };
   }
   return { custom:false };
 }
@@ -8440,7 +8765,7 @@ let _planStore = {}, _planSel = null, _planList = null, _planScroll = false;
 let _plListsDirty = true;
 let _plLoaded = false, _plRowsDirty = true;
 function newPlanData(){
-  return { amounts:null, extras:[{ name:'', amount:0 }], tryVal:'',
+  return { amounts:null, custom:[], extras:[{ name:'', amount:0 }], tryVal:'',
     link:{ need:{on:false,cats:[]}, want:{on:false,cats:[]}, bills:{on:false,cats:[]} },
     lists:{ need:[{name:'',amount:0}], want:[{name:'',amount:0}], bills:[{name:'',amount:0}] } };
 }
@@ -8448,6 +8773,12 @@ function normPlanData(d){
   const p = newPlanData();
   if (!d || typeof d!=='object') return p;
   p.amounts = d.amounts || null;
+  p.custom = Array.isArray(d.custom) ? d.custom.filter(e=>e && (e.amount>0 || e.name)).slice(0,20).map(e=>({ name:String(e.name||'').slice(0,40), amount:e.amount>0 ? Number(e.amount) : 0 })) : [];
+  if (p.amounts && p.amounts.bills>0){ // ترحيل: خانة «فواتير وأقساط» القديمة صارت تقسيماً باسم
+    if (!p.custom.some(c=>c.name==='فواتير وأقساط')) p.custom.push({ name:'فواتير وأقساط', amount:Number(p.amounts.bills) });
+    p.amounts = { ...p.amounts, bills:null };
+    if (!(p.amounts.need>=0 && p.amounts.need!==null) && !(p.amounts.want>=0 && p.amounts.want!==null) && !(p.amounts.save>=0 && p.amounts.save!==null)) p.amounts = null;
+  }
   p.tryVal = d.tryVal || '';
   const ex = Array.isArray(d.extras) ? d.extras.filter(e=>e && e.amount>0).map(e=>({ name:String(e.name||'').slice(0,40), amount:Number(e.amount) })) : [];
   p.extras = ex.length ? ex : [{ name:'', amount:0 }];
@@ -8464,7 +8795,7 @@ function normPlanData(d){
   return p;
 }
 function planIsEmpty(p){
-  return !p.amounts && !(parseFloat(p.tryVal)>0) && !p.extras.some(e=>e.amount>0)
+  return !p.amounts && !p.custom.some(e=>e.amount>0 || e.name) && !(parseFloat(p.tryVal)>0) && !p.extras.some(e=>e.amount>0)
     && !['need','want','bills'].some(k=> p.link[k].on || p.lists[k].some(e=>e.amount>0 || e.name));
 }
 // ---------- دورات التخطيط: السابقة (التي فيها عمليات فقط) + الحالية + القادمة ----------
@@ -8482,8 +8813,11 @@ function planCycleList(force){
 }
 function switchPlanData(key){
   if (_planSel) _planStore[_planSel] = _plan;
+  // لو كتب المستخدم قبل ما تُحدَّد دورة، نحفظ ما كتبه ونسنده للدورة الجديدة بدل ما يضيع
+  const orphan = !_planSel && _plan && !planIsEmpty(_plan) ? _plan : null;
   _planSel = key;
   _plan = _planStore[key] || (_planStore[key] = newPlanData());
+  if (orphan) _plan = _planStore[key] = orphan;
   const t = document.getElementById('pl-try'); if (t) t.value = _plan.tryVal || '';
   _plRowsDirty = true; _plListsDirty = true; _planScroll = true;
 }
@@ -8515,7 +8849,7 @@ function copyPlanToSelected(){
   persistPlan(); renderPlan();
   showToast('📋 تم نسخ خطة الدورة الحالية');
 }
-function planRemembered(){ return state.settings.planRemember !== false; }
+function planRemembered(){ return true; } // التذكّر دائم، ما فيه خيار إيقاف
 function loadPlanOnce(){
   if (_plLoaded) return;
   _plLoaded = true;
@@ -8536,8 +8870,11 @@ function loadPlanOnce(){
   if (planRemembered() && pc && typeof pc==='object'){
     Object.entries(pc).slice(0,60).forEach(([k,v])=>{ if (/^\d{4}-\d{2}-\d{2}$/.test(k)) _planStore[k] = normPlanData(v); });
   }
+  // لو كتب المستخدم قبل التحميل، نحافظ على آخر ما كتبه بدل ما يُستبدل بنسخة قديمة
+  const orphan = !_planSel && _plan && !planIsEmpty(_plan) ? _plan : null;
   _planSel = cur.key;
   _plan = _planStore[cur.key] || (_planStore[cur.key] = newPlanData());
+  if (orphan) _plan = _planStore[cur.key] = orphan;
   const t = document.getElementById('pl-try'); if (t) t.value = _plan.tryVal || '';
   _plRowsDirty = true; _plListsDirty = true; _planScroll = true;
 }
@@ -8552,12 +8889,18 @@ function persistPlan(){
       tryVal: p.tryVal || '',
       extras: p.extras.filter(e=>e.amount>0).map(e=>({ name:e.name, amount:e.amount })),
       amounts: p.amounts,
+      custom: p.custom.filter(e=>e.amount>0 || e.name).map(e=>({ name:e.name, amount:e.amount })),
       link: p.link,
       lists: Object.fromEntries(['need','want','bills'].map(q=>[q, p.lists[q].filter(e=>e.amount>0 || e.name).map(e=>({ name:e.name, amount:e.amount }))])),
     };
   });
   state.settings.planCycles = out;
   save();
+}
+function togglePlanLinkRemain(){
+  state.settings.planLinkRemain = !planLinkOn(); save();
+  showToast(planLinkOn() ? '🔗 التقسيم يُحسب من المتبقي الفعلي' : 'التقسيم يُحسب من الراتب');
+  renderPlan();
 }
 function togglePlanRemember(){
   state.settings.planRemember = !planRemembered();
@@ -8579,6 +8922,7 @@ function syncPlanUI(){
   const box = document.getElementById('pl-extras');
   if (box && (_plRowsDirty || !box.children.length)){
     _plRowsDirty = false;
+    renderPlanCustomTiles();
     box.innerHTML = _plan.extras.map((e,i)=>`<div class="row-gap" style="margin-bottom:8px;align-items:center">
       <input type="text" class="pl-ex-name" placeholder="الاسم (اختياري)" value="${esc(e.name)}" oninput="onPlanExtraName(${i},this.value)" style="flex:1.3;min-width:0">
       <input type="text" data-num="1" inputmode="decimal" min="0" placeholder="المبلغ" value="${e.amount>0?e.amount:''}" oninput="onPlanExtraAmt(${i},this.value)" style="flex:1;min-width:0">
@@ -8589,11 +8933,37 @@ function syncPlanUI(){
   if (tot) tot.textContent = x>0 ? `مجموع الدخل الإضافي: ${fmt(x)}${_plan.extras.filter(e=>e.amount>0).length>1?' ('+fmtNum(_plan.extras.filter(e=>e.amount>0).length)+' مصادر)':''}` : '';
 }
 // ---------- جداول التخطيط القابلة للتحرير (أساسيات / رغبات / فواتير) + هدف الادخار ----------
+function planAutoFill(){ return state.settings.planAutoFill !== false; }
+function setPlanAutoFill(v){ state.settings.planAutoFill = !!v; save(); renderPlan(); }
+function planSplitCalc(){
+  const base = planBase(), dp = planDefPct(), cust = planCustomTotal();
+  // وضع «أقسّمه بنفسي»: ما فيه تعبئة تلقائية، المتبقي يبقى ظاهر لين تقرر أنت
+  let a = getPlanAmounts();
+  if (!a.custom && !planAutoFill()) a = { custom:true, need:null, want:null, save:null, bills:0 };
+  const P = { need:dp.need, want:dp.want, save:dp.save };
+  if (!a.custom){
+    const need = Math.max(0, base*P.need/100 - cust), want = base*P.want/100, save = base*P.save/100;
+    return { base, cust, need, want, save, bills:0, total: need+want+save+cust, rest: base-(need+want+save+cust),
+             auto:{need:false,want:false,save:false}, mode:'default', autoSum:0, blanksN:0 };
+  }
+  // المكتوب يُحسب أولاً (الأساسيات المكتوبة بعد خصم التقسيمات الجديدة)، والفاضي يأخذ المتبقي حسب نسبته الافتراضية
+  const tN = a.need!==null ? Math.max(0, a.need - cust) : null, tW = a.want, tS = a.save;
+  const used = (tN||0) + (tW||0) + (tS||0);
+  const R = Math.max(0, base - cust - used);
+  const blanks = [['need',tN,P.need],['want',tW,P.want],['save',tS,P.save]].filter(x=>x[1]===null);
+  const auto = planAutoFill();
+  const wsum = blanks.reduce((t,x)=>t+x[2],0);
+  const share = (k) => { const b = blanks.find(x=>x[0]===k); if (!b) return null; if (!auto) return 0;
+    return wsum>0 ? R*b[2]/wsum : R/blanks.length; };
+  const need = tN!==null ? tN : share('need'), want = tW!==null ? tW : share('want'), save = tS!==null ? tS : share('save');
+  const total = need+want+save+cust;
+  const autoSum = auto ? ((tN===null?need:0)+(tW===null?want:0)+(tS===null?save:0)) : 0;
+  return { base, cust, need, want, save, bills:0, total, rest: base-total,
+           auto:{ need:tN===null, want:tW===null, save:tS===null }, mode:'typed', autoSum, blanksN: blanks.length };
+}
 function planAlloc(){
-  const base = planBase(), a = getPlanAmounts();
-  return { base, has: base>0 || a.custom,
-    need: a.custom ? a.need : base*0.5, want: a.custom ? a.want : base*0.3,
-    save: a.custom ? a.save : base*0.2, bills: a.custom ? a.bills : 0 };
+  const S = planSplitCalc(), a = getPlanAmounts();
+  return { base:S.base, has: S.base>0 || a.custom, need:S.need, want:S.want, save:S.save, bills:0, auto:S.auto };
 }
 function renderPlanLists(){
   ['need','want','bills'].forEach(k=>{
@@ -8757,33 +9127,164 @@ function planCycleSalary(){
   const txs = salaryTxsIn(c.sStr, c.eStr);
   return txs.length ? txs.reduce((t,x)=>t+x.amount,0) : (state.settings.salary || 0);
 }
+function planLinkOn(){ return state.settings.planLinkRemain === true; }
+// المتبقي الفعلي في الدورة = الدخل الفعلي − المصروف الفعلي (نفس الرقم المعروض في خانة الربط)
+// المبلغ المرحّل من الدورات السابقة (نفس رصيد المخزون قبل هذي الدورة)
+function planCycleCarry(c){ const r = getCycleReserve().find(x=>x.sStr===c.sStr); return r ? (r.carryIn||0) : 0; }
+// المتبقي الفعلي = المرحّل + دخل الدورة − صرفها
+function planLinkedRemain(){ const c = planCycle(), f = cycleFlow(c.sStr, c.eStr); return Math.max(0, planCycleCarry(c) + f.earn - f.spend); }
 function planBase(){
+  if (planLinkOn()) return planLinkedRemain();
   const t = parseFloat(_plan.tryVal);
   return (t>0 ? t : planCycleSalary()) + planExtra();
 }
+// التقسيم الافتراضي القابل للتحرير (الأصل ٥٠/٣٠/٢٠)
+function planDefPct(){
+  const d = state.settings.planDefault || {};
+  const n = (v,f) => (typeof v==='number' && v>=0 && v<=100) ? v : f;
+  return { need:n(d.need,50), want:n(d.want,30), save:n(d.save,20), name:(d.name||'').trim() };
+}
+function fillPlanDefCard(force){
+  // مربوط مع مبالغ البنود: لو فيه مبالغ مكتوبة، النسب تظهر منها مباشرة
+  const S = planSplitCalc(); let p = planDefPct();
+  if (S.mode==='typed' && S.base>0 && getPlanAmounts().custom){
+    const pc = v => Math.round(v/S.base*1000)/10;
+    p = { ...p, need:pc(S.need+S.cust), want:pc(S.want), save:pc(S.save) };
+  }
+  const set = (id,v)=>{ const el=document.getElementById(id); if (el && (force || document.activeElement!==el)) el.value = v; };
+  set('pl-def-name', p.name);
+  set('pl-def-need', String(p.need)); set('pl-def-want', String(p.want)); set('pl-def-save', String(p.save));
+  const ghost = !state.settings.planDefault || S.mode==='typed';
+  ['pl-def-need','pl-def-want','pl-def-save'].forEach(id=>{ const el=document.getElementById(id); if (el) el.classList.toggle('pl-ghost', ghost); });
+  updPlanDefSum();
+}
+function updPlanDefSum(){
+  const v = k => parseFloat(document.getElementById('pl-def-'+k).value) || 0;
+  const t = Math.round((v('need') + v('want') + v('save'))*10)/10;
+  const el = document.getElementById('pl-def-sum'); if (!el) return;
+  if (t > 100){ el.textContent = 'زايد عن الراتب بـ ' + fmtNum(Math.round((t-100)*10)/10) + '٪ — خفّض أحد النسب'; el.style.color = 'var(--expense)'; }
+  else if (t === 100){ el.textContent = '✅ موزّع الراتب كله ١٠٠٪'; el.style.color = 'var(--income)'; }
+  else { el.textContent = 'موزّع ' + fmtNum(t) + '٪ — الباقي ' + fmtNum(Math.round((100-t)*10)/10) + '٪ يظهر كمتبقي'; el.style.color = 'var(--ink-soft)'; }
+}
+function savePlanDefault(){
+  const vals = {};
+  for (const k of ['need','want','save']){
+    const x = parseFloat(document.getElementById('pl-def-'+k).value) || 0;
+    if (x < 0 || x > 100){ showToast('⚠️ اكتب نسبة بين ٠ و١٠٠'); return; }
+    vals[k] = x;
+  }
+  if (vals.need + vals.want + vals.save > 100.001){ showToast('⚠️ المجموع أكثر من ١٠٠٪، خفّض أحد النسب'); return; }
+  state.settings.planDefault = { ...vals, name:'' }; // الاسم أُلغي، والعنوان يعرض النسب فقط
+  // الربط: المبالغ تتغيّر حسب النسب المحفوظة (الإجمالي من الراتب، والتقسيمات الجديدة تبقى مخصومة)
+  const base = planBase();
+  if (base>0) _plan.amounts = { need:Math.round(base*vals.need)/100, want:Math.round(base*vals.want)/100, save:Math.round(base*vals.save)/100, bills:null };
+  save(); persistPlan(); fillPlanDefCard(true); renderPlan(); showToast('✅ تم حفظ التقسيم الافتراضي وطُبّق على البنود');
+}
+function applyPlanDefault(){
+  const base = planBase(); if (!(base>0)){ showToast('⚠️ اكتب راتباً أول'); return; }
+  const S = planSplitCalc(), a = _plan.amounts || { need:null, want:null, save:null, bills:null };
+  const pick = (cur, net, gross) => (typeof cur==='number') ? cur : Math.round(gross*100)/100;
+  _plan.amounts = { need: pick(a.need, S.need, S.need + S.cust), want: pick(a.want, S.want, S.want), save: pick(a.save, S.save, S.save), bills:null };
+  persistPlan(); renderPlan(); showToast('🪄 تم تعبئة الخانات الفاضية بالتقسيم');
+}
+function resetPlanDefault(){
+  delete state.settings.planDefault; _plan.amounts = null; save(); persistPlan();
+  fillPlanDefCard(true); renderPlan(); showToast('↩︎ رجعت للتقسيم الأصلي ٥٠ / ٣٠ / ٢٠');
+}
 // نسب التقسيم (٪ من الراتب) مشتقة من المبالغ المكتوبة، وإلا الافتراضي ٥٠/٣٠/٢٠
 function getPlanSplit(){
-  const base = planBase(), a = getPlanAmounts();
-  if (!a.custom || !(base>0)) return { need:50, want:30, save:20 };
-  return { need:a.need/base*100, want:a.want/base*100, save:a.save/base*100 };
+  const S = planSplitCalc();
+  if (S.mode==='default' || !(S.base>0)) { const d = planDefPct(); return { need:d.need, want:d.want, save:d.save }; }
+  return { need:S.need/S.base*100, want:S.want/S.base*100, save:S.save/S.base*100 };
 }
 function fillPlanInputs(){
-  const base = planBase(), a = _plan.amounts;
-  const def = { need:base*0.5, want:base*0.3, save:base*0.2, bills:0 };
+  const base = planBase(), a = _plan.amounts, S = planSplitCalc();
   ['need','want','save','bills'].forEach(k=>{
     const e = document.getElementById('pl-p-'+k); if(!e) return;
     if (k==='bills') e.placeholder = 'اختياري';
-    else e.placeholder = base>0 ? String(round2p(def[k])) : 'المبلغ'; // الافتراضي الذي يُستخدم لو تُركت الخانة فاضية
+    else if (!planAutoFill()) e.placeholder = 'اكتب المبلغ';
+    else if (!a) e.placeholder = base>0 ? String(round2p(S[k])) : 'المبلغ';
+    else e.placeholder = (S.auto[k] && base>0) ? 'تلقائي: ' + String(round2p(S[k])) : 'اكتب المبلغ';
     const raw = (a && typeof a[k]==='number') ? a[k] : null;
     if (document.activeElement!==e) e.value = raw===null ? '' : String(raw);
   });
 }
 function onPlanAmt(){
   // فاضي = null (يُستخدم الافتراضي)، و«٠» المكتوبة = صفر فعلاً
-  const g = k => { const raw = document.getElementById('pl-p-'+k).value.trim(); if (raw==='') return null; const v = parseFloat(raw); return v>=0 ? v : null; };
+  const g = k => { const el = document.getElementById('pl-p-'+k); if (!el) return null; const raw = el.value.trim(); if (raw==='') return null; const v = parseFloat(raw); return v>=0 ? v : null; };
   const need=g('need'), want=g('want'), sv=g('save'), bills=g('bills');
-  _plan.amounts = (need===null && want===null && sv===null && bills===null) ? null : { need, want, save:sv, bills };
+  _plan.amounts = (need===null && want===null && sv===null) ? null : { need, want, save:sv, bills:null };
   persistPlan(); renderPlan();
+}
+const PL_CPAL = ['var(--expense)','#2f8fc4','var(--savings-in)','#c1502f','#6c9a3a','#a13a56'];
+let _ccEdit = null; // رقم التقسيم الجديد المفتوح للتحرير الآن
+function planCustomTotal(){ return _plan.custom.reduce((t,c)=>t+(c.amount>0?c.amount:0),0); }
+function addPlanCustom(){
+  if (_plan.custom.length>=20){ showToast('⚠️ وصلت للحد الأعلى من التقسيمات'); return; }
+  _plan.custom.push({ name:'', amount:0 }); _ccEdit = _plan.custom.length-1;
+  _plRowsDirty = true; persistPlan(); renderPlan();
+  const ins = document.querySelector('#pl-custom-tiles .pl-cc-name'); if (ins) ins.focus();
+}
+function removePlanCustom(i){
+  _plan.custom.splice(i,1); _ccEdit = null; _plRowsDirty = true; persistPlan(); renderPlan();
+}
+function onPlanCustomName(i,v){ if (_plan.custom[i]) _plan.custom[i].name = v.slice(0,40); persistPlan(); }
+function onPlanCustomAmt(i,v){ const n = parseFloat(v); if (_plan.custom[i]) _plan.custom[i].amount = n>0 ? n : 0; persistPlan(); renderPlan(); }
+function renderPlanCustomTiles(){
+  const box = document.getElementById('pl-custom-tiles'); if (!box) return;
+  box.innerHTML = _plan.custom.map((c,i)=>{
+    const col = `--c:${PL_CPAL[i%PL_CPAL.length]}`;
+    if (_ccEdit !== i){
+      return `<div class="pl-cc pl-cc-ro" style="${col}">
+        <div class="pl-cc-top"><span class="pl-cc-dot"></span><span class="pl-cc-title">${esc(c.name) || 'بدون اسم'}</span>
+          <button type="button" class="pl-cc-btn" onclick="editPlanCustom(${i})">✏️ تحرير</button></div>
+        <div class="pl-cc-figs"><b>${c.amount>0 ? fmt(c.amount) : '—'}</b><small id="pl-cpct-${i}"></small></div>
+      </div>`;
+    }
+    return `<div class="pl-cc" style="${col}">
+        <div class="pl-cc-top">
+          <span class="pl-cc-dot"></span>
+          <input type="text" class="pl-cc-name" maxlength="40" placeholder="اسم التقسيم" value="${esc(c.name)}" oninput="onPlanCustomName(${i},this.value)" aria-label="اسم التقسيم">
+          <button type="button" class="pl-cc-del" onclick="removePlanCustom(${i})" aria-label="حذف التقسيم">✕</button>
+        </div>
+        <div class="pl-cc-amt">
+          <input type="text" data-num="1" inputmode="decimal" class="pl-cc-val" placeholder="اكتب المبلغ" value="${c.amount>0?c.amount:''}" oninput="onPlanCustomAmt(${i},this.value)" aria-label="مبلغ التقسيم">
+          <span class="pl-cc-unit">ريال</span>
+        </div>
+        <div class="pl-cc-bot">
+          <small class="pl-cpct" id="pl-cpct-${i}"></small>
+          <button type="button" class="pl-csave" onclick="savePlanCustom(${i})">💾 حفظ</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+function savePlanCustom(i){
+  const c = _plan.custom[i]; if (!c) return;
+  if (!(c.name||'').trim()){ showToast('⚠️ اكتب اسم التقسيم أول'); return; }
+  _ccEdit = null; _plRowsDirty = true; persistPlan(); renderPlan();
+  showToast('✅ تم حفظ «'+c.name.trim()+'»');
+}
+function editPlanCustom(i){
+  _ccEdit = i; _plRowsDirty = true; renderPlan();
+  const ins = document.querySelector('#pl-custom-tiles .pl-cc-name'); if (ins) ins.focus();
+}
+function renderPlanCycleLink(base,total){
+  const el = document.getElementById('pl-link-cyc'); if (!el) return;
+  const c = planCycle(), f = cycleFlow(c.sStr,c.eStr), kd = { current:'الحالية', next:'القادمة', past:'السابقة' }[c.kind];
+  const hasData = f.earn>0 || f.spend>0;
+  const carry = planCycleCarry(c), avail = carry + f.earn - f.spend;
+  const un = round2p(base-total);
+  const st = (l,v,col) => `<div class="pl-st"><small>${l}</small><b style="${col?'color:'+col:''}">${v}</b></div>`;
+  const items = [];
+  if (carry!==0) items.push(st('🔁 مرحّل', fmt(carry), carry>=0?'var(--income)':'var(--expense)'));
+  if (hasData){ items.push(st('💰 دخل الدورة', fmt(f.earn), 'var(--income)')); items.push(st('💸 صُرف', fmt(f.spend), 'var(--expense)')); }
+  items.push(st('✅ المتبقي الفعلي', fmt(avail), avail>=0?'var(--income)':'var(--expense)'));
+  items.push(st('📐 موزّع في التقسيم', fmt(total)));
+  if (base>0) items.push(st(un<0?'🔴 زايد عن الدخل':'🟡 غير موزّع', fmt(Math.abs(un)), un<0?'var(--expense)':'var(--accent2)'));
+  el.innerHTML = `<div class="pl-lk-h">🔗 ربط مع دورة الراتب ${kd} <small>${planCycRange(c)}</small></div>`
+    + `<div class="pl-switch-line"><div><div class="pl-switch-t">احسب التقسيم من المتبقي الفعلي</div><div class="pl-switch-s">${planLinkOn() ? 'مفعّل: التقسيم يُحسب من (المرحّل + دخل الدورة − صرفها)' : 'مُطفأ: التقسيم يُحسب من الراتب'}</div></div><button type="button" class="switch-toggle${planLinkOn() ? ' on' : ''}" onclick="togglePlanLinkRemain()"><div class="knob"></div></button></div>`
+    + (hasData ? '' : `<div class="sal-note" style="margin:0 0 8px">لا توجد عمليات فعلية في هذه الدورة بعد.</div>`)
+    + `<div class="pl-st-grid">${items.join('')}</div>`;
 }
 function resetPlanSplit(){
   _plan.amounts = null;
@@ -8792,20 +9293,32 @@ function resetPlanSplit(){
 }
 function renderPlanSplit(){
   const setT = (id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v; };
+  { const dp = planDefPct(), tt = document.getElementById('pl-def-title');
+    if (tt) tt.textContent = (dp.name ? dp.name + ' · ' : '') + fmtNum(dp.need) + ' / ' + fmtNum(dp.want) + ' / ' + fmtNum(dp.save);
+    fillPlanDefCard(false); }
   const tryVal = parseFloat(_plan.tryVal);
   const real = planCycleSalary();
-  const base = planBase(), a = getPlanAmounts();
-  const need = a.custom ? a.need : base*0.5, want = a.custom ? a.want : base*0.3, sv = a.custom ? a.save : base*0.2, bills = a.custom ? a.bills : 0;
-  const total = need + want + sv + bills;
-  const has = base>0 || a.custom;
+  const SC = planSplitCalc(), base = SC.base, a = getPlanAmounts();
+  const cust = SC.cust, need = SC.need, want = SC.want, sv = SC.save, bills = 0, total = SC.total;
+  const has = base>0 || a.custom || cust>0;
+  renderPlanCycleLink(base,total);
+  _plan.custom.forEach((c,i)=>{ const e = document.getElementById('pl-cpct-'+i); if (e) e.textContent = (base>0 && c.amount>0) ? fmtNum(Math.round(c.amount/base*1000)/10)+'٪ من الدخل' : ''; });
   const pctOf = v => base>0 ? Math.round(v/base*1000)/10 : null;
   const lbl = (name,v) => { const p = pctOf(v); return p===null ? name : `${fmtNum(p)}٪ ${name}`; };
-  setT('pl-hero-base', base>0 ? fmt(base) : (a.custom ? fmt(total) : '—')); setT('pl-bills', has?fmt(bills):'—'); setT('pl-need', has?fmt(need):'—'); setT('pl-want', has?fmt(want):'—'); setT('pl-save', has?fmt(sv):'—');
-  setT('pl-lbl-need', lbl('أساسيات',need)); setT('pl-lbl-want', lbl('رغبات',want)); setT('pl-lbl-save', lbl('ادخار',sv)); setT('pl-lbl-bills', lbl('فواتير وأقساط',bills));
+  { const av = document.getElementById('pl-auto-val'), ap = document.getElementById('pl-auto-pct');
+    const isAuto = planAutoFill() && SC.mode==='typed' && SC.blanksN>0 && base>0;
+    if (av){ av.textContent = isAuto ? fmt(round2p(SC.autoSum)) : '—'; av.style.color = isAuto ? 'var(--ink)' : 'var(--ink-soft)'; }
+    if (ap) ap.textContent = !planAutoFill() ? 'وضع يدوي: المتبقي لك تقسمه بنفسك'
+      : (SC.mode!=='typed' ? 'اكتب مبلغ بند عشان يتعبى الباقي تلقائياً'
+      : (SC.blanksN===0 ? 'ما فيه خانات فاضية' : (base>0 ? 'يتوزّع تلقائياً على الخانات الفاضية' : 'اكتب راتباً أول'))); }
+  setT('pl-hero-base', base>0 ? fmt(base) : (a.custom ? fmt(total) : '—')); setT('pl-bills', has?fmt(bills):'—'); const shown = (k,v) => (has && !(SC.auto[k] && !planAutoFill())) ? fmt(v) : '—'; setT('pl-need', shown('need',need)); setT('pl-want', shown('want',want)); setT('pl-save', shown('save',sv));
+  { const on1 = planAutoFill(); const m1 = document.getElementById('pl-mode-auto'), m2 = document.getElementById('pl-mode-manual'); if (m1) m1.classList.toggle('on', on1); if (m2) m2.classList.toggle('on', !on1); }
+  const tag = k => (SC.auto[k] && base>0 && SC.mode==='typed' && planAutoFill()) ? ' · تلقائي' : ''; setT('pl-lbl-need', lbl('أساسيات',need)+tag('need')); setT('pl-lbl-want', lbl('رغبات',want)+tag('want')); setT('pl-lbl-save', lbl('ادخار',sv)+tag('save'));
   const extra = planExtra();
   const mainSal = tryVal>0 ? tryVal : real;
   let baseTxt;
-  if (!mainSal && !extra) baseTxt = 'اكتب راتباً بالأعلى أو حدّده من الإعدادات';
+  if (planLinkOn()) baseTxt = 'محسوبة من المتبقي الفعلي في هذه الدورة ' + fmt(base);
+  else if (!mainSal && !extra) baseTxt = 'اكتب راتباً بالأعلى أو حدّده من الإعدادات';
   else {
     baseTxt = (tryVal>0 ? 'تجربة على راتب ' : (salaryTxsIn(planCycle().sStr, planCycle().eStr).length ? 'محسوبة من راتب الدورة المسجّل ' : 'محسوبة من راتبك الشهري ')) + (mainSal ? fmt(mainSal) : '—');
     if (extra) baseTxt += ` + دخل إضافي ${fmt(extra)} = ${fmt(mainSal+extra)}`;
@@ -8813,21 +9326,27 @@ function renderPlanSplit(){
   setT('pl-base', baseTxt);
   // الشريط: عرض كل بند نسبةً إلى الراتب (أو إلى المجموع لو تجاوزه)
   const S = Math.max(total, base, 1);
-  [['need',need],['want',want],['save',sv],['bills',bills]].forEach(([k,v])=>{
-    const e = document.getElementById('pl-bar-'+k); if(!e) return;
-    e.style.width = (v/S*100)+'%';
-    const p = pctOf(v);
-    e.textContent = (v/S*100) >= 8 ? (p===null ? fmtNum(round2p(v)) : fmtNum(p)+'٪') : '';
-  });
+  { const bar = document.getElementById('pl-bar');
+    if (bar){
+      const segs = [[need,'var(--accent)'],[want,'var(--accent2)'],[sv,'var(--income)'], ..._plan.custom.map((c,ci)=>[c.amount>0?c.amount:0, PL_CPAL[ci%PL_CPAL.length]])];
+      bar.innerHTML = segs.map(([v,col])=>{ const w = v/S*100, p = pctOf(v); return `<div class="pl-seg" style="width:${w}%;background:${col}">${w>=8 ? (p===null ? fmtNum(round2p(v)) : fmtNum(p)+'٪') : ''}</div>`; }).join('');
+    } }
   // المتبقي بدون إنفاق / الزايد عن الراتب
-  const restEl = document.getElementById('pl-rest');
+  const restEl = document.getElementById('pl-rest'); // بطاقة المتبقي من الراتب بعد كل التقسيمات
   const totEl = document.getElementById('pl-total-pct');
   if (!(base>0)){
+    { const rv=document.getElementById('pl-remain-val'), rp=document.getElementById('pl-remain-pct'); if (rv){ rv.textContent='—'; rv.style.color='var(--ink)'; } if (rp) rp.textContent='من الراتب بعد كل التقسيمات'; }
     if (restEl) restEl.innerHTML = '';
     if (totEl){ totEl.textContent = a.custom ? `المجموع ${fmt(total)}` : ''; totEl.style.color='var(--ink-soft)'; }
     return;
   }
   const rest = round2p(base - total);
+  { const rv = document.getElementById('pl-remain-val'), rp = document.getElementById('pl-remain-pct');
+    if (rv){
+      rv.textContent = rest < 0 ? '-' + fmt(Math.abs(rest)) : fmt(rest);
+      rv.style.color = rest < 0 ? 'var(--expense)' : (Math.abs(rest) < 0.005 ? 'var(--income)' : 'var(--ink)');
+    }
+    if (rp) rp.textContent = rest < 0 ? 'زايد عن الراتب، خفّض أحد المبالغ' : (Math.abs(rest) < 0.005 ? 'وزّعت الراتب كله' : fmtNum(Math.round(rest/base*1000)/10)+'٪ من الراتب بدون توزيع'); }
   if (totEl){
     if (Math.abs(rest) < 0.005){ totEl.textContent = '✅ وزّعت الراتب كله'; totEl.style.color='var(--income)'; }
     else { totEl.textContent = `الموزّع ${fmt(total)} من ${fmt(base)}`; totEl.style.color='var(--ink-soft)'; }
@@ -8960,7 +9479,7 @@ function openSheet(id){
   document.getElementById(id).classList.remove('hidden');
   if (id==='sheet-month-picker'){ state.mpYear = _mpTarget==='week' ? state.weekViewYear : state.curYear; renderMonthPicker(); }
 }
-function closeSheet(id){ document.getElementById(id).classList.add('hidden'); }
+function closeSheet(id){ document.getElementById(id).classList.add('hidden'); if (id==='sheet-tx' && _fromReview){ _fromReview = false; setTimeout(openReviewSheet,0); } }
 document.querySelectorAll('.sheet-overlay').forEach(el=>{
   el.addEventListener('click', e=>{ if (e.target===el) el.classList.add('hidden'); });
 });
@@ -8969,6 +9488,7 @@ function refreshAll(){
   const active = document.querySelector('.page.active')?.id?.replace('page-','') || 'dashboard';
   showPage(active);
   checkNotifications(true, false);
+  { const rs = document.getElementById('sheet-review'); if (rs && !rs.classList.contains('hidden')) renderReviewSheet(); }
 }
 
 // ---------- الخلفية: ثابتة + متحركة + صورة من الاستديو ----------
