@@ -551,7 +551,7 @@ body[data-bg="photo"]{ background-image:none; }body[data-bg="photo"]::before{ co
 #cycle-detail .cd-nav-t{ display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; padding:12px 16px; border-radius:18px; background:color-mix(in srgb, var(--text-accent) 7%, var(--bg-neutral)); width:100%; max-width:420px; }
 #cycle-detail .cd-nav-t b{ font-size:14px; font-weight:800; color:var(--text-primary); }
 #cycle-detail .cd-nav-t small{ font-size:11.5px; font-weight:700; color:var(--text-secondary); }
-#cycle-detail .cd-yr-btn{ display:flex; justify-content:space-between; align-items:center; width:100%; margin-top:6px; padding:9px 12px; border:0.5px solid var(--border); border-radius:10px; background:var(--bg-neutral); color:var(--text-primary); font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer; }
+#cycle-detail .cd-yr-btn{ display:flex; justify-content:center; align-items:center; text-align:center; width:100%; margin-top:6px; padding:9px 12px; border:0.5px solid var(--border); border-radius:10px; background:var(--bg-neutral); color:var(--text-primary); font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer; }
 #cycle-detail .cd-yr-btn:hover{ background:color-mix(in srgb, var(--text-accent) 10%, var(--bg-neutral)); }
 
 #cycle-detail .cd-yr-list{ padding:14px; border-radius:20px; display:flex; flex-direction:column; gap:12px; background:color-mix(in srgb, var(--pc, var(--text-accent)) 14%, var(--bg-neutral)); }
@@ -647,6 +647,8 @@ body[data-bg="photo"]{ background-image:none; }body[data-bg="photo"]::before{ co
 .ab-ver{ font-size:12px; font-weight:800; color:var(--ink-soft); padding:0 4px 8px; }
 
 .st-ver{ display:inline-block; margin-inline-start:8px; font-size:11px; font-weight:700; color:var(--ink-soft); }
+
+#cycle-detail .cd-cmp-cols{ grid-template-columns:repeat(3,minmax(0,1fr)); }
 </style>
 </head>
 <body>
@@ -4306,7 +4308,7 @@ function toggleDayActionMenu(btn, ev){
 let _hubTab = 'path';
 function setHubTab(k){
   _hubTab = k;
-  if (k==='cycles'){ _cdSel = null; _cdPage = 0; _cdYearOpen = false; _cdCmpMode = false; _cdCmpA = _cdCmpB = null; _cdCmpShow = false; renderCycleDetail(); }
+  if (k==='cycles'){ _cdSel = null; _cdPage = 0; _cdYearOpen = false; _cdCmpMode = false; _cdCmpSel = []; _cdCmpShow = false; renderCycleDetail(); }
   { const sw = document.getElementById('hub-cycle-row'); if (sw) sw.style.display = ['daily','savings-ledger','cmp-years','carry-monthly','transfers'].includes(k) ? 'block' : 'none'; }
   document.querySelectorAll('.hub-panel').forEach(p=>{ p.style.display = p.id==='hub-'+k ? 'block' : 'none'; });
   document.querySelectorAll('.hub-tab').forEach(b=>b.classList.toggle('active', b.dataset.hub===k));
@@ -5047,6 +5049,7 @@ function cycleDetailRow(row){
   const trfIds = getTransferCatIds();
   return {
     sal, extra, exp, dep, carry: row.carryIn||0, rem: base - exp,
+    savBal: getSavingsBalanceAsOf(parseLocalDate(row.eStr)), resBal: getReserveAsOf(parseLocalDate(row.eStr)), avail: base + (row.carryIn||0),
     ops: clean.length,
     expPct: base>0 ? exp/base*100 : 0,
     depPct: base>0 ? dep/base*100 : 0,
@@ -5084,17 +5087,16 @@ let _cdSel = null;
 let _cdYearOpen = false;
 function toggleCdYear(){ _cdYearOpen = !_cdYearOpen; renderCycleDetail(); }
 function pickCdCycle(i){ _cdSel = i; _cdYearOpen = false; _cdCmpShow = false; renderCycleDetail(); }
-let _cdCmpMode = false, _cdCmpA = null, _cdCmpB = null, _cdCmpShow = false;
-function toggleCmpMode(){ _cdCmpMode = !_cdCmpMode; if(!_cdCmpMode){ _cdCmpA=_cdCmpB=null; _cdCmpShow=false; } renderCycleDetail(); }
-function resetCmp(){ _cdCmpA=_cdCmpB=null; _cdCmpShow=false; renderCycleDetail(); }
+let _cdCmpMode = false, _cdCmpSel = [], _cdCmpShow = false;
+function toggleCmpMode(){ _cdCmpMode = !_cdCmpMode; if(!_cdCmpMode){ _cdCmpSel = []; _cdCmpShow = false; } renderCycleDetail(); }
+function resetCmp(){ _cdCmpSel = []; _cdCmpShow = false; renderCycleDetail(); }
 function pickCmp(i){
-  if (_cdCmpA===i) _cdCmpA=null;
-  else if (_cdCmpB===i) _cdCmpB=null;
-  else if (_cdCmpA==null) _cdCmpA=i;
-  else _cdCmpB=i;
-  _cdCmpShow=false; renderCycleDetail();
+  const p = _cdCmpSel.indexOf(i);
+  if (p>=0) _cdCmpSel.splice(p,1);
+  else if (_cdCmpSel.length<3) _cdCmpSel.push(i);
+  _cdCmpShow = false; renderCycleDetail();
 }
-function applyCmp(){ if(_cdCmpA==null||_cdCmpB==null) return; _cdCmpShow=true; _cdYearOpen=false; renderCycleDetail(); }
+function applyCmp(){ if(_cdCmpSel.length!==3) return; _cdCmpShow=true; _cdYearOpen=false; renderCycleDetail(); }
 function closeCmp(){ _cdCmpShow=false; renderCycleDetail(); }
 let _cdPage = 0;
 function shiftCycleDetail(d){
@@ -5129,13 +5131,15 @@ function renderCycleDetail(){
     ['📆','متوسط الصرف اليومي','avgDay','min','m'], ['🔥','أعلى يوم صرف','peakDay',null,'m'],
     ['🛒','أكبر عملية صرف','bigExp',null,'m'], ['🗓️','أيام فيها صرف','expDays',null,'n'],
     ['🏦','إيداع الادخار','dep','max','m'], ['📈','نسبة الادخار من الدخل','depPct','max','p'],
-    ['🔁','المرحّل','carry','max','m'], ['🔄','التحويلات','trf',null,'n'], ['🧾','العمليات','ops',null,'n']
+    ['🔁','المرحّل','carry','max','m'], ['💼','المتاح للدورة','avail','max','m'], ['🏛️','المخزون (نهاية الدورة)','resBal','max','m'], ['🏦','رصيد الادخار (نهاية الدورة)','savBal','max','m'], ['🟰','المتبقي بعد الصرف','rem','max','m'], ['🔄','التحويلات','trf',null,'n'], ['🧾','العمليات','ops',null,'n']
   ];
   const d = cycleDetailRow(row);
+  d.avail = d.sal + d.extra + d.carry; d.rem = d.avail - d.exp;
   const prevD = sel>0 ? cycleDetailRow(rows[sel-1]) : null;
-  const ORDER = ['sal','exp','dep','carry','expPct','depPct','extra','avgDay','peakDay','bigExp','expDays','trf','ops'];
+  if (prevD){ prevD.avail = prevD.sal + prevD.extra + prevD.carry; prevD.rem = prevD.avail - prevD.exp; }
+  const ORDER = ['sal','extra','carry','avail','resBal','dep','depPct','savBal','exp','expPct','avgDay','peakDay','bigExp','expDays','rem','trf','ops'];
   const sorted = items.slice().sort((a,b)=>ORDER.indexOf(a[2])-ORDER.indexOf(b[2]));
-  const DELTA = { sal:1, exp:-1, dep:1, ops:0 };
+  const DELTA = { sal:1, extra:1, carry:1, avail:1, resBal:1, savBal:1, exp:-1, dep:1, rem:1, ops:0 };
   const deltaHtml = k => {
     if (!prevD || !(k in DELTA)) return '';
     const diff = d[k]-prevD[k];
@@ -5181,39 +5185,36 @@ function renderCycleDetail(){
   const yearItems = yearRows.map(({r,i},n)=>{
     const cr = r.start.getFullYear() !== r.end.getFullYear();
     const f = dt => `${dt.getDate()} ${MONTH_NAMES[dt.getMonth()]}${cr ? ' '+dt.getFullYear() : ''}`;
-    const badge = _cdCmpMode ? (i===_cdCmpA?'<span class="cd-badge">A</span>':i===_cdCmpB?'<span class="cd-badge">B</span>':'') : '';
+    const badge = _cdCmpMode && _cdCmpSel.indexOf(i)>=0 ? `<span class="cd-badge">${_cdCmpSel.indexOf(i)+1}</span>` : '';
     const rdN = cycleDetailRow(r), pc = rdN.expPct;
     const hasBase = (rdN.sal+rdN.extra)>0;
     const pcol = pc>90 ? 'var(--cd-expense)' : pc>70 ? 'var(--cd-accent2)' : 'var(--cd-income)';
     const pv = i>0 ? cycleDetailRow(rows[i-1]).exp : null;
     const arr = pv==null ? '' : (rdN.exp>pv ? ' ▲' : rdN.exp<pv ? ' ▼' : '');
     const click = _cdCmpMode ? `pickCmp(${i})` : `pickCdCycle(${i})`;
-    const picked = _cdCmpMode && (i===_cdCmpA || i===_cdCmpB);
+    const picked = _cdCmpMode && _cdCmpSel.indexOf(i)>=0;
     return `<button type="button" class="cd-yr-it${i===sel?' on':''}${picked?' picked':''}" onclick="${click}"><i class="cd-yr-n">${n+1}</i>${badge}<span class="cd-yr-m"><b>${r.isCurrent?'● الحالية · ':''}${MONTH_NAMES[r.start.getMonth()]}</b><small>${f(r.start)} ← ${f(r.end)}</small></span><em class="cd-yr-p" style="--pc:${hasBase?pcol:'var(--text-muted)'}">${hasBase?`صرف ${fmtNum(Math.round(pc))}٪${arr}`:'بدون دخل'}</em></button>`;
   }).join('');
-  if (_cdCmpShow && _cdCmpA!=null && _cdCmpB!=null){
-    const ia = Math.min(_cdCmpA,_cdCmpB), ib = Math.max(_cdCmpA,_cdCmpB);
-    const ca = rows[ia], cb = rows[ib], da = cycleDetailRow(ca), db = cycleDetailRow(cb);
+  if (_cdCmpShow && _cdCmpSel.length===3){
+    const ids = [..._cdCmpSel].sort((x,y)=>x-y);
+    const cs = ids.map(i=>rows[i]), ds = cs.map(r=>cycleDetailRow(r));
     const lab = r => `${MONTH_NAMES[r.start.getMonth()]} ${r.start.getFullYear()}`;
     const rngOf = r => `${r.start.getDate()} ${MONTH_NAMES[r.start.getMonth()]} ← ${r.end.getDate()} ${MONTH_NAMES[r.end.getMonth()]}`;
     const fv = (typ,v) => typ==='p' ? fmtNum(Math.round(v*10)/10)+'٪' : typ==='n' ? fmtNum(v) : fmt(v);
     const trs = items.map(([ic,lbl,k,mode,typ])=>{
-      const a = da[k], b = db[k], diff = b-a;
-      const same = Math.abs(diff) < 0.5;
-      const dir = DELTA[k];
+      const vals = ds.map(x=>x[k]);
+      const diff = vals[2]-vals[0];
+      const same = Math.abs(diff)<0.5, dir = DELTA[k];
       const col = same || dir===undefined || dir===0 ? 'var(--ink-soft)' : (diff*dir>0 ? 'var(--cd-income)' : 'var(--cd-expense)');
       const amt = typ==='p' ? fmtNum(Math.round(Math.abs(diff)*10)/10)+'٪' : fmtNum(Math.round(Math.abs(diff)));
-      const dtxt = same ? '—' : (diff>0?'▲ ':'▼ ') + amt;
-      return `<tr><td>${ic} ${lbl}</td><td>${fv(typ,a)}</td><td>${fv(typ,b)}</td><td class="cd-cmp-d" style="color:${col}">${dtxt}</td></tr>`;
+      const dtxt = same ? '—' : (diff>0?'▲ ':'▼ ')+amt;
+      return `<tr><td>${ic} ${lbl}</td>${vals.map(v=>`<td>${fv(typ,v)}</td>`).join('')}<td class="cd-cmp-d" style="color:${col}">${dtxt}</td></tr>`;
     }).join('');
     mainHtml = `<section class="cd-cur cd-prev cd-cmp-card">
-      <header class="cd-cmp-h"><b>⚖️ مقارنة شهرين</b><button type="button" class="cd-tool" onclick="closeCmp()">✕ إغلاق</button></header>
-      <div class="cd-cmp-cols">
-        <div class="cd-cmp-col"><span class="cd-badge">A</span><b>${lab(ca)}</b><small>${rngOf(ca)}</small></div>
-        <div class="cd-cmp-col"><span class="cd-badge">B</span><b>${lab(cb)}</b><small>${rngOf(cb)}</small></div>
-      </div>
-      <div class="cd-cmp-wrap"><table class="cd-cmp-t"><thead><tr><th>البند</th><th>A</th><th>B</th><th>الفرق</th></tr></thead><tbody>${trs}</tbody></table></div>
-      <small class="cd-yr-hint">الفرق = B − A · الأخضر تحسّن والأحمر تراجع</small>
+      <header class="cd-cmp-h"><b>⚖️ مقارنة 3 دورات</b><button type="button" class="cd-tool" onclick="closeCmp()">✕ إغلاق</button></header>
+      <div class="cd-cmp-cols">${cs.map((r,n)=>`<div class="cd-cmp-col"><span class="cd-badge">${n+1}</span><b>${lab(r)}</b><small>${rngOf(r)}</small></div>`).join('')}</div>
+      <div class="cd-cmp-wrap"><table class="cd-cmp-t"><thead><tr><th>البند</th><th>1</th><th>2</th><th>3</th><th>الفرق</th></tr></thead><tbody>${trs}</tbody></table></div>
+      <small class="cd-yr-hint">الفرق = الدورة 3 − الدورة 1 · الأخضر تحسّن والأحمر تراجع</small>
     </section>`;
   }
   const dotsHtml = rows.map((r,i)=>`<button type="button" class="cd-dot${i===sel?' on':''}" aria-label="دورة ${MONTH_NAMES[r.start.getMonth()]}" onclick="setCycleDetail(${i})"></button>`).join('');
@@ -5226,9 +5227,9 @@ function renderCycleDetail(){
       <div class="cd-yr-prog" title="${fmtNum(yearRows.length)} من 12"><i style="width:${Math.min(100,yearRows.length/12*100).toFixed(1)}%"></i></div>
       <div class="cd-yr-act">
         <button type="button" class="cd-tool${_cdCmpMode?' on':''}" onclick="toggleCmpMode()">⚖️ ${_cdCmpMode?'إلغاء المقارنة':'مقارنة شهرين'}</button>
-        ${_cdCmpMode?`<button type="button" class="cd-tool" onclick="resetCmp()">🔄 إعادة تحديد</button><button type="button" class="cd-tool primary" ${_cdCmpA==null||_cdCmpB==null?'disabled':''} onclick="applyCmp()">${_cdCmpA==null||_cdCmpB==null?(_cdCmpA==null?'اختر الدورة الأولى':'اختر الدورة الثانية'):'✅ تطبيق المقارنة'}</button>`:''}
+        ${_cdCmpMode?`<button type="button" class="cd-tool" onclick="resetCmp()">🔄 إعادة تحديد</button><button type="button" class="cd-tool primary" ${_cdCmpSel.length<3?'disabled':''} onclick="applyCmp()">${_cdCmpSel.length<3?'اختر الدورة '+['الأولى','الثانية','الثالثة'][_cdCmpSel.length]:'✅ تطبيق المقارنة'}</button>`:''}
       </div>
-      ${_cdCmpMode?`<small class="cd-yr-hint">${_cdCmpA==null||_cdCmpB==null?'اختر دورتين من القائمة ليتم تحديدهما (A ثم B)':'تم تحديد الدورتين — اضغط «تطبيق المقارنة»'}</small>`:''}
+      ${_cdCmpMode?`<small class="cd-yr-hint">${_cdCmpSel.length<3?'اختر 3 دورات من القائمة (1 ثم 2 ثم 3)':'تم تحديد الدورات الثلاث — اضغط «تطبيق المقارنة»'}</small>`:''}
       <div class="cd-yr-items">${yearItems}</div>
     </div>` : ''}
     ${isNow ? '' : `<div style="text-align:center;margin:8px 0 0"><button type="button" class="td-q" onclick="setCycleDetail(${last})">↩ الدورة الحالية</button></div>`}
