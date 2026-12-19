@@ -649,6 +649,8 @@ body[data-bg="photo"]{ background-image:none; }body[data-bg="photo"]::before{ co
 .st-ver{ display:inline-block; margin-inline-start:8px; font-size:11px; font-weight:700; color:var(--ink-soft); }
 
 #cycle-detail .cd-cmp-cols{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+
+#cycle-detail .cd-cmp-g td{ padding:12px 6px 4px; font-size:10.5px; font-weight:800; color:var(--text-accent); text-align:start; border-top:none; }
 </style>
 </head>
 <body>
@@ -5050,6 +5052,7 @@ function cycleDetailRow(row){
   return {
     sal, extra, exp, dep, carry: row.carryIn||0, rem: base - exp,
     savBal: getSavingsBalanceAsOf(parseLocalDate(row.eStr)), resBal: getReserveAsOf(parseLocalDate(row.eStr)), avail: base + (row.carryIn||0),
+    savNet: getSavingsBalanceAsOf(parseLocalDate(row.eStr)) - getSavingsBalanceAsOf(new Date(parseLocalDate(row.sStr).getFullYear(), parseLocalDate(row.sStr).getMonth(), parseLocalDate(row.sStr).getDate()-1)),
     ops: clean.length,
     expPct: base>0 ? exp/base*100 : 0,
     depPct: base>0 ? dep/base*100 : 0,
@@ -5131,15 +5134,15 @@ function renderCycleDetail(){
     ['📆','متوسط الصرف اليومي','avgDay','min','m'], ['🔥','أعلى يوم صرف','peakDay',null,'m'],
     ['🛒','أكبر عملية صرف','bigExp',null,'m'], ['🗓️','أيام فيها صرف','expDays',null,'n'],
     ['🏦','إيداع الادخار','dep','max','m'], ['📈','نسبة الادخار من الدخل','depPct','max','p'],
-    ['🔁','المرحّل','carry','max','m'], ['💼','المتاح للدورة','avail','max','m'], ['🏛️','المخزون (نهاية الدورة)','resBal','max','m'], ['🏦','رصيد الادخار (نهاية الدورة)','savBal','max','m'], ['🟰','المتبقي بعد الصرف','rem','max','m'], ['🔄','التحويلات','trf',null,'n'], ['🧾','العمليات','ops',null,'n']
+    ['🔁','المرحّل','carry','max','m'], ['💼','المتاح للدورة','avail','max','m'], ['🏛️','المخزون (نهاية الدورة)','resBal','max','m'], ['💰','ادخرت خلال الدورة','savNet','max','m'], ['🏦','رصيد الادخار (مجموع الدورات)','savBal','max','m'], ['🟰','المتبقي بعد الصرف','rem','max','m'], ['🔄','التحويلات','trf',null,'n'], ['🧾','العمليات','ops',null,'n']
   ];
   const d = cycleDetailRow(row);
   d.avail = d.sal + d.extra + d.carry; d.rem = d.avail - d.exp;
   const prevD = sel>0 ? cycleDetailRow(rows[sel-1]) : null;
   if (prevD){ prevD.avail = prevD.sal + prevD.extra + prevD.carry; prevD.rem = prevD.avail - prevD.exp; }
-  const ORDER = ['sal','extra','carry','avail','resBal','dep','depPct','savBal','exp','expPct','avgDay','peakDay','bigExp','expDays','rem','trf','ops'];
+  const ORDER = ['sal','extra','carry','avail','resBal','dep','depPct','savNet','savBal','exp','expPct','avgDay','peakDay','bigExp','expDays','rem','trf','ops'];
   const sorted = items.slice().sort((a,b)=>ORDER.indexOf(a[2])-ORDER.indexOf(b[2]));
-  const DELTA = { sal:1, extra:1, carry:1, avail:1, resBal:1, savBal:1, exp:-1, dep:1, rem:1, ops:0 };
+  const DELTA = { sal:1, extra:1, carry:1, avail:1, resBal:1, savBal:1, savNet:1, exp:-1, dep:1, rem:1, ops:0 };
   const deltaHtml = k => {
     if (!prevD || !(k in DELTA)) return '';
     const diff = d[k]-prevD[k];
@@ -5201,14 +5204,18 @@ function renderCycleDetail(){
     const lab = r => `${MONTH_NAMES[r.start.getMonth()]} ${r.start.getFullYear()}`;
     const rngOf = r => `${r.start.getDate()} ${MONTH_NAMES[r.start.getMonth()]} ← ${r.end.getDate()} ${MONTH_NAMES[r.end.getMonth()]}`;
     const fv = (typ,v) => typ==='p' ? fmtNum(Math.round(v*10)/10)+'٪' : typ==='n' ? fmtNum(v) : fmt(v);
-    const trs = items.map(([ic,lbl,k,mode,typ])=>{
+    const GRP = {sal:'الدخل',extra:'الدخل',carry:'الدخل',avail:'الدخل',resBal:'الدخل',dep:'الادخار',depPct:'الادخار',savNet:'الادخار',savBal:'الادخار',exp:'الصرف',expPct:'الصرف',avgDay:'الصرف',peakDay:'الصرف',bigExp:'الصرف',expDays:'الصرف',rem:'الصرف',trf:'أخرى',ops:'أخرى'};
+    let lastG = null;
+    const trs = ORDER.map(k=>items.find(x=>x[2]===k)).filter(Boolean).map(([ic,lbl,k,mode,typ])=>{
       const vals = ds.map(x=>x[k]);
       const diff = vals[2]-vals[0];
       const same = Math.abs(diff)<0.5, dir = DELTA[k];
       const col = same || dir===undefined || dir===0 ? 'var(--ink-soft)' : (diff*dir>0 ? 'var(--cd-income)' : 'var(--cd-expense)');
       const amt = typ==='p' ? fmtNum(Math.round(Math.abs(diff)*10)/10)+'٪' : fmtNum(Math.round(Math.abs(diff)));
       const dtxt = same ? '—' : (diff>0?'▲ ':'▼ ')+amt;
-      return `<tr><td>${ic} ${lbl}</td>${vals.map(v=>`<td>${fv(typ,v)}</td>`).join('')}<td class="cd-cmp-d" style="color:${col}">${dtxt}</td></tr>`;
+      const head = GRP[k]!==lastG ? `<tr class="cd-cmp-g"><td colspan="5">${GRP[k]}</td></tr>` : '';
+      lastG = GRP[k];
+      return head + `<tr><td>${ic} ${lbl}</td>${vals.map(v=>`<td>${fv(typ,v)}</td>`).join('')}<td class="cd-cmp-d" style="color:${col}">${dtxt}</td></tr>`;
     }).join('');
     mainHtml = `<section class="cd-cur cd-prev cd-cmp-card">
       <header class="cd-cmp-h"><b>⚖️ مقارنة 3 دورات</b><button type="button" class="cd-tool" onclick="closeCmp()">✕ إغلاق</button></header>
