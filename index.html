@@ -202,8 +202,7 @@ body[data-bg="photo"]{ background-image:none; }body[data-bg="photo"]::before{ co
 .trx-dir{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px; }.trx-d{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:12px 6px; border:1px solid var(--line); border-radius:18px; background:var(--card); color:var(--ink); font-family:var(--font-body),sans-serif; text-align:center; cursor:pointer; }.trx-d:active{ transform:scale(.97); }.trx-d.on{ border-color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,var(--card)); box-shadow:0 0 0 2px var(--accent); }.trx-ic{ font-size:22px; line-height:1.1; }.trx-d b{ font-size:12.5px; font-weight:900; }.trx-d small{ font-size:10px; font-weight:600; color:var(--ink-soft); line-height:1.5; }/* ===== نافذة «عملية جديدة»: إعادة تصميم (المبلغ أولاً، لون النوع يقود الواجهة، شريط حفظ ثابت) ===== */
 #sheet-tx .sheet{ --tc:var(--expense); padding-top:30px; }#sheet-tx .sheet[data-type="income"]{ --tc:var(--income); }#sheet-tx .sheet-title{ margin-bottom:12px; }#sheet-tx #tx-title::before{ content:""; display:inline-block; width:10px; height:10px; margin-inline-end:8px; border-radius:50%; background:var(--tc); }#sheet-tx .txs-seg{ display:flex; gap:4px; padding:4px; margin-bottom:14px; border:1px solid var(--line); border-radius:16px; background:color-mix(in srgb,var(--ink) 6%,transparent); }#sheet-tx .txs-seg button{ flex:1; padding:10px 6px; border:none; border-radius:12px; background:transparent; color:var(--ink-soft); font-size:13.5px; box-shadow:none; transition:background .2s,color .2s; }#sheet-tx .txs-seg button.on-exp{ background:var(--expense); color:#fff; box-shadow:0 6px 12px -6px var(--expense); }#sheet-tx .txs-seg button.on-inc{ background:var(--income); color:#fff; box-shadow:0 6px 12px -6px var(--income); }#sheet-tx .txs-seg button.on-trf{ background:var(--accent); color:var(--on-accent); box-shadow:0 6px 12px -6px var(--accent); }#sheet-tx .sheet[data-type="transfer"]{ --tc:var(--accent); }.trf-dir{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }.trf-dir button{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:12px 6px; border:1px solid var(--line); border-radius:16px; background:var(--card); color:var(--ink); font-family:var(--font-body),sans-serif; cursor:pointer; }.trf-dir button b{ font-size:13px; font-weight:900; }.trf-dir button small{ font-size:10px; font-weight:600; color:var(--ink-soft); }.trf-dir button.on{ border-color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,var(--card)); box-shadow:0 0 0 2px var(--accent); }#sheet-tx .txs-hero{ margin:0 0 4px; padding:12px 12px 10px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 13%,var(--card)),var(--card)); text-align:center; }#sheet-tx .txs-hero-l{ font-size:11.5px; font-weight:800; color:var(--ink-soft); }#sheet-tx .txs-hero input{ padding:0 8px; border:none; border-radius:0; background:transparent; box-shadow:none; color:var(--tc); font-size:46px; font-weight:900; text-align:center; }#sheet-tx .txs-hero input:focus{ background:transparent; box-shadow:none; }#sheet-tx .txs-hero input::placeholder{ color:var(--tc); opacity:.3; }#sheet-tx .txs-hero span{ position:static; display:block; transform:none; margin-top:0; font-size:13px; font-weight:800; color:var(--ink-soft); }#sheet-tx .txs-lbl{ margin:16px 2px 8px; font-size:12.5px; font-weight:900; }#sheet-tx .txs-lbl::before, #sheet-tx .txs-lbl-row > span::before{ content:""; display:inline-block; width:4px; height:14px; margin-inline-end:7px; vertical-align:-2px; border-radius:2px; background:var(--tc); }#sheet-tx .txs-lbl-row::before{ content:none; }#sheet-tx .td-card{ background:var(--card); box-shadow:none; border-radius:18px; }#sheet-tx .td-date{ background:var(--tc); }#sheet-tx #tx-cat-chips{ padding:2px 8px 8px; border:1px solid var(--line); border-radius:20px; background:color-mix(in srgb,var(--ink) 3%,var(--card)); }#sheet-tx .txs-card{ margin-top:14px; padding:0 12px 14px; border:1px solid var(--line); border-radius:20px; background:var(--card); }#sheet-tx .txs-card .txs-lbl{ margin:14px 0 7px; }#sheet-tx .txs-card input{ border-radius:12px; }#sheet-tx .txs-foot{ position:sticky; bottom:0; z-index:5; margin:16px -18px calc(-22px - env(safe-area-inset-bottom)); padding:14px 18px calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(180deg,transparent,var(--bg) 30%); }#sheet-tx .txs-foot .btn-accent{ flex:2; background:var(--tc); box-shadow:0 8px 16px -8px var(--tc); }#sheet-tx .txs-foot .btn-ghost{ flex:1; }/* ===== الملخص السريع: الترحيل من الدورة السابقة مع المجموع ===== */
 .qk-carry{ margin-top:14px; padding-top:12px; border-top:1px dashed color-mix(in srgb,var(--ink) 28%,transparent); }.qk-ch{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px; font-size:12.5px; font-weight:900; }.qk-ch small{ font-size:10px; font-weight:700; color:var(--ink-soft); }.qk-tb{ width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; font-size:11.5px; }.qk-tb th{ padding:5px 3px; font-size:10px; font-weight:800; color:var(--ink-soft); text-align:center; }.qk-tb td{ padding:9px 3px; border-top:1px solid var(--line); text-align:center; font-weight:800; word-break:break-word; }.qk-tb td:first-child, .qk-tb th:first-child{ text-align:right; }.qk-tb .tot{ background:color-mix(in srgb,var(--accent) 9%,transparent); }.qk-tb tr.res td{ border-top:1.5px solid var(--ink); font-size:12.5px; font-weight:900; }.qk-note{ margin-top:8px; font-size:10px; line-height:1.7; color:var(--ink-soft); }/* ===== أداء الأشهر: تصميم مضغوط (شريط السنة + بطاقات صغيرة بأشرطة المخزون والادخار) ===== */
-.pf-h{ margin-bottom:9px; padding:9px 10px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(180deg,color-mix(in srgb,var(--accent2) 11%,var(--card)),var(--card)); }.pf-strip{ display:flex; gap:3px; height:6px; }.pf-strip i{ flex:1; border-radius:3px; }.pf-lg{ display:flex; flex-wrap:wrap; justify-content:center; gap:3px 10px; margin-top:7px; font-size:10px; font-weight:700; color:var(--ink-soft); }.pf-lg span{ display:flex; align-items:center; gap:4px; }.pf-lg i{ width:8px; height:8px; border-radius:50%; display:block; }.pf-lg b{ color:var(--ink); }.pf-bw{ display:flex; flex-direction:column; gap:2px; margin-top:7px; padding-top:7px; border-top:1px dashed color-mix(in srgb,var(--ink) 28%,transparent); font-size:10.5px; font-weight:700; color:var(--ink-soft); }.pf-bw b{ color:var(--ink); }.pf-g{ display:grid; grid-template-columns:1fr 1fr; gap:7px; }.pf-c{ display:flex; flex-direction:column; align-items:stretch; gap:5px; min-width:0; padding:8px 9px 9px; border:1px solid var(--line); border-top:3px solid var(--c); border-radius:14px; background:color-mix(in srgb,var(--c) 6%,var(--card)); cursor:pointer; }.pf-c:active{ transform:scale(.97); }.pf-c.off{ opacity:.5; }.pf-c.cur{ box-shadow:0 0 0 2px var(--accent); }.pf-t{ display:flex; align-items:center; gap:6px; min-width:0; }.pf-n{ flex:none; width:20px; height:20px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--c); color:#fff; font-size:10.5px; font-weight:900; }.pf-c.off .pf-n{ color:var(--ink-soft); }.pf-nm{ min-width:0; display:flex; align-items:baseline; gap:5px; }.pf-nm b{ font-size:11.5px; font-weight:900; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }.pf-nm small{ flex:none; font-size:8.5px; font-weight:800; color:var(--accent); }.pf-vr{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:3px 6px; }.pf-v{ font-size:14px; font-weight:900; line-height:1.25; word-break:break-word; }.pf-c .chip{ padding:1px 6px; font-size:9px; }.pf-nc{ font-size:9px; font-weight:700; color:var(--ink-soft); }.pf-b{ display:grid; grid-template-columns:28px 1fr auto; align-items:center; gap:5px; font-size:9px; font-weight:800; color:var(--ink-soft); }.pf-b em{ min-width:26px; font-style:normal; color:var(--ink); text-align:left; }.pf-bar{ height:4px; border-radius:3px; background:color-mix(in srgb,var(--ink) 9%,transparent); overflow:hidden; }.pf-bar i{ display:block; height:100%; border-radius:3px; }/* ===== نافذة تفاصيل الشهر/الدورة: تصميم جديد ===== */
-.md-hero{ padding:14px 14px 12px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(180deg,color-mix(in srgb,var(--accent2) 14%,var(--card)),var(--card)); text-align:center; box-shadow:0 10px 22px -16px rgba(0,0,0,.45); }.md-hero > small{ display:block; font-size:11.5px; font-weight:800; color:var(--ink-soft); }.md-hero > b{ display:block; margin:2px 0 6px; font-size:30px; font-weight:900; line-height:1.2; word-break:break-word; }.md-split{ display:flex; gap:8px; margin-top:10px; }.md-split span{ flex:1; padding:7px 6px; border:1px solid var(--line); border-radius:13px; background:var(--card); font-size:10.5px; font-weight:800; color:var(--ink-soft); }.md-split b{ display:block; margin-top:2px; font-size:13.5px; font-weight:900; word-break:break-word; }.md-sts{ display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }.md-st{ display:flex; flex-direction:column; align-items:center; gap:5px; min-width:0; padding:8px 5px 9px; border:1px solid var(--line); border-top:3px solid var(--c); border-radius:14px; background:color-mix(in srgb,var(--c) 7%,var(--card)); text-align:center; }.md-st small{ font-size:10.5px; font-weight:900; color:var(--ink-soft); }.md-st .chip{ font-size:9.5px; padding:1px 6px; }.md-no{ font-size:12px; font-weight:900; color:var(--ink-soft); }.md-bar{ width:100%; height:4px; border-radius:3px; background:color-mix(in srgb,var(--ink) 9%,transparent); overflow:hidden; }.md-bar i{ display:block; height:100%; border-radius:3px; background:var(--c); }.md-st em{ font-style:normal; font-size:9px; font-weight:700; line-height:1.4; color:var(--ink-soft); }/* ===== ساعة نزول الراتب: شكل ساعة قلّابة (قديم) ===== */
+.pf-h{ margin-bottom:9px; padding:9px 10px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(180deg,color-mix(in srgb,var(--accent2) 11%,var(--card)),var(--card)); }.pf-strip{ display:flex; gap:3px; height:6px; }.pf-strip i{ flex:1; border-radius:3px; }.pf-lg{ display:flex; flex-wrap:wrap; justify-content:center; gap:3px 10px; margin-top:7px; font-size:10px; font-weight:700; color:var(--ink-soft); }.pf-lg span{ display:flex; align-items:center; gap:4px; }.pf-lg i{ width:8px; height:8px; border-radius:50%; display:block; }.pf-lg b{ color:var(--ink); }.pf-bw{ display:flex; flex-direction:column; gap:2px; margin-top:7px; padding-top:7px; border-top:1px dashed color-mix(in srgb,var(--ink) 28%,transparent); font-size:10.5px; font-weight:700; color:var(--ink-soft); }.pf-bw b{ color:var(--ink); }.pf-g{ display:grid; grid-template-columns:1fr 1fr; gap:7px; }.pf-c{ display:flex; flex-direction:column; align-items:stretch; gap:5px; min-width:0; padding:8px 9px 9px; border:1px solid var(--line); border-top:3px solid var(--c); border-radius:14px; background:color-mix(in srgb,var(--c) 6%,var(--card)); cursor:pointer; }.pf-c:active{ transform:scale(.97); }.pf-c.off{ opacity:.5; }.pf-c.cur{ box-shadow:0 0 0 2px var(--accent); }.pf-t{ display:flex; align-items:center; gap:6px; min-width:0; }.pf-n{ flex:none; width:20px; height:20px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--c); color:#fff; font-size:10.5px; font-weight:900; }.pf-c.off .pf-n{ color:var(--ink-soft); }.pf-nm{ min-width:0; display:flex; align-items:baseline; gap:5px; }.pf-nm b{ font-size:11.5px; font-weight:900; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }.pf-nm small{ flex:none; font-size:8.5px; font-weight:800; color:var(--accent); }.pf-vr{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:3px 6px; }.pf-v{ font-size:14px; font-weight:900; line-height:1.25; word-break:break-word; }.pf-c .chip{ padding:1px 6px; font-size:9px; }.pf-nc{ font-size:9px; font-weight:700; color:var(--ink-soft); }.pf-b{ display:grid; grid-template-columns:28px 1fr auto; align-items:center; gap:5px; font-size:9px; font-weight:800; color:var(--ink-soft); }.pf-b em{ min-width:26px; font-style:normal; color:var(--ink); text-align:left; }.pf-bar{ height:4px; border-radius:3px; background:color-mix(in srgb,var(--ink) 9%,transparent); overflow:hidden; }.pf-bar i{ display:block; height:100%; border-radius:3px; }/* ===== ساعة نزول الراتب: شكل ساعة قلّابة (قديم) ===== */
 .fc{ padding:14px 10px 12px; }.fc .cd2-h{ margin-bottom:2px; }.fc-when{ margin-bottom:12px; font-size:10.5px; font-weight:700; opacity:.7; }
 @keyframes fcBlink{50%{ opacity:.25; } }
 @media (prefers-reduced-motion:reduce){ }/* ===== توقّع دورة الراتب: تصميم جديد ===== */
@@ -515,40 +514,139 @@ body[data-bg="photo"]{ background-image:none; }body[data-bg="photo"]::before{ co
 .cy-more-h{ font-size:12.5px; font-weight:900; color:var(--ink); margin:14px 0 2px; display:flex; align-items:center; gap:8px; }
 .cy-more-h::after{ content:""; flex:1; height:1px; background:var(--line); }
 
-/* ===== تفصيل الدورات: بطاقة لكل دورة + مقارنة ===== */
-.cd-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
-.cd-chip{ padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink-soft); font-family:var(--font-body),sans-serif; font-size:11px; font-weight:800; cursor:pointer; }
-.cd-chip.on{ background:var(--accent); color:var(--on-accent); border-color:transparent; }
-.cd-chip.cur{ font-weight:900; }
-.cd-hint{ font-size:10.5px; color:var(--ink-soft); margin-bottom:12px; }
-.cd-grid{ display:grid; gap:10px; grid-template-columns:1fr; }
-.cd-grid.cd-n2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-.cd-grid.cd-n3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
-.cd-grid.cd-n4{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-@media (max-width:520px){ .cd-grid{ grid-template-columns:1fr !important; } }
-.cd-card{ display:flex; flex-direction:column; gap:10px; padding:14px; border-radius:18px; border:1px solid var(--line); background:var(--card); min-width:0; }
-.cd-card.cur{ border-color:color-mix(in srgb,var(--accent) 45%,var(--line)); background:linear-gradient(170deg, color-mix(in srgb,var(--accent) 8%,var(--card)), var(--card) 70%); }
-.cd-c-h{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
-.cd-c-badge{ font-size:10px; font-weight:900; padding:2px 9px; border-radius:999px; background:color-mix(in srgb,var(--ink) 8%,transparent); color:var(--ink-soft); }
-.cd-card.cur .cd-c-badge{ background:color-mix(in srgb,var(--accent) 18%,transparent); color:var(--accent); }
-.cd-c-h small{ font-size:11px; font-weight:700; color:var(--ink-soft); }
-.cd-c-rem{ text-align:center; padding:9px 0; border-radius:14px; background:color-mix(in srgb,var(--ink) 4%,transparent); }
-.cd-c-rem small{ display:block; font-size:10.5px; font-weight:700; color:var(--ink-soft); }
-.cd-c-rem b{ font-size:20px; font-weight:900; }
-.cd-c-list{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
-.cd-c-bar{ height:6px; border-radius:999px; background:color-mix(in srgb,var(--ink) 8%,transparent); overflow:hidden; margin-top:8px; }
-.cd-c-bar i{ display:block; height:100%; border-radius:999px; }
-.cd-t{ display:flex; flex-direction:column; gap:3px; padding:8px 8px; border-radius:12px; background:color-mix(in srgb,var(--ink) 3%,transparent); min-width:0; }
-.cd-t small{ font-size:10px; font-weight:700; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.cd-t b{ font-size:12.5px; font-weight:900; word-break:break-word; }
-.cd-sum{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:8px; margin-bottom:12px; align-items:stretch; }
-.cd-sum-main, .cd-sum-mini{ display:flex; flex-direction:column; gap:3px; padding:12px 10px; border-radius:16px; border:1px solid var(--line); background:var(--card); min-width:0; }
-.cd-sum-main{ background:linear-gradient(160deg, color-mix(in srgb,var(--income) 10%,var(--card)), var(--card) 70%); border-color:color-mix(in srgb,var(--income) 25%,var(--line)); }
-.cd-sum small{ font-size:10.5px; font-weight:700; color:var(--ink-soft); }
-.cd-sum b{ font-size:16px; font-weight:900; word-break:break-word; }
-.cd-sum-mini b{ font-size:13px; }
-.cd-sum em{ font-style:normal; font-size:10px; color:var(--ink-soft); }
-.cd-best{ font-style:normal; color:var(--accent2); font-size:11px; }
+/* ===== ترتيب الجدول ===== */
+.cd-mt-d{ font-size:11px; font-weight:800; color:var(--ink-soft); white-space:nowrap; }
+
+/* ===== الحلقة بحجمها الصغير في كل مكان ===== */
+.cyc-rng svg, .cyc-ring{ width:30px !important; height:30px !important; max-width:30px; max-height:30px; display:block; flex:none; }
+.cd-mt-d{ white-space:normal !important; line-height:1.5; text-align:center; }
+
+/* ===== رأس المقارنة بنفس شكل جدول الدورات ===== */
+.cd-mt-d{ font-size:12.5px !important; font-weight:800 !important; color:var(--ink) !important; line-height:1.4 !important; white-space:normal; text-align:center; }
+
+/* ===== تفصيل الدورات: مظهر متناسق كامل ===== */
+#cycle-detail{ display:flex; flex-direction:column; gap:14px; }
+
+/* ===== فصل الحالية عن السابقة ===== */
+@media (max-width:480px){ #cycle-detail .cd-prev-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== دورات سنة 2026: تصميم موحّد ===== */
+
+/* ===== تفصيل الدورة: تصميم كامل ===== */
+#cycle-detail{ display:flex; flex-direction:column; gap:12px; }
+#cycle-detail .cd-nav{ display:flex; justify-content:center; }
+#cycle-detail .cd-nav-t{ display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; padding:12px 16px; border-radius:18px; background:color-mix(in srgb, var(--text-accent) 7%, var(--bg-neutral)); width:100%; max-width:420px; }
+#cycle-detail .cd-nav-t b{ font-size:14px; font-weight:800; color:var(--text-primary); }
+#cycle-detail .cd-nav-t small{ font-size:11.5px; font-weight:700; color:var(--text-secondary); }
+#cycle-detail .cd-yr-btn{ display:flex; justify-content:space-between; align-items:center; width:100%; margin-top:6px; padding:9px 12px; border:0.5px solid var(--border); border-radius:10px; background:var(--bg-neutral); color:var(--text-primary); font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer; }
+#cycle-detail .cd-yr-btn:hover{ background:color-mix(in srgb, var(--text-accent) 10%, var(--bg-neutral)); }
+
+#cycle-detail .cd-yr-list{ padding:14px; border-radius:20px; display:flex; flex-direction:column; gap:12px; background:color-mix(in srgb, var(--pc, var(--text-accent)) 14%, var(--bg-neutral)); }
+#cycle-detail .cd-yr-head{ display:flex; justify-content:space-between; align-items:center; padding:0 2px; }
+#cycle-detail .cd-yr-head b{ font-size:15px; font-weight:800; color:var(--text-primary); }
+#cycle-detail .cd-yr-head small{ font-size:11px; font-weight:800; padding:4px 10px; border-radius:20px; background:color-mix(in srgb, var(--text-accent) 16%, transparent); color:color-mix(in srgb, var(--text-accent) 75%, #000); }
+#cycle-detail .cd-yr-prog{ height:6px; border-radius:6px; overflow:hidden; background:color-mix(in srgb, var(--text-accent) 14%, transparent); }
+#cycle-detail .cd-yr-prog i{ display:block; height:100%; border-radius:6px; background:var(--text-accent); transition:width .3s; }
+#cycle-detail .cd-yr-act{ display:flex; gap:6px; padding:4px; border-radius:14px; background:color-mix(in srgb, var(--text-accent) 10%, var(--bg-neutral)); }
+#cycle-detail .cd-tool{ padding:8px 10px; border:0; border-radius:10px; background:transparent; color:var(--text-primary); font-family:inherit; font-size:11.5px; font-weight:800; cursor:pointer; }
+#cycle-detail .cd-yr-act .cd-tool{ flex:1; }
+#cycle-detail .cd-yr-act .cd-tool:hover:not(:disabled){ background:color-mix(in srgb, var(--text-accent) 14%, transparent); }
+#cycle-detail .cd-yr-act .cd-tool.on{ background:color-mix(in srgb, var(--text-accent) 24%, transparent); color:color-mix(in srgb, var(--text-accent) 75%, #000); }
+#cycle-detail .cd-yr-act .cd-tool.primary{ background:var(--text-accent); color:color-mix(in srgb, var(--text-accent) 15%, #000); }
+#cycle-detail .cd-yr-act .cd-tool.primary:disabled{ background:transparent; border:1px dashed var(--text-accent); color:color-mix(in srgb, var(--text-accent) 80%, #000); cursor:default; }
+#cycle-detail .cd-tool-soft{ background:color-mix(in srgb, var(--text-accent) 12%, transparent); }
+#cycle-detail .cd-yr-hint{ display:block; padding:0 4px; font-size:11px; color:var(--text-secondary); }
+#cycle-detail .cd-yr-items{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+#cycle-detail .cd-yr-it{ display:flex; flex-direction:column; align-items:stretch; gap:10px; padding:11px 10px; border:1px solid transparent; border-radius:16px; background:color-mix(in srgb, var(--text-accent) 6%, var(--bg-neutral)); color:inherit; font-family:inherit; text-align:start; cursor:pointer; }
+#cycle-detail .cd-yr-it:hover{ background:color-mix(in srgb, var(--text-accent) 12%, var(--bg-neutral)); }
+#cycle-detail .cd-yr-it.on{ background:color-mix(in srgb, var(--text-accent) 26%, var(--bg-neutral)); border-color:var(--text-accent); }
+#cycle-detail .cd-yr-it.picked{ background:color-mix(in srgb, var(--cd-accent2) 26%, var(--bg-neutral)); border:1.5px solid var(--cd-accent2); }
+#cycle-detail .cd-yr-n{ align-self:flex-start; width:24px; height:24px; line-height:24px; border-radius:50%; text-align:center; font-size:10.5px; font-weight:800; font-style:normal; background:color-mix(in srgb, var(--text-accent) 18%, transparent); color:color-mix(in srgb, var(--text-accent) 75%, #000); }
+#cycle-detail .cd-yr-m{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+#cycle-detail .cd-yr-m b{ font-size:14px; font-weight:800; color:var(--text-primary); }
+#cycle-detail .cd-yr-m small{ font-size:10px; line-height:1.4; color:var(--text-secondary); }
+#cycle-detail .cd-yr-p{ align-self:flex-start; padding:3px 9px; border-radius:20px; font-size:10.5px; font-weight:800; font-style:normal; background:color-mix(in srgb, var(--pc2, var(--text-accent)) 16%, transparent); color:var(--pc2, var(--text-accent)); white-space:nowrap; }
+#cycle-detail .cd-badge{ display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-inline-end:6px; border-radius:50%; background:var(--cd-accent2); color:color-mix(in srgb, var(--cd-accent2) 15%, #000); font-size:9px; font-weight:800; }
+@media (max-width:420px){ #cycle-detail .cd-yr-items{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+#cycle-detail .cd-cmp-card{ padding:16px; border-radius:22px; background:color-mix(in srgb, var(--text-accent) 7%, var(--bg-neutral)); display:flex; flex-direction:column; gap:12px; }
+#cycle-detail .cd-cmp-h{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+#cycle-detail .cd-cmp-h b{ font-size:14px; font-weight:800; color:var(--text-primary); }
+#cycle-detail .cd-cmp-cols{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+#cycle-detail .cd-cmp-col{ display:flex; flex-direction:column; gap:3px; padding:10px; border-radius:14px; background:color-mix(in srgb, var(--text-accent) 10%, var(--bg-neutral)); }
+#cycle-detail .cd-cmp-col b{ font-size:13px; font-weight:800; }
+#cycle-detail .cd-cmp-col small{ font-size:10.5px; color:var(--text-secondary); font-weight:700; }
+#cycle-detail .cd-cmp-wrap{ overflow-x:auto; }
+#cycle-detail .cd-cmp-t{ width:100%; border-collapse:collapse; font-size:11.5px; }
+#cycle-detail .cd-cmp-t th, #cycle-detail .cd-cmp-t td{ padding:8px 6px; text-align:center; color:var(--text-primary); }
+#cycle-detail .cd-cmp-t th{ font-size:10.5px; font-weight:800; color:var(--text-secondary); }
+#cycle-detail .cd-cmp-t td:first-child{ text-align:start; font-weight:800; }
+#cycle-detail .cd-cmp-t tr + tr td{ border-top:1px solid color-mix(in srgb, var(--text-primary) 8%, transparent); }
+#cycle-detail .cd-cmp-d{ font-weight:900; }
+
+#cycle-detail .cd-dots{ display:flex; justify-content:center; flex-wrap:wrap; align-items:center; gap:6px; }
+#cycle-detail .cd-dot{ width:7px; height:7px; padding:0; border:0; border-radius:50%; background:color-mix(in srgb, var(--text-primary) 22%, transparent); cursor:pointer; transition:width .2s; }
+#cycle-detail .cd-dot.on{ width:18px; border-radius:4px; background:var(--text-accent); }
+#cycle-detail .cd-cur{ margin-top:12px; }
+#cycle-detail .cd-prev{ padding:10px; border-radius:16px; background:var(--bg-neutral); }
+#cycle-detail .cd-now{ background:color-mix(in srgb, var(--text-accent) 8%, var(--bg-neutral)); }
+#cycle-detail .cd-prev-h{ display:flex; justify-content:space-between; align-items:baseline; gap:6px; flex-wrap:wrap; margin-bottom:8px; padding:0 2px; }
+#cycle-detail .cd-prev-hj{ font-size:10px; color:var(--text-secondary); font-weight:700; }
+#cycle-detail .cd-prev-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+#cycle-detail .cd-cell.cd-mini{ padding:8px 4px 7px; gap:2px; border-radius:12px; }
+#cycle-detail .cd-cell.cd-mini .cy-m-ic{ width:22px; height:22px; font-size:11px; margin:0; border-radius:8px; }
+#cycle-detail .cd-cell.cd-mini small{ font-size:9.5px; line-height:1.25; }
+#cycle-detail .cd-cell.cd-mini b{ font-size:11.5px; }
+@media (max-width:480px){ #cycle-detail .cd-prev-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+#cycle-detail .cd-st{ margin:0 0 10px; padding:0 2px; }
+#cycle-detail .cd-st-h{ display:flex; justify-content:space-between; align-items:baseline; gap:6px; margin-bottom:5px; }
+#cycle-detail .cd-st-h b{ font-size:12px; font-weight:900; }
+#cycle-detail .cd-st-h small{ font-size:10.5px; color:var(--text-secondary); font-weight:700; }
+#cycle-detail .cd-st-bar{ height:7px; border-radius:6px; background:color-mix(in srgb, var(--text-primary) 10%, transparent); overflow:hidden; }
+#cycle-detail .cd-st-bar i{ display:block; height:100%; border-radius:6px; transition:width .3s; }
+#cycle-detail .cd-dl{ display:block; font-style:normal; font-size:9px; font-weight:800; color:var(--text-secondary); margin-top:2px; line-height:1.2; }
+#cycle-detail .cd-mt-k{ font-size:12px; font-weight:900; color:var(--text-primary); }
+#cycle-detail .cd-mt-k.cur{ color:var(--text-accent); }
+
+#cycle-detail .cd-yr-it{ border:1px solid color-mix(in srgb, var(--text-accent) 40%, transparent); }
+#cycle-detail .cd-yr-it:hover{ border-color:var(--text-accent); }
+#cycle-detail .cd-yr-it.on{ border:2px solid var(--text-accent); }
+#cycle-detail .cd-yr-it.picked{ border:2px solid var(--cd-accent2); }
+
+#cycle-detail{
+  --text-accent: var(--accent, #3b6fd8);
+  --text-primary: var(--ink, #1a1a1a);
+  --text-secondary: var(--ink-soft, #6b6b6b);
+  --text-muted: var(--ink-soft, #8a8a8a);
+  --bg-neutral: var(--card, #f4f4f2);
+  --surface-2: var(--card, #ffffff);
+  --border: var(--line, #e2e2e2);
+  --cd-income: var(--income, #2e9d5b);
+  --cd-expense: var(--expense, #d64545);
+  --cd-accent2: #d9822b;
+}
+
+#cycle-detail .cd-step-row{ display:flex; gap:6px; width:100%; margin-top:6px; }
+#cycle-detail .cd-step{ flex:1; padding:7px 10px; border:0.5px solid var(--border); border-radius:10px; background:var(--bg-neutral); color:var(--text-primary); font-family:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+#cycle-detail .cd-step:hover:not(:disabled){ background:color-mix(in srgb, var(--text-accent) 10%, var(--bg-neutral)); }
+#cycle-detail .cd-step:disabled{ opacity:.4; cursor:default; }
+
+.ab-ver{ font-size:12px; font-weight:800; color:var(--ink-soft); padding:0 4px 8px; }
+
+.st-ver{ display:inline-block; margin-inline-start:8px; font-size:11px; font-weight:700; color:var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -596,6 +694,7 @@ body[data-bg="photo"]{ background-image:none; }body[data-bg="photo"]::before{ co
           <span class="cy-badge">📖 دورة الراتب الحالية</span>
           <span class="cy-range" id="db-stamp-sub"></span>
         </div>
+         <div id="db-countdown" style="margin-bottom:12px"></div>
          <div class="cy-more-h">📊 تفصيل دورة الراتب الحالية</div>
          <div class="cy-more" id="db-cy-more"></div>
          <div class="cy-main">
@@ -610,18 +709,14 @@ body[data-bg="photo"]{ background-image:none; }body[data-bg="photo"]::before{ co
               <circle id="db-ring-knob" r="7" style="fill:var(--card);stroke-width:4px"/>
             </svg>
             <div class="cy-ring-in">
-              <div class="cy-ring-lbl">الرصيد الحالي</div>
+              <div class="cy-ring-lbl">ريال في المخزون</div>
               <div class="cy-ring-num" id="db-ring-total">—</div>
               <div class="cy-ring-cur" id="db-ring-cur"></div>
               <div class="cy-ring-sub" id="db-ring-sub"></div>
             </div>
           </div>
-          <div class="cy-side">
-            <div class="cy-kv" style="--c:var(--accent)"><small>⏳ باقي على الراتب</small><b id="db-cy-left">—</b></div>
-            <div class="cy-kv" style="--c:var(--income)"><small>📎 المتاح يومياً</small><b id="db-cy-daily">—</b></div>
-            <div class="cy-kv" style="--c:var(--expense)"><small>💸 صُرف اليوم</small><b id="db-cy-today">—</b></div>
-          </div>
-        </div><div class="cy-prog"><div class="cy-prog-bar"><i id="db-cy-prog"></i></div><div class="cy-prog-t" id="db-cy-prog-t"></div></div><div id="db-compare" class="cy-cmp"></div><div id="db-countdown" style="margin-bottom:12px"></div><div class="cy-actions"><button class="cy-act main" onclick="openTxModal(dateKey(localToday()))">🧾 عملية جديدة</button><button class="cy-act" onclick="openTransferModal()">🔀 تحويل</button><button type="button" class="cy-act rv" id="day-review-btn" style="display:none" onclick="openReviewSheet()" aria-label="تحتاج مراجعة">🟡 مراجعة <em id="day-review-n">0</em></button></div>
+          </div><div class="bal-pair"><div class="bal-pb" style="--c:var(--savings-in)"><small>🏦 الادخار</small><b id="bal-sav">—</b></div><div class="bal-pb" style="--c:var(--accent)"><small>💼 الإجمالي مع الادخار</small><b id="bal-all">—</b></div></div>
+           <div class="cy-prog"><div class="cy-prog-bar"><i id="db-cy-prog"></i></div><div class="cy-prog-t" id="db-cy-prog-t"></div></div><div id="db-compare" class="cy-cmp"></div><div class="cy-actions"><button class="cy-act main" onclick="openTxModal(dateKey(localToday()))">🧾 عملية جديدة</button><button class="cy-act" onclick="openTransferModal()">🔀 تحويل</button><button type="button" class="cy-act rv" id="day-review-btn" style="display:none" onclick="openReviewSheet()" aria-label="تحتاج مراجعة">🟡 مراجعة <em id="day-review-n">0</em></button></div>
         <div id="db-ba"></div>
         <div id="db-prev-cycle" style="margin-top:10px"></div>
       </div>
@@ -1578,43 +1673,42 @@ body[data-bg="photo"]{ background-image:none; }body[data-bg="photo"]::before{ co
     <div class="ab-bar"><span>شرح صفحات التطبيق</span><button type="button" id="ab-tg" onclick="toggleAboutAll()">فتح الكل</button></div>
     <details class="ab-s" style="--c:var(--accent)" open>
       <summary><span class="ab-ic">📖</span><div class="ab-t"><b>لوحة التحكم</b><small>الصفحة الرئيسية: تعطيك صورة سريعة عن دورة راتبك الحالية وأموالك كلها.</small></div><span class="ab-ar">▾</span></summary>
-      <ul class="ab-l"><li>حلقة «إجمالي أموالك» (المخزون + الادخار)، وقوسها يبيّن نسبة ما صُرف من دخل الدورة: أخضر، ثم أصفر فوق ٧٠٪، ثم أحمر فوق ٩٠٪</li><li>جدول «قبل · الآن · الفرق» للمخزون والادخار والإجمالي، وتحته العد التنازلي لنزول الراتب بشكل ساعة قلّابة (أيام وساعات ودقائق وثوانٍ بتلوين ثيمك) وتواريخ الدورة</li><li>قائمة «↩️ الأشهر الماضية» تعرض كل دورة سابقة بنفس الجدول</li><li>زرّا «🧾 عملية جديدة» و«🔀 تحويل» (بين المخزون وحساب الادخار)</li><li>«⚡ ملخص سريع» بثلاث بلاطات (الدخل والادخار والصرف) وتحتها جدول الترحيل من الدورة السابقة (المخزون والادخار والمجموع: مرحّل + دخل − صرف = المتبقي)، و«💰 مصادر الدخل» بشريط يوزّع الدخل على مصادره، ونمو المخزون والادخار، وتوزيع المصاريف. أما الأهداف فتجدها في صفحة «تحليل»</li><li>تنبيه أحمر في الأعلى لو معدل صرفك اليومي زاد عن المسموح</li></ul>
+      <ul class="ab-l"><li>بطاقة «📖 دورة الراتب الحالية» في أعلى الصفحة، وفيها قسم «📊 تفصيل دورة الراتب الحالية»</li><li>حلقة «إجمالي أموالك» (المخزون + الادخار)، وقوسها يبيّن نسبة ما صُرف من دخل الدورة: أخضر حتى ٧٠٪، ثم أصفر فوق ٧٠٪، ثم أحمر فوق ٩٠٪</li><li>جدول «قبل · الآن · الفرق» للمخزون والادخار والإجمالي، وتحته العد التنازلي لنزول الراتب بشكل ساعة قلّابة (أيام وساعات ودقائق وثوانٍ بتلوين ثيمك) وتواريخ الدورة</li><li>قائمة «الأشهر الماضية» تعرض كل دورة سابقة بنفس الجدول</li><li>زرّا «عملية جديدة» و«تحويل» (بين المخزون وحساب الادخار)</li><li>«ملخص سريع» بثلاث بلاطات (الدخل والادخار والصرف)، وتحتها جدول الترحيل من الدورة السابقة (المخزون والادخار والمجموع: مرحّل + دخل − صرف = المتبقي)، و«مصادر الدخل» بشريط يوزّع الدخل على مصادره، ونمو المخزون والادخار، وتوزيع المصاريف. أما الأهداف فتجدها في صفحة «تحليل»</li><li>تنبيه أحمر في الأعلى لو معدل صرفك اليومي زاد عن المسموح</li></ul>
       <div class="ab-tip">💡 <b>ملاحظة:</b> المخزون هو رصيدك المتراكم من دورات الراتب الماضية، وحساب الادخار رصيد مستقل عنه.</div>
     </details>
     <details class="ab-s" style="--c:var(--accent2)">
       <summary><span class="ab-ic">📅</span><div class="ab-t"><b>اليوم</b><small>تفاصيل يوم واحد، وهنا تسجّل عملياتك.</small></div><span class="ab-ar">▾</span></summary>
-      <ul class="ab-l"><li>تنقّل بين الأيام بالأسهم، أو من شريط الأسبوع (الأحد ← السبت) وفيه عمود صغير لصرف كل يوم</li><li>اضغط مربع التاريخ لاختيار يوم: تحدّد الشهر أولاً (والأشهر ذات الإطار الأخضر فيها عمليات) ثم اليوم من التقويم</li><li>⚡ ملخص سريع بشكل دفتر حساب: الدخل والصرف والصافي، ثم المخزون والادخار والمجموع بنهاية ذلك اليوم، وسحوبات الادخار وإيداعاته</li><li>سطر «📊 عادةً تصرف حوالي...» يقارن اليوم بمعدلك المعتاد في نفس يوم الأسبوع</li><li>زر «🧾 تسجيل عملية جديدة»: اختر النوع (صرف/دخل) ويتلوّن النموذج بلونه، واكتب المبلغ في الخانة الكبيرة، ثم التاريخ (افتراضياً اليوم المعروض، تغيّره بأزرار سريعة أو شريط أيام ثم «✅ تأكيد التاريخ»)، ثم الفئة من الأزرار. زر «✏️ تحرير» يتيح سحب الفئات لتغيير ترتيبها ثم «✓ تم». وعند اختيار «تحويل او استقبال» يظهر حقل «اسم الشخص» (اختياري) وتحته الملاحظة. وزر «حفظ» ثابت أسفل النافذة</li><li>العمليات في بطاقات حسب النوع (مصاريف، إيرادات، تحويلات، وحساب الادخار)، وتقدر تعدّل ✏️ أو تحذف 🗑️ أي عملية، وبعد الحذف يظهر «↩️ تراجع»</li></ul>
+      <ul class="ab-l"><li>تنقّل بين الأيام بالأسهم، أو من شريط الأسبوع (الأحد ← السبت) وفيه عمود صغير لصرف كل يوم</li><li>اضغط مربع التاريخ لاختيار يوم: تحدّد الشهر أولًا (والأشهر ذات الإطار الأخضر فيها عمليات) ثم اليوم من التقويم</li><li>ملخص سريع بشكل دفتر حساب: الدخل والصرف والصافي، ثم المخزون والادخار والمجموع بنهاية ذلك اليوم، وسحوبات الادخار وإيداعاته</li><li>سطر «عادةً تصرف حوالي...» يقارن اليوم بمعدلك المعتاد في نفس يوم الأسبوع</li><li>زر «تسجيل عملية جديدة»: اختر النوع (صرف أو دخل) ويتلوّن النموذج بلونه، واكتب المبلغ في الخانة الكبيرة، ثم التاريخ (افتراضيًا اليوم المعروض، وتغيّره بأزرار سريعة أو شريط أيام ثم «تأكيد التاريخ»)، ثم الفئة من الأزرار. زر «تحرير» يتيح سحب الفئات لتغيير ترتيبها ثم «✓ تم». وعند اختيار «تحويل أو استقبال» يظهر حقل «اسم الشخص» (اختياري) وتحته الملاحظة. وزر «حفظ» ثابت أسفل النافذة</li><li>العمليات في بطاقات حسب النوع (مصاريف، إيرادات، تحويلات، وحساب الادخار)، وتقدر تعدّل أو تحذف أي عملية، وبعد الحذف يظهر «تراجع»</li></ul>
       <div class="ab-tip">💡 <b>ملاحظة:</b> سجّل العملية في يومها، فتبقى أرقام الأسبوع والشهر دقيقة. ولتسجيل عملية بتاريخ آخر غيّر تاريخها من خيار «التاريخ» داخل نافذة التسجيل.</div>
     </details>
     <details class="ab-s" style="--c:var(--income)">
       <summary><span class="ab-ic">🗓️</span><div class="ab-t"><b>الأسبوع</b><small>بطاقة لكل أسبوع من أسابيع الشهر أو دورة الراتب.</small></div><span class="ab-ar">▾</span></summary>
-      <ul class="ab-l"><li>مربع الشهر في الأعلى يفتح «📆 انتقال سريع»، ومفتاح «🔄 عرض دورة الراتب» يعرض أيام الدورة بدل الشهر الميلادي</li><li>رأس كل أسبوع: ملخص الصرف والدخل وصافي الادخار، وأعمدة صغيرة لصرف كل يوم (اليوم الحالي بلون التمييز، وأعلى يوم صرف بإطار أحمر)، وتنبيه لو تجاوز الأسبوع معدلك المعتاد</li><li>لكل يوم: اسمه كاملاً ورقمه والرصيد الجاري لإجمالي أموالك، وشارات الصرف والدخل وحركة الادخار، والضغط على مربع اليوم في رأس الأسبوع يفتح قائمة فيها «➕ إضافة عملية» و«📄 عرض اليوم»</li><li>أول بطاقة تبدأ برصيد مرحّل، والراتب يظهر في يوم نزوله بشارة «💼 راتب»، وأسفل كل بطاقة رصيد نهاية الأسبوع. والضغط على صف اليوم يفتح صفحة اليوم</li></ul>
+      <ul class="ab-l"><li>مربع الشهر في الأعلى يفتح «انتقال سريع»، ومفتاح «عرض دورة الراتب» يعرض أيام الدورة بدل الشهر الميلادي</li><li>رأس كل أسبوع: ملخص الصرف والدخل وصافي الادخار، وأعمدة صغيرة لصرف كل يوم (اليوم الحالي بلون التمييز، وأعلى يوم صرف بإطار أحمر)، وتنبيه لو تجاوز الأسبوع معدلك المعتاد</li><li>لكل يوم: اسمه كاملًا ورقمه والرصيد الجاري لإجمالي أموالك، وشارات الصرف والدخل وحركة الادخار. والضغط على مربع اليوم في رأس الأسبوع يفتح «إضافة عملية» و«عرض اليوم»</li><li>أول بطاقة تبدأ برصيد مرحّل، والراتب يظهر في يوم نزوله بشارة «راتب»، وأسفل كل بطاقة رصيد نهاية الأسبوع. والضغط على صف اليوم يفتح صفحة اليوم</li></ul>
       <div class="ab-tip">💡 <b>ملاحظة:</b> الأسهم في الأعلى تنقلك بين الأشهر (أو الدورات إذا فعّلت المفتاح).</div>
     </details>
     <details class="ab-s" style="--c:var(--expense)">
       <summary><span class="ab-ic">📆</span><div class="ab-t"><b>الشهر</b><small>الصورة الكاملة للشهر الميلادي.</small></div><span class="ab-ar">▾</span></summary>
-      <ul class="ab-l"><li>اضغط اسم الشهر لفتح «انتقال سريع» (شهر وسنة، أو زر «🏠 الشهر الحالي»)</li><li>التقويم خريطة حرارية: كل يوم مربع يغمق لونه كلما زاد صرفه عن متوسط أيامك، مع نقطة خضراء للدخل وبنفسجية لحركة الادخار و💰 على يوم الراتب. والضغط على اليوم يفتح ملخصه (الصرف والدخل والصافي وأكبر عملياته) وفيه زرّا «عرض اليوم» و«إضافة عملية». ومفتاح «🔄 عرض دورة الراتب» فوقه يعرض أيام الدورة كاملة، ويغيّر معه الملخص وتوزيع المصاريف والأسهم</li><li>مقارنة بنفس الشهر في السنة الماضية إن توفرت بيانات (للشهر الميلادي فقط)</li><li>«تفصيل الأيام» بطاقة لكل يوم برصيد نهايته، وتوزيع المصاريف بالفئات مع شارات 🟡🔴 لو قربت أو تجاوزت حد فئة</li><li>آخر سطر «💰 الإجمالي المتبقي من الراتب» بنظام الترحيل من الأشهر السابقة</li></ul>
+      <ul class="ab-l"><li>اضغط اسم الشهر لفتح «انتقال سريع» (شهر وسنة، أو زر «الشهر الحالي»)</li><li>التقويم خريطة حرارية: كل يوم يغمق لونه كلما زاد صرفه عن متوسط أيامك، مع نقطة خضراء للدخل وبنفسجية لحركة الادخار وعلى يوم الراتب. والضغط على اليوم يفتح ملخصه (الصرف والدخل والصافي وأكبر عملياته) وفيه زرّا «عرض اليوم» و«إضافة عملية». ومفتاح «عرض دورة الراتب» فوقه يعرض أيام الدورة كاملة، ويغيّر معه الملخص وتوزيع المصاريف والأسهم</li><li>مقارنة بنفس الشهر في السنة الماضية إن توفرت بيانات (للشهر الميلادي فقط)</li><li>«تفصيل الأيام» بطاقة لكل يوم برصيد نهايته، وتوزيع المصاريف بالفئات مع شارات لو قربت أو تجاوزت حد فئة</li><li>آخر سطر «الإجمالي المتبقي من الراتب» بنظام الترحيل من الأشهر السابقة</li></ul>
       <div class="ab-tip">💡 <b>ملاحظة:</b> حدّد حد إنفاق شهري لفئاتك من الإعدادات لتظهر لك شارات التنبيه.</div>
     </details>
     <details class="ab-s" style="--c:var(--savings-in)">
       <summary><span class="ab-ic">📈</span><div class="ab-t"><b>تحليل</b><small>تقرير سنوي كامل لمساعدتك على فهم صرفك.</small></div><span class="ab-ar">▾</span></summary>
-      <ul class="ab-l"><li>«📅 أشهر السنة» بثلاثة تبويبات: ⚡ ملخص سريع (يفتح أولاً على «هذه الدورة» (نفس ملخص لوحة التحكم مع جدول الترحيل)، وفوقه أرقام الأشهر ١–١٢ للتنقل بين الدورات السابقة: كل رقم هو دورة الراتب التي تغطي منتصف ذلك الشهر، والمؤطّر بالأخضر فيه عمليات، وأسهم السنة لدورات سنة أخرى، وزر «العودة لهذه الدورة»)، وأداء الأشهر (شريط ألوان للسنة وعدّاد حالات، ثم بطاقة لكل شهر برصيده وحالته وشريطي المخزون والادخار) والدخل والصرف وحركة الادخار (رسم شهري)، ولكل منهما مفتاح لعرضه بدورات الراتب. وتحتها بطاقات الأهداف (المخزون والادخار وسقف السنة) إن حددتها</li><li>«📊 مركز التحليل» بثلاثة تبويبات: 📈 السنة (حلقة الصرف وصافي السنة ومفتاح الادخار)، 🏅 الأرقام (أرقام قياسية للمخزون والادخار)، 🏦 المسار</li><li>تبويب «المسار»: إجمالي أموالك الآن وأعلى وأدنى نقطة، ثم رسم المسار منذ البداية، والصرف في كل دورة، ورسم «الإجمالي يوماً بيوم» بمدة تختارها من شهر إلى ٣ سنوات مع أسهم للتنقل وإحصاءات الفترة</li><li>جداول تتبع الصرف بتبويبات: تفصيل الأيام (بطاقة لكل يوم)، سجل الادخار، مقارنة سنتين، الترحيل، وعمليات التحويل (ملخص وتوزيع وتفاصيل). ومفتاح «🔄 عرض دورة الراتب» واحد في أعلاها يشمل كل الجداول</li><li>تنبيه بقفزات الفئات عن الشهر الذي قبله</li></ul>
+      <ul class="ab-l"><li>🧭 «تفصيل دورة الراتب الحالية والسابقة»: قائمة السنة (زر «● دورة سنة» مع ترقيم الدورات من الأقدم إلى الأحدث)، وزرّا «السابق» و«التالي» لتنقل دورة واحدة في كل ضغطة، والنقاط تحتهما للوصول المباشر، وبطاقة الدورة بأرقامها مقسّمة حسب الدخل والصرف والادخار، ومقارنة بين دورتين تختارهما من القائمة</li><li>«أشهر السنة» بثلاثة تبويبات: ملخص سريع (يفتح أولًا على «هذه الدورة» بنفس ملخص لوحة التحكم مع جدول الترحيل، وفوقه أرقام الأشهر ١–١٢ للتنقل بين الدورات السابقة، وأسهم السنة لدورات سنة أخرى، وزر «العودة لهذه الدورة»)، وأداء الأشهر (شريط ألوان للسنة وعدّاد حالات، ثم بطاقة لكل شهر برصيده وحالته وشريطي المخزون والادخار)، والدخل والصرف وحركة الادخار (رسم شهري)، ولكل منها مفتاح لعرضه بدورات الراتب. وتحتها بطاقات الأهداف (المخزون والادخار وسقف السنة) إن حددتها</li><li>«مركز التحليل» بثلاثة تبويبات: السنة (حلقة الصرف وصافي السنة ومفتاح الادخار)، والأرقام (أرقام قياسية للمخزون والادخار)، والمسار</li><li>تبويب «المسار»: إجمالي أموالك الآن وأعلى وأدنى نقطة، ثم رسم المسار منذ البداية، والصرف في كل دورة، ورسم «الإجمالي يومًا بيوم» بمدة تختارها من شهر إلى ٣ سنوات مع أسهم للتنقل وإحصاءات الفترة</li><li>جداول تتبع الصرف بتبويبات: تفصيل الأيام (بطاقة لكل يوم)، وسجل الادخار، ومقارنة سنتين، والترحيل، وعمليات التحويل (ملخص وتوزيع وتفاصيل). ومفتاح «عرض دورة الراتب» واحد في أعلاها يشمل كل الجداول</li><li>تنبيه بقفزات الفئات عن الشهر الذي قبله</li></ul>
       <div class="ab-tip">💡 <b>ملاحظة:</b> جدول الترحيل يبيّن لك إذا صرفت من رصيد سابق، فلا يظهر الشهر وكأنه ناقص من فراغ.</div>
     </details>
-    <details class="ab-s" style="--c:#2f8fc4">
-      <summary><span class="ab-ic">🧭</span><div class="ab-t"><b>تخطيط</b><small>تقسيم راتبك على بنودك، وتابع صافي ادخارك.</small></div><span class="ab-ar">▾</span></summary>
-      <ul class="ab-l"><li>اكتب مبلغ أساسياتك ورغباتك وادخارك، وتسديد فواتير وأقساط (اختياري)، أو اتركها للتقسيم الافتراضي ٥٠/٣٠/٢٠</li><li>جرّب راتباً مختلفاً وأضف أكثر من دخل إضافي، بدون ما يتغير راتبك المحفوظ</li><li>يظهر لك «المتبقي بدون إنفاق» أو «الزايد عن الراتب»</li><li>جداول قابلة للتحرير للأساسيات والرغبات والفواتير مع المتبقي من كل منها، ومفتاح «🔗 ربط مع الدورة» يحسب المصروف الفعلي حسب فئات تختارها</li><li>قسم «🏦 الادخار والمستقبل»: هدف الادخار والمتبقي لبلوغه، وجدول الدورات السابقة</li><li>مفتاح «💾 تذكّر التقسيم» (مفعّل افتراضياً) يحفظ كل ما كتبته، وزر «❓ عن» يشرح القاعدة وطريقة الاستخدام</li><li>أربعة تبويبات أعلى الصفحة: «التقسيم» (ما سبق)، و«ديون» (لي وعليّ؛ للشخص الواحد عدة ديون بملاحظة لكل دين ويظهر له مجموع واحد، مع سجل سداد وربط المتبقي عليك ببند الفواتير)، و«اشتراكات» (شهري أو سنوي، «تجديد تلقائي» يتجدد وحده أو «بدون تجديد» ينتهي في تاريخه، مع الإجمالي وأهمية كل اشتراك)، و«عدّاد» (عدّ تنازلي حي لمناسباتك بأولوية وتكلفة متوقعة وتكرار سنوي). هذه الأقسام للتخطيط فقط ولا تؤثر على المخزون أو الادخار</li><li>«🗓️ دورات التخطيط»: خطة مستقلة لكل دورة، مع تنبيه بتاريخ الدورة وما تبقّى منها (🟡 الآن · 🟢 سوِّ خطة للقادمة · 🔴 قديم)، وتُعرض الدورات التي فيها عمليات فقط</li></ul>
+    <details class="ab-s" style="--c:var(--accent)">
+      <summary><span class="ab-ic">🧮</span><div class="ab-t"><b>تخطيط</b><small>تقسيم راتبك على بنودك، وتابع صافي ادخارك.</small></div><span class="ab-ar">▾</span></summary>
+      <ul class="ab-l"><li>اكتب مبلغ أساسياتك ورغباتك وادخارك، وتسديد فواتير وأقساط (اختياري)، أو اتركها للتقسيم الافتراضي ٥٠/٣٠/٢٠</li><li>جرّب راتبًا مختلفًا وأضف أكثر من دخل إضافي، بدون ما يتغير راتبك المحفوظ</li><li>يظهر لك «المتبقي بدون إنفاق» أو «الزايد عن الراتب»</li><li>جداول قابلة للتحرير للأساسيات والرغبات والفواتير مع المتبقي من كل منها، ومفتاح «ربط مع الدورة» يحسب المصروف الفعلي حسب فئات تختارها</li><li>قسم «الادخار والمستقبل»: هدف الادخار والمتبقي لبلوغه، وجدول الدورات السابقة</li><li>مفتاح «تذكّر التقسيم» (مفعّل افتراضيًا) يحفظ كل ما كتبته، وزر «عن» يشرح القاعدة وطريقة الاستخدام</li><li>أربعة تبويبات أعلى الصفحة: «التقسيم» (ما سبق)، و«ديون» (لي وعليّ؛ للشخص الواحد عدة ديون بملاحظة لكل دين ويظهر له مجموع واحد، مع سجل سداد وربط المتبقي عليك ببند الفواتير)، و«اشتراكات» (شهري أو سنوي، «تجديد تلقائي» يتجدد وحده أو «بدون تجديد» ينتهي في تاريخه، مع الإجمالي وأهمية كل اشتراك)، و«عدّاد» (عدّ تنازلي حي لمناسباتك بأولوية وتكلفة متوقعة وتكرار سنوي). هذه الأقسام للتخطيط فقط ولا تؤثر على المخزون أو الادخار</li><li>«دورات التخطيط»: خطة مستقلة لكل دورة، مع تنبيه بتاريخ الدورة وما تبقّى منها (الآن · سوِّ خطة للقادمة · قديم)، وتُعرض الدورات التي فيها عمليات فقط</li></ul>
       <div class="ab-tip">💡 <b>ملاحظة:</b> الأرقام التي تكتبها هنا للتخطيط فقط ولا تغيّر عملياتك المسجلة. وهدف الادخار هو الوحيد الذي يتغير في إعدادات التطبيق.</div>
     </details>
     <details class="ab-s" style="--c:var(--accent2)">
-      <summary><span class="ab-ic">✉️</span><div class="ab-t"><b>التنبيهات</b><small>أيقونة الرسالة في الأعلى بين ❓ والإعدادات.</small></div><span class="ab-ar">▾</span></summary>
-      <ul class="ab-l"><li>ملخص ربعي بعد نهاية كل ثلاث دورات (حسب الربع الذي بدأت فيه الدورات): جدول الدورات بصرفها وفرقها عن التي قبلها ودخلها وصافي ادخارها، وأعلى دورة وأقلها وأكثر فئة ارتفاعاً. وملخص سنوي بعد آخر دورة تبدأ في السنة (يُثبَّت تلقائياً): الإجماليات وأفضل ربع وأضعفه وأكبر الفئات مقارنةً بالسنة الماضية. وفي النافذة تبويبات «الكل / ملخصات / تذكيرات»</li><li>بعد نهاية كل دورة راتب يصلك تنبيه يقول كم صرفت في الدورة التي انتهت، وهل هو أقل أو أكثر من الدورة التي قبلها (بالمبلغ والنسبة)</li><li>على الأيقونة رقم بالتنبيهات الجديدة، وفي النافذة عدد كل التنبيهات ووقت كل تنبيه (يوم نزول الراتب وساعته)</li><li>تُحذف التنبيهات تلقائياً بعد 30 يوماً من وقتها (60 يوماً للملخصات الربعية والسنوية)، وكل تنبيه يبيّن كم باقي على حذفه. زر 📌 يثبّته فلا يُحذف تلقائياً، وزر 🗑️ يحذفه بنفسك (مع «تراجع»)، و«مسح غير المثبّتة» يحذف الباقي دفعة وحدة</li><li>التطبيق يعمل على جهازك بلا خادم، فالتنبيه يظهر عند أول فتح للتطبيق بعد نزول الراتب، لا وأنت خارجه</li></ul>
-      <div class="ab-tip">💡 <b>ملاحظة:</b> الأرقام تُحسب وقت العرض من عملياتك، فلو سجّلت لاحقاً عملية ناقصة في تلك الدورة تتحدّث الأرقام وحدها.</div>
+      <summary><span class="ab-ic">🔔</span><div class="ab-t"><b>التنبيهات</b><small>أيقونة الرسالة في الأعلى بين والإعدادات.</small></div><span class="ab-ar">▾</span></summary>
+      <ul class="ab-l"><li>ملخص ربعي بعد نهاية كل ثلاث دورات (حسب الربع الذي بدأت فيه الدورات): جدول الدورات بصرفها وفرقها عن التي قبلها ودخلها وصافي ادخارها، وأعلى دورة وأقلها وأكثر فئة ارتفاعًا. وملخص سنوي بعد آخر دورة تبدأ في السنة (يُثبَّت تلقائيًا): الإجماليات وأفضل ربع وأضعفه وأكبر الفئات مقارنةً بالسنة الماضية. وفي النافذة تبويبات «الكل / ملخصات / تذكيرات»</li><li>بعد نهاية كل دورة راتب يصلك تنبيه يقول كم صرفت في الدورة التي انتهت، وهل هو أقل أو أكثر من الدورة التي قبلها (بالمبلغ والنسبة)</li><li>على الأيقونة رقم بالتنبيهات الجديدة، وفي النافذة عدد كل التنبيهات ووقت كل تنبيه (يوم نزول الراتب وساعته)</li><li>تُحذف التنبيهات تلقائيًا بعد ٣٠ يومًا من وقتها (٦٠ يومًا للملخصات الربعية والسنوية)، وكل تنبيه يبيّن كم باقي على حذفه. زر يثبّته فلا يُحذف تلقائيًا، وزر يحذفه بنفسك (مع «تراجع»)، و«مسح غير المثبّتة» يحذف الباقي دفعة واحدة</li><li>التطبيق يعمل على جهازك بلا خادم، فالتنبيه يظهر عند أول فتح للتطبيق بعد نزول الراتب، لا وأنت خارجه</li></ul>
+      <div class="ab-tip">💡 <b>ملاحظة:</b> الأرقام تُحسب وقت العرض من عملياتك، فلو سجّلت لاحقًا عملية ناقصة في تلك الدورة تتحدّث الأرقام وحدها.</div>
     </details>
     <details class="ab-s" style="--c:var(--ink-soft)">
       <summary><span class="ab-ic">⚙️</span><div class="ab-t"><b>الإعدادات</b><small>من الترس في الأعلى.</small></div><span class="ab-ar">▾</span></summary>
-      <ul class="ab-l"><li>💵 الراتب والدورة: المبلغ والعملة ويوم النزول وأهداف المخزون والادخار وسقف السنة (تظهر أشرطتها في صفحة «تحليل»). وإذا سجّلت عملية دخل «راتب» في دورة، يُعتمد المسجّل ولا يُحسب راتب الإعدادات معه، ويوم نزول الراتب لكل شهر</li><li>🏷️ الفئات: سحابة فقاعات حجمها بقدر استخدام الفئة، اضغط الفقاعة لتعديل اسمها وأيقونتها وحدها الشهري أو ترتيبها أو حذفها</li><li>🎨 الألوان: ٦٠ ثيماً وتحرير ألوان كل ثيم، و⭐ المفضلة للوصول السريع. و🔤 الخط والأرقام لتغيير مظهر التطبيق</li><li>🗄️ البيانات: نسخة احتياطية JSON، وتصدير CSV، واستعادة بدمج أو استبدال. و«🗑️ إعادة الضبط والحذف» لتصفير الألوان أو الأهداف أو الإعدادات أو العمليات أو كل شيء</li></ul>
-      <div class="ab-tip">💡 <b>ملاحظة:</b> خذ نسخة احتياطية من البيانات بين فترة وأخرى، فالبيانات محفوظة على جهازك فقط.</div>
+      <div class="ab-tip">💡 <b>ملاحظة:</b> بياناتك محفوظة على جهازك فقط، فخذ نسخة احتياطية بين فترة وأخرى من الإعدادات ← البيانات.</div>
     </details>
     <div class="ab-foot">🔒 بياناتك محفوظة على جهازك فقط، فخذ نسخة احتياطية بين فترة وأخرى من الإعدادات ← البيانات.</div>
   </div>
@@ -2769,8 +2863,7 @@ function renderQuickCarry(info, id){
     <tbody>${line('🔗 مرحّل','cin','var(--ink)')}${line('💰 دخل / إيداع','inc','var(--income)')}${line('💸 صرف / سحب','out','var(--expense)')}${line('= المتبقي الآن','now','var(--ink)','res')}</tbody></table>
     <div class="qk-note">المتبقي = المرحّل + الدخل − الصرف. التحويل بين المخزون والادخار يظهر في العمودين ويلغي نفسه في المجموع.</div>`;
 }
-let _aqSel = null;
-function aqBounds(y,m){ return cycleBoundsContaining(new Date(y,m,15)); }
+
 
 
 
@@ -3536,24 +3629,22 @@ function renderDashboard(){
     const ang = (135 + pct*2.7)*Math.PI/180;
     if (kn){ kn.setAttribute('cx',(75+62*Math.cos(ang)).toFixed(2)); kn.setAttribute('cy',(75+62*Math.sin(ang)).toFixed(2)); kn.style.stroke = col; } }
   const plainTotal = (combinedHero<0?'-':'') + fmtNum(Math.abs(combinedHero));
+  { const bs = document.getElementById('bal-sav'), ba = document.getElementById('bal-all');
+    if (bs) bs.textContent = fmt(dbSavingsBal);
+    if (ba) ba.textContent = fmt(reserveValHero + dbSavingsBal); }
   const ringNum = document.getElementById('db-ring-total');
   ringNum.textContent = plainTotal;
   ringNum.style.color = combinedHero<0 ? 'var(--expense)' : 'var(--ink)';
   ringNum.style.fontSize = (plainTotal.length<=7 ? 21 : plainTotal.length<=10 ? 17 : plainTotal.length<=13 ? 14 : 12) + 'px';
   document.getElementById('db-ring-cur').textContent = state.settings.currency;
-  document.getElementById('db-ring-sub').textContent = `صُرف ${fmtNum(Math.round(rawPct))}٪ من الدخل`;
+  document.getElementById('db-ring-sub').textContent = `${fmtNum(Math.round(Math.max(0, 100 - rawPct)))}٪ من دخل الدورة متبقي`;
   document.getElementById('db-ring').setAttribute('aria-label', `الرصيد ${fmt(combinedHero)}، صُرف ${fmtNum(Math.round(rawPct))}٪ من دخل الدورة`);
   renderStampCountdown(info);
   const dayLbl = (dt, withYear) => `${dt.getDate()} ${MONTH_NAMES[dt.getMonth()]}${withYear ? ' '+dt.getFullYear() : ''}`;
   const crossYear = info.start.getFullYear() !== info.end.getFullYear();
   document.getElementById('db-stamp-sub').textContent = `${dayLbl(info.start, crossYear)} ← ${dayLbl(info.end, crossYear)}`;
   { const set = (id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v; };
-    set('db-cy-left', info.daysToGo===1 ? 'يوم واحد' : info.daysToGo===2 ? 'يومان' : fmtNum(info.daysToGo)+' '+(info.daysToGo<=10?'أيام':'يوماً'));
-    const dEl = document.getElementById('db-cy-daily');
-    if (dEl){ dEl.textContent = fmt(info.avgPerDay); dEl.style.color = info.avgPerDay<0 ? 'var(--expense)' : 'var(--income)'; }
     const todayStr = dateKey(localToday());
-    const todayExp = excludeSavingsAndTransfers(state.transactions.filter(t=>t.date===todayStr)).filter(t=>t.type==='expense').reduce((t,x)=>t+x.amount,0);
-    set('db-cy-today', todayExp>0 ? fmt(todayExp) : '—');
     const pr = document.getElementById('db-cy-prog'); if (pr) pr.style.width = Math.max(2,Math.min(100,info.elapsed/info.totalDays*100)).toFixed(1)+'%';
     set('db-cy-prog-t', `اليوم ${fmtNum(info.elapsed)} من ${fmtNum(info.totalDays)} في الدورة`); }
   // ── أرقام إضافية للدورة الحالية ──
@@ -4215,7 +4306,7 @@ function toggleDayActionMenu(btn, ev){
 let _hubTab = 'path';
 function setHubTab(k){
   _hubTab = k;
-  if (k==='cycles') renderCycleDetail();
+  if (k==='cycles'){ _cdSel = null; _cdPage = 0; _cdYearOpen = false; _cdCmpMode = false; _cdCmpA = _cdCmpB = null; _cdCmpShow = false; renderCycleDetail(); }
   { const sw = document.getElementById('hub-cycle-row'); if (sw) sw.style.display = ['daily','savings-ledger','cmp-years','carry-monthly','transfers'].includes(k) ? 'block' : 'none'; }
   document.querySelectorAll('.hub-panel').forEach(p=>{ p.style.display = p.id==='hub-'+k ? 'block' : 'none'; });
   document.querySelectorAll('.hub-tab').forEach(b=>b.classList.toggle('active', b.dataset.hub===k));
@@ -4261,8 +4352,8 @@ function renderMonth(){
   const bnd = cycMode ? cycleBoundsContaining(new Date(y,m,15)) : { start:new Date(y,m,1), end:new Date(y,m+1,0) };
   const sS = dateKey(bnd.start), eS = dateKey(bnd.end);
   const periodTxs = () => state.transactions.filter(t=>t.date>=sS && t.date<=eS);
-  document.getElementById('month-title').textContent = cycMode
-    ? `دورة · ${bnd.start.getDate()} ${MONTH_NAMES[bnd.start.getMonth()].slice(0,3)} ← ${bnd.end.getDate()} ${MONTH_NAMES[bnd.end.getMonth()].slice(0,3)}`
+  document.getElementById('month-title').innerHTML = cycMode
+    ? `<span class="cyc-tag">دورة</span> ${cycleRangeHtml(bnd.start, bnd.end, true)}`
     : `${MONTH_NAMES[m]} ${y}`;
   renderNavDots('month-nav-dots', 12, m);
   const txs = excludeSavingsAndTransfers(periodTxs());
@@ -4965,69 +5056,185 @@ function cycleDetailRow(row){
     trf: txs.filter(t=>trfIds.includes(t.category)).length
   };
 }
-function cycleRangeText(row){
-  const a=parseLocalDate(row.sStr), b=parseLocalDate(row.eStr);
-  return `${a.getDate()} ${MONTH_NAMES[a.getMonth()]} ← ${b.getDate()} ${MONTH_NAMES[b.getMonth()]}`;
+// عرض موحّد لمدى الدورة: تاريخ البداية ← تاريخ النهاية، كل تاريخ يوم كبير وشهر صغير
+function cycleRangeHtml(a, b, short){
+  const mn = d => short ? MONTH_NAMES[d.getMonth()].slice(0,3) : MONTH_NAMES[d.getMonth()];
+  const end = new Date(b.getFullYear(), b.getMonth(), b.getDate()+1);
+  const span = Math.max(1, end - a), now = new Date();
+  const pct = Math.max(0, Math.min(100, (now - a) / span * 100));
+  const R = 13, C = 2*Math.PI*R;
+  return `<span class="cyc-rng"><svg class="cyc-ring" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="${R}" class="cyc-ring-bg"/><circle cx="17" cy="17" r="${R}" class="cyc-ring-fg" stroke-dasharray="${(pct/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 17 17)"/></svg><span class="cyc-stack"><span class="cyc-row"><span class="cyc-k">من</span><b>${a.getDate()} ${mn(a)}</b></span><span class="cyc-row"><span class="cyc-k">إلى</span><b>${b.getDate()} ${mn(b)}</b></span></span></span>`;
 }
-let _cdSel = null; // مفاتيح الدورات المختارة للمقارنة (1 إلى 4)
-function cdToggle(key){
-  if (!_cdSel) return;
-  const i = _cdSel.indexOf(key);
-  if (i>=0){ if (_cdSel.length>1) _cdSel.splice(i,1); }
-  else { if (_cdSel.length>=4){ showToast('⚠️ أقصى شي ٤ دورات للمقارنة'); return; } _cdSel.push(key); }
+
+function cycleShortText(row){
+  const a = parseLocalDate(row.sStr), e = parseLocalDate(row.eStr), mn = d => MONTH_NAMES[d.getMonth()];
+  return `<span class="cd-mt-d">${a.getDate()} ${mn(a)} ← ${e.getDate()} ${mn(e)}</span>`;
+}
+let _cdTouch = null;
+function stepCycleDetail(d){
+  const rows = getCycleReserve(); if(!rows.length) return;
+  const last = rows.length-1;
+  const cur = _cdSel==null ? last : _cdSel;
+  const n = Math.max(0, Math.min(last, cur+d));
+  if (n===cur) return;
+  _cdSel = n; _cdCmpShow = false; renderCycleDetail();
+}
+function initCdSwipe(){}
+let _cdSel = null;
+let _cdYearOpen = false;
+function toggleCdYear(){ _cdYearOpen = !_cdYearOpen; renderCycleDetail(); }
+function pickCdCycle(i){ _cdSel = i; _cdYearOpen = false; _cdCmpShow = false; renderCycleDetail(); }
+let _cdCmpMode = false, _cdCmpA = null, _cdCmpB = null, _cdCmpShow = false;
+function toggleCmpMode(){ _cdCmpMode = !_cdCmpMode; if(!_cdCmpMode){ _cdCmpA=_cdCmpB=null; _cdCmpShow=false; } renderCycleDetail(); }
+function resetCmp(){ _cdCmpA=_cdCmpB=null; _cdCmpShow=false; renderCycleDetail(); }
+function pickCmp(i){
+  if (_cdCmpA===i) _cdCmpA=null;
+  else if (_cdCmpB===i) _cdCmpB=null;
+  else if (_cdCmpA==null) _cdCmpA=i;
+  else _cdCmpB=i;
+  _cdCmpShow=false; renderCycleDetail();
+}
+function applyCmp(){ if(_cdCmpA==null||_cdCmpB==null) return; _cdCmpShow=true; _cdYearOpen=false; renderCycleDetail(); }
+function closeCmp(){ _cdCmpShow=false; renderCycleDetail(); }
+let _cdPage = 0;
+function shiftCycleDetail(d){
+  const rows = getCycleReserve(); if(!rows.length) return;
+  const last = rows.length-1;
+  if (d<0){
+    if (last-(_cdPage+1)*3 < 0) return;
+    _cdPage++;
+  } else {
+    if (_cdPage===0) return;
+    _cdPage--;
+  }
+  _cdSel = last - _cdPage*3;
   renderCycleDetail();
 }
+function setCycleDetail(i){ _cdSel = i; _cdCmpShow = false; renderCycleDetail(); }
 function renderCycleDetail(){
   const box = document.getElementById('cycle-detail'); if (!box) return;
   const rows = getCycleReserve();
   if (!rows.length){ box.innerHTML = '<div class="empty"><p>لا توجد دورات بعد</p></div>'; return; }
-  const all = rows.slice().reverse();               // الأحدث أولاً
-  if (!_cdSel) _cdSel = all.slice(0, Math.min(2, all.length)).map(r=>r.sStr);
-  _cdSel = _cdSel.filter(k=>all.some(r=>r.sStr===k));
-  if (!_cdSel.length) _cdSel = [all[0].sStr];
-  const sel = all.filter(r=>_cdSel.includes(r.sStr));
-  const data = new Map(sel.map(r=>[r.sStr, cycleDetailRow(r)]));
+  const last = rows.length-1;
+  const sel = (_cdSel==null || _cdSel>last) ? last : Math.max(0,_cdSel);
+  _cdSel = sel;
+  if (sel > last-_cdPage*3 || sel < last-_cdPage*3-2) _cdPage = Math.floor((last-sel)/3);
+  const wEnd = last - _cdPage*3, wStart = Math.max(0, wEnd-2);
+  const canOlder = last-(_cdPage+1)*3 >= 0, canNewer = _cdPage>0;
+  const row = rows[sel], isNow = sel===last;
+  const TILE_C = { sal:'var(--cd-income)', extra:'var(--cd-income)', exp:'var(--cd-expense)', expPct:'var(--cd-expense)', dep:'var(--savings-in)', depPct:'var(--savings-in)', carry:'var(--cd-accent2)', trf:'var(--cd-accent2)' };
   const items = [
-    ['💼','الراتب','sal','max','m'], ['➕','دخل إضافي','extra','max','m'], ['💸','الصرف','exp','min','m'],
-    ['📉','نسبة الصرف من الدخل','expPct','min','p'], ['🏦','إيداع الادخار','dep','max','m'],
-    ['📈','نسبة الادخار من الدخل','depPct','max','p'], ['🔁','المرحّل','carry','max','m'],
+    ['💼','الراتب','sal','max','m'], ['➕','دخل إضافي','extra','max','m'],
+    ['💸','الصرف','exp','min','m'], ['📉','نسبة الصرف من الدخل','expPct','min','p'],
     ['📆','متوسط الصرف اليومي','avgDay','min','m'], ['🔥','أعلى يوم صرف','peakDay',null,'m'],
     ['🛒','أكبر عملية صرف','bigExp',null,'m'], ['🗓️','أيام فيها صرف','expDays',null,'n'],
-    ['🔄','التحويلات','trf',null,'n'], ['🧾','العمليات','ops',null,'n']
+    ['🏦','إيداع الادخار','dep','max','m'], ['📈','نسبة الادخار من الدخل','depPct','max','p'],
+    ['🔁','المرحّل','carry','max','m'], ['🔄','التحويلات','trf',null,'n'], ['🧾','العمليات','ops',null,'n']
   ];
-  const best = {};
-  items.forEach(([,,k,mode])=>{
-    if (!mode || sel.length<2) return;
-    const vals = sel.map(r=>data.get(r.sStr)[k]);
-    if (Math.max(...vals)===Math.min(...vals)) return; // ما في أفضل إذا كل القيم متساوية
-    best[k] = mode==='max' ? Math.max(...vals) : Math.min(...vals);
-  });
-  const chips = all.map((r,i)=>{
-    const on = _cdSel.includes(r.sStr);
-    return `<button type="button" class="cd-chip${on?' on':''}${i===0?' cur':''}" onclick="cdToggle('${r.sStr}')">${i===0?'الحالية':'دورة'} · ${cycleRangeText(r)}</button>`;
+  const d = cycleDetailRow(row);
+  const prevD = sel>0 ? cycleDetailRow(rows[sel-1]) : null;
+  const ORDER = ['sal','exp','dep','carry','expPct','depPct','extra','avgDay','peakDay','bigExp','expDays','trf','ops'];
+  const sorted = items.slice().sort((a,b)=>ORDER.indexOf(a[2])-ORDER.indexOf(b[2]));
+  const DELTA = { sal:1, exp:-1, dep:1, ops:0 };
+  const deltaHtml = k => {
+    if (!prevD || !(k in DELTA)) return '';
+    const diff = d[k]-prevD[k];
+    if (Math.abs(diff) < 0.5) return '<em class="cd-dl">= السابقة</em>';
+    const good = DELTA[k]===0 ? null : (diff*DELTA[k] > 0);
+    const col = good===null ? 'var(--ink-soft)' : good ? 'var(--cd-income)' : 'var(--cd-expense)';
+    return `<em class="cd-dl" style="color:${col}">${diff>0?'▲':'▼'} ${fmtNum(Math.abs(Math.round(diff)))} عن السابقة</em>`;
+  };
+  const cells = sorted.map(([ic,lbl,k,mode,typ])=>{
+    const v = d[k];
+    const txt = typ==='p' ? fmtNum(Math.round(v*10)/10)+'٪' : (typ==='n' ? fmtNum(v) : fmt(v));
+    return `<div class="cy-m cd-cell cd-mini" style="--c:${TILE_C[k]||'var(--accent)'}"><span class="cy-m-ic">${ic}</span><small>${lbl}</small><b>${txt}</b>${deltaHtml(k)}</div>`;
   }).join('');
-  const remVals = sel.map(r=>data.get(r.sStr).rem);
-  const remMax = Math.max(1, ...remVals.map(v=>Math.abs(v)));
-  const remBest = Math.max(...remVals);
-  const bestRow = sel[remVals.indexOf(remBest)];
-  const sumBar = sel.length>1 ? `<div class="cd-sum"><div class="cd-sum-mini"><small>⭐ الأفضل متبقياً</small><b>${cycleRangeText(bestRow)}</b><em>${fmt(remBest)}</em></div></div>` : '';
-  const cards = sel.map(r=>{
-    const d = data.get(r.sStr), cur = r.sStr===all[0].sStr;
-    const tiles = items.map(([ic,lbl,k,mode,typ])=>{
-      const v = d[k], isBest = best[k]!==undefined && v===best[k];
-      const txt = typ==='p' ? fmtNum(Math.round(v*10)/10)+'٪' : (typ==='n' ? fmtNum(v) : fmt(v));
-      return `<div class="cd-t"><small>${ic} ${lbl}</small><b>${txt}${isBest?' <em class="cd-best">★</em>':''}</b></div>`;
+  const hasBaseNow = (d.sal+d.extra)>0;
+  const spendPct = Math.max(0, Math.min(100, d.expPct));
+  const stCol = d.expPct>90 ? 'var(--cd-expense)' : d.expPct>70 ? 'var(--cd-accent2)' : 'var(--cd-income)';
+  const stLbl = d.expPct>90 ? 'صرف مرتفع' : d.expPct>70 ? 'صرف متوسط' : 'صرف مريح';
+  const selCol = !hasBaseNow ? 'var(--text-accent)' : d.expPct>90 ? 'var(--cd-expense)' : d.expPct>70 ? 'var(--cd-accent2)' : 'var(--cd-income)';
+  const statusHtml = hasBaseNow ? `<div class="cd-st"><div class="cd-st-h"><b style="color:${stCol}">${stLbl}</b><small>${fmtNum(Math.round(d.expPct))}٪ من الدخل</small></div><div class="cd-st-bar"><i style="width:${spendPct.toFixed(1)}%;background:${stCol}"></i></div></div>` : `<div class="cd-st"><small class="cd-yr-hint">لا يوجد دخل مسجّل في هذه الدورة بعد</small></div>`;
+  const cross = row.start.getFullYear() !== row.end.getFullYear();
+  const dl = dt => `${dt.getDate()} ${MONTH_NAMES[dt.getMonth()]}${cross ? ' '+dt.getFullYear() : ''}`;
+  const rng = `${dl(row.start)} ← ${dl(row.end)}`;
+  const hj = hijriRangeStr(row.start, row.end);
+  const wIdx = []; for (let k=wEnd; k>=wStart; k--) wIdx.push(k);
+  const trio = wIdx.map(i=>{
+    const r = rows[i], rd = cycleDetailRow(r), pc = Math.round(rd.expPct);
+    const pcol = rd.expPct>90 ? 'var(--cd-expense)' : rd.expPct>70 ? 'var(--cd-accent2)' : 'var(--cd-income)';
+    const sameYr = r.start.getFullYear()===r.end.getFullYear();
+    const dd = dt => `${dt.getDate()} ${MONTH_NAMES[dt.getMonth()]}`;
+    return `<button type="button" class="cd-trio-btn${i===sel?' sel':''}${r.isCurrent?' now':''}" onclick="setCycleDetail(${i})">
+      
+      <b class="cd-trio-m">${r.isCurrent?'● الحالية · ':''}${MONTH_NAMES[r.start.getMonth()]}</b>
+      <small class="cd-trio-r">${dd(r.start)} ← ${dd(r.end)}${sameYr?'':' '+r.end.getFullYear()}</small>
+      <em class="cd-trio-p" style="color:${pcol}">صرف ${fmtNum(pc)}٪</em>
+    </button>`;
+  }).join('');
+  const singleHtml = `<section class="cd-cur cd-prev${isNow?' cd-now':''}" style="margin-top:12px">
+      <header class="cd-prev-h"><span class="cd-mt-k${isNow?' cur':''}">${isNow?'الحالية':'السابقة'}</span>${hj?`<span class="cd-prev-hj">${hj}</span>`:''}</header>
+      ${statusHtml}<div class="cd-prev-grid">${cells}</div>
+    </section>`;
+  let mainHtml = singleHtml;
+  const yearRows = rows.map((r,i)=>({r,i})).filter(x=>x.r.start.getFullYear()===row.start.getFullYear());
+  const yearItems = yearRows.map(({r,i},n)=>{
+    const cr = r.start.getFullYear() !== r.end.getFullYear();
+    const f = dt => `${dt.getDate()} ${MONTH_NAMES[dt.getMonth()]}${cr ? ' '+dt.getFullYear() : ''}`;
+    const badge = _cdCmpMode ? (i===_cdCmpA?'<span class="cd-badge">A</span>':i===_cdCmpB?'<span class="cd-badge">B</span>':'') : '';
+    const rdN = cycleDetailRow(r), pc = rdN.expPct;
+    const hasBase = (rdN.sal+rdN.extra)>0;
+    const pcol = pc>90 ? 'var(--cd-expense)' : pc>70 ? 'var(--cd-accent2)' : 'var(--cd-income)';
+    const pv = i>0 ? cycleDetailRow(rows[i-1]).exp : null;
+    const arr = pv==null ? '' : (rdN.exp>pv ? ' ▲' : rdN.exp<pv ? ' ▼' : '');
+    const click = _cdCmpMode ? `pickCmp(${i})` : `pickCdCycle(${i})`;
+    const picked = _cdCmpMode && (i===_cdCmpA || i===_cdCmpB);
+    return `<button type="button" class="cd-yr-it${i===sel?' on':''}${picked?' picked':''}" onclick="${click}"><i class="cd-yr-n">${n+1}</i>${badge}<span class="cd-yr-m"><b>${r.isCurrent?'● الحالية · ':''}${MONTH_NAMES[r.start.getMonth()]}</b><small>${f(r.start)} ← ${f(r.end)}</small></span><em class="cd-yr-p" style="--pc:${hasBase?pcol:'var(--text-muted)'}">${hasBase?`صرف ${fmtNum(Math.round(pc))}٪${arr}`:'بدون دخل'}</em></button>`;
+  }).join('');
+  if (_cdCmpShow && _cdCmpA!=null && _cdCmpB!=null){
+    const ia = Math.min(_cdCmpA,_cdCmpB), ib = Math.max(_cdCmpA,_cdCmpB);
+    const ca = rows[ia], cb = rows[ib], da = cycleDetailRow(ca), db = cycleDetailRow(cb);
+    const lab = r => `${MONTH_NAMES[r.start.getMonth()]} ${r.start.getFullYear()}`;
+    const rngOf = r => `${r.start.getDate()} ${MONTH_NAMES[r.start.getMonth()]} ← ${r.end.getDate()} ${MONTH_NAMES[r.end.getMonth()]}`;
+    const fv = (typ,v) => typ==='p' ? fmtNum(Math.round(v*10)/10)+'٪' : typ==='n' ? fmtNum(v) : fmt(v);
+    const trs = items.map(([ic,lbl,k,mode,typ])=>{
+      const a = da[k], b = db[k], diff = b-a;
+      const same = Math.abs(diff) < 0.5;
+      const dir = DELTA[k];
+      const col = same || dir===undefined || dir===0 ? 'var(--ink-soft)' : (diff*dir>0 ? 'var(--cd-income)' : 'var(--cd-expense)');
+      const amt = typ==='p' ? fmtNum(Math.round(Math.abs(diff)*10)/10)+'٪' : fmtNum(Math.round(Math.abs(diff)));
+      const dtxt = same ? '—' : (diff>0?'▲ ':'▼ ') + amt;
+      return `<tr><td>${ic} ${lbl}</td><td>${fv(typ,a)}</td><td>${fv(typ,b)}</td><td class="cd-cmp-d" style="color:${col}">${dtxt}</td></tr>`;
     }).join('');
-    return `<div class="cd-card${cur?' cur':''}">
-      <div class="cd-c-h"><span class="cd-c-badge">${cur?'الحالية':'دورة سابقة'}</span><small>${cycleRangeText(r)}</small></div>
-      <div class="cd-c-rem"><small>🧮 المتبقي</small><b style="color:${d.rem<0?'var(--expense)':'var(--income)'}">${fmt(d.rem)}</b><div class="cd-c-bar"><i style="width:${Math.round(Math.abs(d.rem)/remMax*100)}%;background:${d.rem<0?'var(--expense)':'var(--income)'}"></i></div></div>
-      <div class="cd-c-list">${tiles}</div>
-    </div>`;
-  }).join('');
-  box.innerHTML = `<div class="cd-chips">${chips}</div>
-    <div class="cd-hint">اختر من ١ إلى ٤ دورات للمقارنة · ★ أفضل قيمة بين المختارة</div>
-    ${sumBar}
-    <div class="cd-grid cd-n${sel.length}">${cards}</div>`;
+    mainHtml = `<section class="cd-cur cd-prev cd-cmp-card">
+      <header class="cd-cmp-h"><b>⚖️ مقارنة شهرين</b><button type="button" class="cd-tool" onclick="closeCmp()">✕ إغلاق</button></header>
+      <div class="cd-cmp-cols">
+        <div class="cd-cmp-col"><span class="cd-badge">A</span><b>${lab(ca)}</b><small>${rngOf(ca)}</small></div>
+        <div class="cd-cmp-col"><span class="cd-badge">B</span><b>${lab(cb)}</b><small>${rngOf(cb)}</small></div>
+      </div>
+      <div class="cd-cmp-wrap"><table class="cd-cmp-t"><thead><tr><th>البند</th><th>A</th><th>B</th><th>الفرق</th></tr></thead><tbody>${trs}</tbody></table></div>
+      <small class="cd-yr-hint">الفرق = B − A · الأخضر تحسّن والأحمر تراجع</small>
+    </section>`;
+  }
+  const dotsHtml = rows.map((r,i)=>`<button type="button" class="cd-dot${i===sel?' on':''}" aria-label="دورة ${MONTH_NAMES[r.start.getMonth()]}" onclick="setCycleDetail(${i})"></button>`).join('');
+  box.innerHTML = `
+    <div class="cd-nav">
+      <div class="cd-nav-t"><button type="button" class="cd-yr-btn" onclick="toggleCdYear()"><b>${isNow?'● ':''}دورة سنة ${row.start.getFullYear()} ${_cdYearOpen?'▴':'▾'}</b></button><small>${MONTH_NAMES[row.start.getMonth()]} ${row.start.getFullYear()} · ${rng}</small><div class="cd-step-row"><button type="button" class="cd-step" onclick="stepCycleDetail(-1)"${sel===0?' disabled':''}>السابق</button><button type="button" class="cd-step" onclick="stepCycleDetail(1)"${isNow?' disabled':''}>التالي</button></div><div class="cd-dots">${dotsHtml}</div></div>
+    </div>
+    ${_cdYearOpen ? `<div class="cd-yr-list" style="--pc:${selCol}">
+      <div class="cd-yr-head"><b>دورات سنة ${row.start.getFullYear()}</b><small>${fmtNum(yearRows.length)} دورة</small></div>
+      <div class="cd-yr-prog" title="${fmtNum(yearRows.length)} من 12"><i style="width:${Math.min(100,yearRows.length/12*100).toFixed(1)}%"></i></div>
+      <div class="cd-yr-act">
+        <button type="button" class="cd-tool${_cdCmpMode?' on':''}" onclick="toggleCmpMode()">⚖️ ${_cdCmpMode?'إلغاء المقارنة':'مقارنة شهرين'}</button>
+        ${_cdCmpMode?`<button type="button" class="cd-tool" onclick="resetCmp()">🔄 إعادة تحديد</button><button type="button" class="cd-tool primary" ${_cdCmpA==null||_cdCmpB==null?'disabled':''} onclick="applyCmp()">${_cdCmpA==null||_cdCmpB==null?(_cdCmpA==null?'اختر الدورة الأولى':'اختر الدورة الثانية'):'✅ تطبيق المقارنة'}</button>`:''}
+      </div>
+      ${_cdCmpMode?`<small class="cd-yr-hint">${_cdCmpA==null||_cdCmpB==null?'اختر دورتين من القائمة ليتم تحديدهما (A ثم B)':'تم تحديد الدورتين — اضغط «تطبيق المقارنة»'}</small>`:''}
+      <div class="cd-yr-items">${yearItems}</div>
+    </div>` : ''}
+    ${isNow ? '' : `<div style="text-align:center;margin:8px 0 0"><button type="button" class="td-q" onclick="setCycleDetail(${last})">↩ الدورة الحالية</button></div>`}
+    ${mainHtml}`;
+  const rb = document.getElementById('cd-ribbon'), sb = rb && rb.querySelector('.td-d.sel');
+  if (rb && sb) rb.scrollLeft = sb.offsetLeft - rb.offsetLeft - rb.clientWidth/2 + sb.offsetWidth/2;
 }
 function renderTransfers(year){
   const box=document.getElementById('tr-body'); if(!box) return;
@@ -5547,25 +5754,7 @@ function toggleAySavings(){
 
 
 
-function detailSheetHtml(o){
-  const R = o.r, V = o.s, SC = MERGED_STATUS_COLOR, T = k => R[k]+V[k];
-  const plain = n => (n<0?'-':'') + fmtNum(Math.abs(Math.round(n*100)/100));
-  const clr = (n,c) => n<0 ? 'var(--expense)' : c;
-  const line = (label,k,c,cls) => `<tr class="${cls||''}"><td>${label}</td><td style="color:${clr(R[k],c)}">${plain(R[k])}</td><td style="color:${clr(V[k],c==='var(--ink)'?'var(--savings-in)':c)}">${plain(V[k])}</td><td class="tot" style="color:${clr(T(k),c)}">${plain(T(k))}</td></tr>`;
-  const rank = { green:0, yellow:1, red:2, purple:3 }, names = ['green','yellow','red','purple'];
-  const has = [R,V].filter(x=>x.has), comb = has.length ? names[Math.max(...has.map(x=>rank[x.status]||0))] : 'gray';
-  const availT = T('avail'), pctT = availT>0 ? T('out')/availT*100 : (T('out')>0 ? 999 : 0);
-  const chip = st => CARRY_CHIP_LABELS[st] ? `<span class="chip chip-${st}">${CARRY_CHIP_LABELS[st]}</span>` : '';
-  const tile = (title,st,pct,hasD) => `<div class="md-st" style="--c:${hasD?(SC[st]||'var(--line)'):'var(--line)'}"><small>${title}</small>${hasD?chip(st):'<span class="md-no">—</span>'}<div class="md-bar"><i style="width:${hasD?Math.min(100,pct):0}%"></i></div><em>${hasD ? fmtNum(Math.round(Math.min(999,pct)))+'٪ صُرف من المتاح' : 'لا نشاط'}</em></div>`;
-  return `<div class="md-hero"><small>يرحّل ${o.nextLbl}</small><b style="color:${T('next')>=0?'var(--ink)':'var(--expense)'}">${fmt(T('next'))}</b>${has.length?chip(comb):''}
-      <div class="md-split"><span>🏦 مخزون <b style="color:${R.next>=0?'var(--income)':'var(--expense)'}">${fmt(R.next)}</b></span><span>🏦 ادخار <b style="color:${V.next>=0?'var(--savings-in)':'var(--expense)'}">${fmt(V.next)}</b></span></div></div>
-    <div class="qk-ch" style="margin-top:14px"><span>🔗 حساب الفترة</span><small>الأرقام بـ ${esc(state.settings.currency)}</small></div>
-    <table class="qk-tb"><colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup>
-      <thead><tr><th></th><th>🏦 المخزون</th><th>🏦 الادخار</th><th class="tot">= المجموع</th></tr></thead>
-      <tbody>${line('🔗 مرحّل','cin','var(--ink)')}${line(o.incLbl,'inc','var(--income)')}${line('= المتاح','avail','var(--ink)','res')}${line('💸 صرف / سحب','out','var(--expense)')}${line('= يرحّل','next','var(--ink)','res')}</tbody></table>
-    <div class="qk-ch" style="margin-top:14px"><span>🚦 الحالة</span><small>نسبة الصرف من المتاح</small></div>
-    <div class="md-sts">${tile('المخزون',R.status,R.pct,R.has)}${tile('الادخار',V.status,V.pct,V.has)}${tile('المجموع',comb,pctT,has.length>0)}</div>`;
-}
+
 
 
 
@@ -5742,7 +5931,7 @@ function renderSettingsMenu(){
   const backup = days===null ? 'لم تأخذ نسخة احتياطية بعد' : days===0 ? 'آخر نسخة: اليوم' : 'آخر نسخة قبل '+fmtNum(days)+' '+(days===1?'يوم':days<=10?'أيام':'يوماً');
   const items = (arr) => `<div class="st-grp">${arr.map(x=>`<button type="button" class="st-i${x.d?' danger':''}" style="--c:${x.c}" onclick="showPage('${x.p}')"><span class="st-ic">${x.ic}</span><span class="st-t"><b>${x.t}</b><small>${x.s}</small></span><span class="st-go">‹</span></button>`).join('')}</div>`;
   const grp = (t,arr) => `<div class="st-g">${t}</div>${items(arr)}`;
-  el.innerHTML = `<div class="st-hero"><span class="st-hero-ic">⚙️</span><div><b>إعدادات دورتي</b><div class="st-chips"><span>🧾 ${fmtNum(state.transactions.length)} عملية</span><span>🏷️ ${fmtNum(state.categories.length)} فئة</span><span>🎨 ${esc(th.name)}</span></div></div></div>`
+  el.innerHTML = `<div class="st-hero"><span class="st-hero-ic">⚙️</span><div><b>إعدادات دورتي</b><small class="st-ver">رقم الإصدار 7.0.1</small><div class="st-chips"><span>🧾 ${fmtNum(state.transactions.length)} عملية</span><span>🏷️ ${fmtNum(state.categories.length)} فئة</span><span>🎨 ${esc(th.name)}</span></div></div></div>`
     + grp('💰 المال والدورة', [
         { p:'settings-salary', ic:'💵', c:'var(--income)', t:'الراتب والدورة', s: st.salary>0 ? esc(fmt(st.salary))+' · ينزل يوم '+fmtNum(st.payday||27) : 'لم يُحدَّد الراتب بعد' },
         { p:'settings-cats', ic:'🏷️', c:'var(--accent)', t:'الفئات', s: fmtNum(state.categories.length)+' فئة · الادخار والأساسية والمضافة' } ])
