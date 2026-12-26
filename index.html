@@ -899,6 +899,84 @@ body[data-bg="photo"]{ background-image:none; }body[data-bg="photo"]::before{ co
 #hub-rec .rec-list .rm>*{ order:0 !important; border:0 !important; }
 #hub-rec .rec-list .rm .rm-t{ border:0 !important; padding:0 !important; }
 .cy-card .cy-actions{ margin-bottom:12px; }
+.cdy-bal.sv{ margin-top:6px; background:color-mix(in srgb,var(--savings-in) 14%,var(--card)); }
+.cdy-bal.sv b{ color:var(--savings-in); font-size:22px; }
+/* ===== اليوم: قائمة مرقمة برصيد متتابع ===== */
+.dn-start{ display:flex; justify-content:space-between; gap:8px; margin-bottom:10px; padding:10px 14px; border:2px dashed var(--line); border-radius:14px; font-size:12px; font-weight:800; }
+.dn{ list-style:none; margin:0; padding:0; }
+.dn li{ --c:var(--expense); display:flex; gap:10px; margin-bottom:8px; }
+.dn li.in{ --c:var(--income); } .dn li.sv{ --c:var(--savings-in); } .dn li.tr{ --c:var(--ink-soft); }
+.dn-no{ flex:none; display:grid; place-items:center; width:30px; height:30px; margin-top:6px; border-radius:50%; font-size:13px; font-weight:900; color:#fff; background:var(--c); }
+.dn-b{ flex:1; min-width:0; padding:10px 12px; border-radius:16px; border:1px solid var(--line); border-inline-start:4px solid var(--c); background:var(--card); }
+.dn-top{ display:flex; justify-content:space-between; gap:8px; font-size:13px; }
+.dn-b small{ display:block; font-size:10.5px; color:var(--ink-soft); }
+.dn-bot{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-top:6px; font-size:11px; color:var(--ink-soft); }
+.dn-bot b{ color:var(--ink); }
+.dn-acts{ display:flex; gap:4px; }
+.dn-acts button{ width:30px; height:30px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--ink); cursor:pointer; font-size:11px; }
+.dn-acts button:disabled{ opacity:.3; cursor:default; }
+/* ===== أرصدة ساعة الراتب: المجموع وتحته قسميه ===== */
+.kb{ margin-top:12px; border:1px solid var(--line); border-radius:18px; overflow:hidden; text-align:center; }
+.kb small{ display:block; font-size:11px; font-weight:800; color:var(--ink-soft); }
+.kb b{ display:block; font-size:17px; font-weight:900; overflow-wrap:anywhere; }
+.kb b.neg{ color:var(--expense); }
+.kb-tot{ padding:10px; background:color-mix(in srgb,var(--accent) 12%,var(--card)); }
+.kb-tot b{ font-family:var(--font-disp); font-size:26px; }
+.kb-two{ display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); }
+.kb-two>div{ padding:9px 6px; min-width:0; }
+.kb-two>div+div{ border-inline-start:1px solid var(--line); }
+.kb-two .st{ border-bottom:3px solid var(--income); } .kb-two .sv{ border-bottom:3px solid var(--savings-in); }
+.kb-sub{ padding:6px; font-size:10.5px; color:var(--ink-soft); }
+.dn-bar{ display:flex; gap:8px; margin-bottom:8px; }
+.dn-bar button{ flex:1; padding:10px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; }
+.dn-bar button.ok{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+/* ===== صفحة اليوم: كشف حساب ===== */
+#page-day .dadd{ border-radius:30px; padding:14px; }
+#page-day .davg{ background:transparent; border:0; text-align:center; }
+#day-list:has(.dn){ margin-top:8px; padding:14px 12px 6px; border:1px solid var(--line); border-radius:22px; background:var(--card); }
+#day-list .dn-start{ border:0; border-bottom:2px dashed var(--line); border-radius:0; padding:4px 2px 10px; margin-bottom:4px; }
+#day-list .dn li{ margin:0; border-bottom:1px dashed var(--line); padding:10px 0; }
+#day-list .dn li:last-child{ border-bottom:0; }
+#day-list .dn-no{ margin-top:0; width:26px; height:26px; font-size:12px; border-radius:8px; }
+#day-list .dn-b{ padding:0; border:0; border-radius:0; background:transparent; }
+/* ===== رأس اليوم: فاتح بأيام دائرية ===== */
+#page-day .dh-card{ padding:0; border:0; background:transparent; box-shadow:none; }
+#page-day .dh-nav{ margin-bottom:10px; }
+#page-day .dh-pick{ background:transparent; border:0; box-shadow:none; justify-content:center; }
+#page-day .dh-num{ font-size:44px; font-weight:900; color:var(--accent); background:transparent; box-shadow:none; }
+#page-day .dh-week{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px; padding:10px 4px; border:1px solid var(--line); border-radius:22px; background:var(--card); }
+#page-day .dh-week .dh-d{ display:flex; flex-direction:column; align-items:center; gap:5px; min-width:0; padding:0; border:0; background:transparent; box-shadow:none; color:var(--ink); }
+#page-day .dh-week .dh-d em{ font-style:normal; font-size:9.5px; color:var(--ink-soft); }
+#page-day .dh-week .dh-dn{ display:grid; place-items:center; width:34px; height:34px; border-radius:50%; font-size:13.5px; font-weight:900; color:var(--ink); background:transparent; }
+#page-day .dh-week .today .dh-dn{ border:2px solid var(--accent); }
+#page-day .dh-week .sel .dh-dn{ background:var(--accent); color:var(--on-accent); }
+#page-day .dh-week .sel em{ color:var(--accent); font-weight:900; }
+#page-day .dh-week .dh-bar{ display:none; }
+#page-day .dh-week s{ width:6px; height:6px; margin:0; border-radius:50%; background:transparent; }
+#page-day .dh-week s.on{ background:var(--expense); }
+#page-day .dh-card .dh-pick{ border:2px solid var(--accent) !important; border-radius:18px; background:var(--card); padding:6px 10px; }
+#page-day .dh-week{ gap:4px; }
+#page-day .dh-week .dh-d{ border:1px solid var(--line) !important; border-radius:14px; padding:6px 0; }
+#page-day .dh-week .dh-d.sel{ border:2px solid var(--accent) !important; }
+/* ===== الكلمات الطويلة تنزل لسطر ثاني بدل النقاط ===== */
+.tx-note{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.font-swatch .fs-name{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.th-role-code{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.th-gtile .gt-nm{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.wk2-sum b{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.dtx-note{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.txc-n{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.tr-b small{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.dv-um b{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.dv-rm b{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.dv-rm small{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.thb-t b{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.bgt-n{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.pk-b small{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.st-t small{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.pl-cc-title{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+.cy-m small{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
+:is(#cycle-detail,#db-cy-more) .cd-cmp-t th, :is(#cycle-detail,#db-cy-more) .cd-cmp-t td{ white-space:normal !important; text-overflow:clip !important; overflow:visible !important; -webkit-line-clamp:unset !important; overflow-wrap:anywhere; }
 </style>
 </head>
 <body>
@@ -1034,28 +1112,6 @@ body[data-bg="photo"]{ background-image:none; }body[data-bg="photo"]::before{ co
           <button class="arrow" onclick="changeDay(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         </div>
         <div class="dh-week" id="day-week-strip"></div>
-      </div>
-
-      <div class="dsum dsm">
-        <div class="dsm-h"><span>⚡ ملخص سريع</span><div class="dfl-bar dsm-bar"><i id="dfl-inc" class="inc"></i><i id="dfl-exp" class="exp"></i></div></div>
-        <div class="dsm-grid">
-          <div class="dsm-col">
-            <div class="dsm-t">حركة اليوم</div>
-            <div class="dsm-r"><span>💰 دخل</span><b id="dv-inc" style="color:var(--income)">—</b></div>
-            <div class="dsm-r"><span>💸 صرف</span><b id="dv-exp" style="color:var(--expense)">—</b></div>
-            <div class="dsm-r tot"><span>= صافي</span><b id="dv-net">—</b></div>
-          </div>
-          <div class="dsm-col">
-            <div class="dsm-t">الأرصدة بنهاية اليوم</div>
-            <div class="dsm-r"><span>🏦 مخزون</span><b id="dv-reserve">—</b></div>
-            <div class="dsm-r"><span>🏦 ادخار</span><b id="dv-savings">—</b></div>
-            <div class="dsm-r tot"><span>= مجموع</span><b id="dv-total">—</b></div>
-          </div>
-        </div>
-        <div class="dsm-sv">
-          <span>🟡 سحوبات الادخار <b id="dv-withdrawals" style="color:var(--savings-out)">—</b></span>
-          <span>🟣 إيداعات الادخار <b id="dv-deposits" style="color:var(--savings-in)">—</b></span>
-        </div>
       </div>
 
       <div class="row-gap" style="margin-bottom:10px">
@@ -3778,7 +3834,10 @@ function updateStampCountdownTick(){
     <div class="cdy-top"><span>${done ? '🎉 وصل الراتب' : '⏳ باقي على نزول الراتب'}</span><small>${when}</small></div>
     <div class="cal-head">${dl===0 ? '' : `<b>${digAr(dl)}</b>`}<div><span>${dl===0?'أقل من يوم':dl===1?'يوم':dl===2?'يومان':dl>2&&dl<=10?'أيام':'يوم'}</span><time dir="ltr">${p2(parts[1][0])}:${p2(parts[2][0])}:${p2(parts[3][0])}</time></div></div>
     <div class="cal-grid">${cells}<i class="pay">${esc(state.settings.currency)}</i></div>
-    ${_clockBal ? `<div class="cdy-bal"><div><small>الرصيد الحالي</small><span>${_clockBal.sub}</span></div><b${_clockBal.neg?' class="neg"':''}>${_clockBal.num} <i>${esc(state.settings.currency)}</i></b></div>` : ''}
+    ${_clockBal ? `<div class="kb">
+      <div class="kb-tot"><small>💎 المجموع</small><b${_clockBal.val+_clockBal.sav<0?' class="neg"':''}>${fmt(_clockBal.val+_clockBal.sav)}</b></div>
+      <div class="kb-two"><div class="st"><small>الرصيد الحالي</small><b${_clockBal.neg?' class="neg"':''}>${fmt(_clockBal.val)}</b></div><div class="sv"><small>رصيد الادخار</small><b>${fmt(_clockBal.sav)}</b></div></div>
+      <div class="kb-sub">${_clockBal.sub}</div></div>` : ''}
   </div>`;
 }
 function renderDashboard(){
@@ -3805,7 +3864,7 @@ function renderDashboard(){
   document.getElementById('db-ring-cur').textContent = state.settings.currency;
   document.getElementById('db-ring-sub').textContent = info.totalIncome>0 ? `${fmtNum(Math.round(Math.max(0, 100 - rawPct)))}٪ من دخل الدورة متبقي` : 'ما فيه دخل مسجل';
   document.getElementById('db-ring').setAttribute('aria-label', `الرصيد ${fmt(combinedHero)}، صُرف ${fmtNum(Math.round(rawPct))}٪ من دخل الدورة`);
-  _clockBal = { num: plainTotal, neg: combinedHero<0, sub: document.getElementById('db-ring-sub').textContent };
+  _clockBal = { num: plainTotal, neg: combinedHero<0, sub: document.getElementById('db-ring-sub').textContent, sav: getSavingsBalance().balance, val: combinedHero };
   renderStampCountdown(info);
   const dayLbl = (dt, withYear) => `${dt.getDate()} ${MONTH_NAMES[dt.getMonth()]}${withYear ? ' '+dt.getFullYear() : ''}`;
   const crossYear = info.start.getFullYear() !== info.end.getFullYear();
@@ -3959,6 +4018,33 @@ function renderDayWeekStrip(d){
     </button>`;
   }).join('');
 }
+let _dayDraft = null; // ترتيب مؤقت ما ينحفظ إلا بالتأكيد
+const dayKey = it => it.t ? it.t.id : 'sal';
+function dayItems(ds, txs){
+  const items = txs.map(t=>({ t })), sal = salaryOnDate(ds);
+  if (sal) items.splice(Math.min(items.length, (state.settings.salPos||{})[ds]||0), 0, { amount:sal });
+  if (_dayDraft && _dayDraft.ds===ds){
+    const at = it => { const i = _dayDraft.keys.indexOf(dayKey(it)); return i<0 ? 1e9 : i; };
+    items.sort((a,b)=>at(a)-at(b));
+  }
+  return items;
+}
+function startDayOrder(ds){ _dayDraft = null; _dayDraft = { ds, keys:dayItems(ds, getTxForDate(ds)).map(dayKey) }; renderDay(); }
+function cancelDayOrder(){ _dayDraft = null; renderDay(); }
+function moveDayItem(ds, i, dir){
+  const keys = dayItems(ds, getTxForDate(ds)).map(dayKey), j = i+dir;
+  if (j<0 || j>=keys.length) return;
+  [keys[i], keys[j]] = [keys[j], keys[i]];
+  _dayDraft = { ds, keys }; renderDay();
+}
+function confirmDayOrder(ds){
+  const items = dayItems(ds, getTxForDate(ds));
+  const order = items.filter(x=>x.t).map(x=>x.t); let k = 0;
+  state.transactions = state.transactions.map(t => t.date===ds ? order[k++] : t);
+  const sp = items.findIndex(x=>!x.t);
+  if (sp>=0) state.settings.salPos = { ...(state.settings.salPos||{}), [ds]:sp };
+  _dayDraft = null; save(); renderDay();
+}
 function renderDay(){
   const d = state.currentDate;
   const ds = dateKey(d);
@@ -3972,23 +4058,6 @@ function renderDay(){
   renderDayWeekStrip(d);
 
   const txs = getTxForDate(ds);
-  const budgetTxs = excludeSavingsAndTransfers(txs);
-  const inc = budgetTxs.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
-  const exp = budgetTxs.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
-  { const t = inc+exp, wi = document.getElementById('dfl-inc'), we = document.getElementById('dfl-exp');
-    if (wi && we){ wi.style.width = t>0 ? (inc/t*100)+'%' : '0'; we.style.width = t>0 ? (exp/t*100)+'%' : '0'; } }
-  document.getElementById('dv-inc').textContent = inc? fmt(inc):'—';
-  document.getElementById('dv-exp').textContent = exp? fmt(exp):'—';
-  const netEl = document.getElementById('dv-net');
-  netEl.textContent = budgetTxs.length? fmt(inc-exp):'—';
-  netEl.style.color = budgetTxs.length ? ((inc-exp)>=0 ? 'var(--income)':'var(--expense)') : 'var(--ink-soft)';
-
-  renderBalanceTriad('dv', d);
-
-  const dayActivity = getSavingsActivity(txs);
-  document.getElementById('dv-withdrawals').textContent = fmt(dayActivity.withdrawals);
-  document.getElementById('dv-deposits').textContent = fmt(dayActivity.deposits);
-
   const avgInfo = getWeekdayAverage(d);
   const avgEl = document.getElementById('day-weekday-avg');
   avgEl.textContent = avgInfo ? `📊 عادةً تصرف حوالي ${fmt(avgInfo.avg)} يوم ${DAY_NAMES[d.getDay()]} (بناءً على ${avgInfo.count} ${avgInfo.count===1?'مرة':'مرات'} سابقة)` : '';
@@ -3996,37 +4065,36 @@ function renderDay(){
 
   const list = document.getElementById('day-list');
   updateReviewBtn();
-  if (!txs.length) { list.innerHTML = `<div class="empty"><div class="em-icon">📭</div><p>لا توجد عمليات في هذا اليوم</p></div>`; return; }
-  const transferIdsDay = getTransferCatIds();
-  // الادخار المباشر (إيداع/سحب) في مجموعة خاصة كما في الملخص أعلاه؛ وإذا كان الادخار مربوطاً بالمخزون فالإيداع يُعدّ صرفاً والسحب دخلاً
-  const linkedSv = !!state.settings.linkSavingsToReserve;
-  const svDirectIds = linkedSv ? [] : ['s1','s2'];
-  const gtx = linkedSv ? txs.map(t=> t.category==='s1' ? { ...t, type:'expense' } : t.category==='s2' ? { ...t, type:'income' } : t) : txs;
-  const expenses = gtx.filter(t=>t.type==='expense' && !transferIdsDay.includes(t.category) && !svDirectIds.includes(t.category));
-  const incomes  = gtx.filter(t=>t.type==='income' && !transferIdsDay.includes(t.category) && !svDirectIds.includes(t.category));
-  const transfersDay = txs.filter(t=>transferIdsDay.includes(t.category));
-  const savingsDay = txs.filter(t=>svDirectIds.includes(t.category));
-  const rowHtml = (t)=>{
-    const c = getCat(t.category);
-    const nn = isUnnamed(t);
-    return `<div class="dtx${nn?' noname nn-'+(t.category==='e7'?'k':'y'):''}">
-      <div class="dtx-ic">${esc(c.emoji)}</div>
-      <div class="dtx-b"><div class="dtx-n">${esc(c.name)}${t.src?' · '+esc(t.src):''}${t.person?' · '+esc(t.person):''}</div>${t.note?`<div class="dtx-note">${esc(t.note)}</div>`:''}${nn?`<div class="dtx-note" style="color:${t.category==='e7'?'var(--ink)':'#c99a00'};font-weight:800">🏷️ بلا اسم — اضغط ✏️ لإضافة اسم</div>`:''}</div>
-      <div class="dtx-r">
-        ${txAmtHtml(t)}
-        <div class="tx-acts"><button onclick="editTx('${t.id}')" aria-label="تعديل">✏️</button><button onclick="deleteTx('${t.id}')" aria-label="حذف">🗑️</button></div>
-      </div>
-    </div>`;
-  };
-  const group = (cls, title, arr, tot) => `<div class="dgrp ${cls}">
-    <div class="dgrp-h"><span>${title}</span><b>${fmt(tot!==undefined ? tot : arr.reduce((a,t)=>a+t.amount,0))}</b></div>
-    ${arr.map(rowHtml).join('')}
-  </div>`;
-  list.innerHTML =
-    (expenses.length ? group('expense','💸 مصاريف',expenses) : '') +
-    (incomes.length ? group('income','💰 إيرادات',incomes) : '') +
-    (transfersDay.length ? group('transfer','🔀 تحويلات',transfersDay) : '') +
-    (savingsDay.length ? group('savings','🏦 حساب الادخار',savingsDay, savingsDay.reduce((a,t)=>a+(t.category==='s1'?t.amount:-t.amount),0)) : '');
+  if (!txs.length && !salaryOnDate(ds)) { list.innerHTML = `<div class="empty"><div class="em-icon">📭</div><p>لا توجد عمليات في هذا اليوم</p></div>`; return; }
+  // قائمة وحدة مرقمة: الدخل والصرف والتحويلات بترتيبك، وبعد كل وحدة رصيد المخزون
+  const transferIdsDay = getTransferCatIds(), linked = !!state.settings.linkSavingsToReserve;
+  if (_dayDraft && _dayDraft.ds!==ds) _dayDraft = null; // تغيّر اليوم: نلغي الترتيب غير المؤكد
+  const editing = !!_dayDraft;
+  const items = dayItems(ds, txs);
+  const bar = items.length<2 ? '' : editing
+    ? `<div class="dn-bar"><button type="button" class="ok" onclick="confirmDayOrder('${ds}')">✓ تأكيد الترتيب</button><button type="button" onclick="cancelDayOrder()">إلغاء</button></div>`
+    : `<div class="dn-bar"><button type="button" onclick="startDayOrder('${ds}')">↕️ ترتيب العمليات</button></div>`;
+  const effect = it => { const t = it.t; if (!t) return it.amount;
+    if (t.category==='s1') return linked ? -t.amount : 0;
+    if (t.category==='s2') return linked ? t.amount : 0;
+    return t.type==='income' ? t.amount : -t.amount; };
+  let bal = getReserveAsOf(d) - items.reduce((q,it)=>q+effect(it),0);
+  const start = bal;
+  list.innerHTML = bar + `<div class="dn-start"><span>رصيد المخزون أول اليوم</span><b>${fmt(start)}</b></div><ol class="dn">` + items.map((it,i) => {
+    const t = it.t, c = t ? getCat(t.category) : null;
+    const e = effect(it); bal += e;
+    const sv = t && (t.category==='s1'||t.category==='s2'), tr = t && transferIdsDay.includes(t.category);
+    const cls = sv ? 'sv' : tr ? 'tr' : (!t || t.type==='income') ? 'in' : 'out';
+    const name = t ? `${esc(c.emoji)} ${esc(c.name)}${t.src?' · '+esc(t.src):''}${t.person?' · '+esc(t.person):''}` : '💼 الراتب';
+    const move = (dir,ic,lbl,off) => `<button type="button" onclick="moveDayItem('${ds}',${i},${dir})" aria-label="${lbl}"${off?' disabled':''}>${ic}</button>`;
+    return `<li class="${cls}"><span class="dn-no">${fmtNum(i+1)}</span>
+      <div class="dn-b"><div class="dn-top"><b>${name}</b>${t ? txAmtHtml(t) : `<strong style="color:var(--income)">+${fmt(it.amount)}</strong>`}</div>
+        ${t && t.note?`<small>${esc(t.note)}</small>`:''}
+        <div class="dn-bot"><span>الرصيد بعدها <b>${fmt(bal)}</b></span>
+          <span class="dn-acts">${editing ? move(-1,'▲','تقديم',i===0)+move(1,'▼','تأخير',i===items.length-1) : (t?`<button type="button" onclick="editTx('${t.id}')" aria-label="تعديل">✏️</button><button type="button" onclick="deleteTx('${t.id}')" aria-label="حذف">🗑️</button>`:'')}</span></div>
+      </div></li>`;
+  }).join('') + '</ol>';
+
 }
 
 function changeDay(dir){
@@ -4921,9 +4989,9 @@ function renderYearCompare(){
   const spend = (v,tag) => `<${tag}>${n(v[0])}${v[1] ? ` <span class="yt-sv">+ ${n(v[1])}</span>` : ''}</${tag}>`;
   const row = (label,a,b) => `<tr><th scope="row">${label}</th><td><div class="yt-pair">${spend(a,'b')}${spend(b,'small')}</div></td><td><b>${n(a[2])}</b><small>${n(b[2])}</small></td></tr>`;
   document.getElementById('an-cmp-box').innerHTML = `<div class="yt-key"><span class="yt-sv">● صرف الادخار</span></div>
-    <table class="yt"><thead><tr><th>الدورة</th><th>💸 الصرف<div class="yt-pair"><span>${y1}</span><span>${y2}</span></div></th><th>= الصافي</th></tr></thead>
+    <table class="yt"><thead><tr><th>الدورة</th><th>💸 الصرف<div class="yt-pair"><span>${y1}</span><span>${y2}</span></div></th><th>= المتبقي</th></tr></thead>
     <tbody>${list.map(d=>row(`${day(d.r.start)}<br>← ${day(d.r.end)}`, d.a, d.b)).join('')}</tbody><tfoot>${row('الإجمالي', total(y1,'a'), total(y2,'b'))}</tfoot></table>
-    <div class="cx-note">الصرف + <span class="yt-sv">صرف الادخار</span>. الصافي = المرحّل + الدخل − الصرف. صافي الإجمالي = رصيد آخر دورة. بـ ${esc(state.settings.currency)}</div>`;
+    <div class="cx-note">الصرف + <span class="yt-sv">صرف الادخار</span>. المتبقي = المرحّل + الدخل − الصرف. متبقي الإجمالي = رصيد آخر دورة. بـ ${esc(state.settings.currency)}</div>`;
 }
 
 // ---------- أرقام قياسية موسّعة ----------
@@ -5933,7 +6001,7 @@ function renderSettingsMenu(){
   const backup = days===null ? 'لم تأخذ نسخة احتياطية بعد' : days===0 ? 'آخر نسخة: اليوم' : 'آخر نسخة قبل '+fmtNum(days)+' '+(days===1?'يوم':days<=10?'أيام':'يوماً');
   const items = (arr) => `<div class="st-grp">${arr.map(x=>`<button type="button" class="st-i${x.d?' danger':''}" style="--c:${x.c}" onclick="showPage('${x.p}')"><span class="st-ic">${x.ic}</span><span class="st-t"><b>${x.t}</b><small>${x.s}</small></span><span class="st-go">‹</span></button>`).join('')}</div>`;
   const grp = (t,arr) => `<div class="st-g">${t}</div>${items(arr)}`;
-  el.innerHTML = `<div class="st-hero"><span class="st-hero-ic">⚙️</span><div><b>إعدادات مخزوني</b><small class="st-ver">رقم الإصدار 8.0</small><div class="st-chips"><span>🧾 ${fmtNum(state.transactions.length)} عملية</span><span>🏷️ ${fmtNum(state.categories.length)} فئة</span><span>🎨 ${esc(th.name)}</span></div></div></div>`
+  el.innerHTML = `<div class="st-hero"><span class="st-hero-ic">⚙️</span><div><b>إعدادات مخزوني</b><small class="st-ver">رقم الإصدار 8.1</small><div class="st-chips"><span>🧾 ${fmtNum(state.transactions.length)} عملية</span><span>🏷️ ${fmtNum(state.categories.length)} فئة</span><span>🎨 ${esc(th.name)}</span></div></div></div>`
     + grp('💰 المال والدورة', [
         { p:'settings-salary', ic:'💵', c:'var(--income)', t:'الراتب والدورة', s: st.salary>0 ? esc(fmt(st.salary))+' · ينزل يوم '+fmtNum(st.payday||27) : 'لم يُحدَّد الراتب بعد' },
         { p:'settings-cats', ic:'🏷️', c:'var(--accent)', t:'الفئات', s: fmtNum(state.categories.length)+' فئة · الادخار والأساسية والمضافة' } ])
